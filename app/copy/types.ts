@@ -42,7 +42,6 @@ export type Copy = {
   process: {
     label: string;
     lines: HeadingLine[];
-    intro: string;
     steps: { label: string; title: string; text: string }[];
     chat: { panel: string; team: string; teamAvatar: string; request: string; reply: string; typing: string };
     profile: { panel: string; heading: string; meta: string; items: [string, string, string] };

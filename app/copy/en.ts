@@ -40,7 +40,6 @@ export const en: Copy = {
       { text: "Smart like a startup." },
       { accent: "Trusted like a law firm.", text: "" },
     ],
-    intro: "The smart legal engine drafts. Our lawyer signs off.",
     steps: [
       {
         label: "Step 1",
