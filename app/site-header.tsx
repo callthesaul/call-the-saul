@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { copyFor } from "./copy";
 import { WaitlistButton } from "./waitlist-dialog";
-import { localePrefix, type Locale } from "../lib/i18n";
+import { localePrefix, rememberLocale, type Locale } from "../lib/i18n";
 
 type Logo = { src: string; width: number; height: number };
-type MenuItem = { href: string; label: ReactNode; lang?: Locale; current?: boolean };
+type MenuItem = { href: string; label: ReactNode; lang?: Locale; current?: boolean; onSelect?: () => void };
 
 // Each language's code and its name written in that language, for the language menu and the phone EN / FA links.
 const languages: { locale: Locale; code: string; name: string }[] = [
@@ -83,14 +83,14 @@ function HeaderMenu({
         {button} <ChevronDown size={14} strokeWidth={2.5} aria-hidden />
       </button>
       <div id={id} className="masthead-dropdown" hidden={!open}>
-        {items.map(({ href, label, lang, current }) => (
+        {items.map(({ href, label, lang, current, onSelect }) => (
           <a
             key={href}
             href={href}
             lang={lang}
             hrefLang={lang}
             aria-current={current ? "page" : undefined}
-            onClick={() => setOpen(false)}
+            onClick={() => { onSelect?.(); setOpen(false); }}
           >
             {label}
           </a>
@@ -193,6 +193,7 @@ export default function SiteHeader({
               href: languageHrefs[lang],
               lang,
               current: lang === locale,
+              onSelect: () => rememberLocale(lang),
               label: <><span className="language-code">{code}</span> {name}</>,
             }))}
           />
@@ -228,6 +229,7 @@ export default function SiteHeader({
               lang={lang}
               hrefLang={lang}
               aria-current={lang === locale ? "page" : undefined}
+              onClick={() => rememberLocale(lang)}
             >
               {code}<span className="visually-hidden"> {name}</span>
             </a>

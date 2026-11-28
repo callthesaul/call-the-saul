@@ -3,6 +3,7 @@ import { copyFor } from "../app/copy";
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo, siteOrigin } from "../lib/site-metadata";
 import { PublicInvestorsPage } from "./investors/main";
+import { localeRedirectScript } from "./locale-redirect";
 import { basePath, PublicLandingPage } from "./main";
 
 /* Pre-renders each static page: its <head> tags and its HTML, hydrated later by its own entry.
@@ -37,6 +38,8 @@ export function renderPage(name: PageName = "index") {
           href={`${siteOrigin}${basePath}${localePrefix(lang === "x-default" ? "en" : lang)}/${path}`}
         />
       ))}
+      {/* English pages only: send visitors in Iran, or with a Persian browser, to the Persian page */}
+      {locale === "en" && <script dangerouslySetInnerHTML={{ __html: localeRedirectScript }} />}
     </>,
   );
 
