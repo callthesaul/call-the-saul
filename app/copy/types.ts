@@ -5,7 +5,7 @@ export type Cell = { text: string; ok: boolean }; // `ok` picks the mark: true â
 export type ComparisonRow = { question: string; tools: Cell; lawFirms: Cell; us: Cell };
 export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
 // One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
-export type HeadingLine = { accent?: string; text: string; keep?: boolean };
+export type HeadingLine = { accent?: string; text: string };
 
 export type CanvasKey =
   | "segments" | "value" | "channels" | "relationships" | "revenue"

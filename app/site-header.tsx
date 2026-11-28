@@ -9,16 +9,17 @@ import { localePrefix, type Locale } from "../lib/i18n";
 type Logo = { src: string; width: number; height: number };
 type MenuItem = { href: string; label: ReactNode; lang?: Locale; current?: boolean };
 
-// Each language's code and its name written in that language, for the language menu.
+// Each language's code and its name written in that language, for the language menu and the phone EN / FA links.
 const languages: { locale: Locale; code: string; name: string }[] = [
   { locale: "en", code: "EN", name: "English" },
   { locale: "fa", code: "FA", name: "فارسی" },
 ];
 
 /* A header dropdown: a button and a small panel of links under it.
-   - A mouse opens it on hover; its click then keeps it open. Touch and keyboard toggle it.
-   - It closes on Escape (focus returns to the button), on a press outside it, when keyboard
-     focus leaves it, and when one of its links is followed. */
+   - A mouse opens it on hover and closes it on leaving; a mouse click never toggles it shut.
+     Touch and keyboard toggle it.
+   - It also closes on Escape (focus returns to the button), on a press outside it, when focus
+     leaves it, and when one of its links is followed. */
 function HeaderMenu({
   id,
   className,
@@ -226,10 +227,9 @@ export default function SiteHeader({
               href={languageHrefs[lang]}
               lang={lang}
               hrefLang={lang}
-              aria-label={name}
               aria-current={lang === locale ? "page" : undefined}
             >
-              {code}
+              {code}<span className="visually-hidden"> {name}</span>
             </a>
           ))}
         </div>

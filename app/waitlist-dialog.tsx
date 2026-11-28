@@ -11,12 +11,12 @@ const storageKey = "callthesaul:waitlist";
 const storageEvent = "callthesaul:waitlist-change";
 const joinedMessage = "callthesaul:waitlist-joined";
 const closeMessage = "callthesaul:waitlist-close";
-// Formaloo redirects the form iframe to https://callthesaul.com/waitlist-thanks.html after a
+// Formaloo redirects the form iframe to waitlist-thanks.html (English) or waitlist-thanks-fa.html (Persian) on https://callthesaul.com after a
 // submission; that page posts the joiner's answers and close requests here, so only messages
 // from its origin are accepted.
 const thanksOrigin = "https://callthesaul.com";
 
-// Field alias -> max length. Mirrors the limits in public/waitlist-thanks.html.
+// Field alias -> max length. Mirrors the limits in public/waitlist-thanks.html and public/waitlist-thanks-fa.html.
 const joinerLimits = { name: 100, company: 120, country: 80, role: 80, email: 254 } as const;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

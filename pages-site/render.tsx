@@ -1,7 +1,7 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { copyFor } from "../app/copy";
 import { localePrefix, type Locale } from "../lib/i18n";
-import { siteLogo } from "../lib/site-metadata";
+import { siteLogo, siteOrigin } from "../lib/site-metadata";
 import { PublicInvestorsPage } from "./investors/main";
 import { basePath, PublicLandingPage } from "./main";
 
@@ -28,9 +28,14 @@ export function renderPage(name: PageName = "index") {
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="icon" href={`${basePath}${siteLogo.src}`} type="image/webp" />
-      {/* The same page in each language, for search engines */}
-      {(["en", "fa"] as const).map((lang) => (
-        <link key={lang} rel="alternate" hrefLang={lang} href={`${basePath}${localePrefix(lang)}/${path}`} />
+      {/* The same page in each language, for search engines (which need full URLs); English is the default */}
+      {(["en", "fa", "x-default"] as const).map((lang) => (
+        <link
+          key={lang}
+          rel="alternate"
+          hrefLang={lang}
+          href={`${siteOrigin}${basePath}${localePrefix(lang === "x-default" ? "en" : lang)}/${path}`}
+        />
       ))}
     </>,
   );

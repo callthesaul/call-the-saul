@@ -295,7 +295,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 .process-heading-display { display: block; }
 .process-accent { color: var(--red); }
 .process-line { display: block; }
-.process-line-keep { white-space: nowrap; }
 .process-heading > p:last-child {
   max-width: 40rem;
   margin: 16px auto 0;
@@ -888,7 +887,8 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 2rem); }
   .section-space { padding-block: 56px; }
-  /* The heading's lines stay whole on phones ("Trusted like a law firm." is about 9.5em), so the size follows the screen. */
+  /* Sized to the screen so each English line stays whole ("Trusted like a law firm." is about 9.4em). The longer
+     Persian lines wrap instead, before "مثل یک …" (see the non-breaking spaces in app/copy/fa.ts). */
   .process-heading h2 { font-size: min(2.25rem, 8.6vw); }
   .example-panel { padding-inline: 12px; }
   .sheet-heading, .document-clause, .intake-thread { padding-inline: 16px; }
@@ -1465,12 +1465,25 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
   --display: Vazirmatn, Tahoma, sans-serif;
   font-family: var(--sans);
 }
-/* Persian letters join, so tracking would pull words apart; there are no capitals to space. */
+/* Persian letters join, so letter-spacing would break the joins; there are no capitals to space. */
 [lang="fa"] *, [lang="fa"] *::before, [lang="fa"] *::after { letter-spacing: 0 !important; }
 [lang="fa"] :is(h1, h2, h3) { line-height: 1.35; }
 [lang="fa"] .hero-film h1, [lang="fa"] .investors-intro h1 { line-height: 1.3; }
 [lang="fa"] .stage-copy h3, [lang="fa"] .journey-stop h3 { line-height: 1.3; }
 [lang="fa"] .journey-moment, [lang="fa"] .bmc-more, [lang="fa"] .journey-items li { line-height: 1.5; }
-[dir="rtl"] .journey::before { transform-origin: right center; }
+@media (min-width: 48.01rem) { [dir="rtl"] .journey::before { transform-origin: right center; } } /* phones: the vertical line still grows from the top */
+/* Persian header, read from the right: the logo, then the menu right beside it, the waitlist
+   button at the far left. On phones: ☰ at the right, then the logo, the button at the left. */
+@media (min-width: 42.01rem) {
+  [dir="rtl"] .masthead > .wordmark { margin-inline-end: 0; }
+  [dir="rtl"] .masthead-actions { flex: 1; }
+  [dir="rtl"] .masthead .header-cta { margin-inline-start: auto; }
+}
+@media (max-width: 42rem) {
+  [dir="rtl"] .masthead-actions { display: contents; }
+  [dir="rtl"] .masthead-burger { order: -2; margin-inline: -8px 0; }
+  [dir="rtl"] .masthead > .wordmark { margin-inline-end: 0; }
+  [dir="rtl"] .masthead .header-cta { margin-inline-start: auto; }
+}
 [dir="rtl"] .text-link::after { content: " ←"; }
 [dir="rtl"] .bmc-step svg { transform: scaleX(-1); } /* previous points right, next points left */

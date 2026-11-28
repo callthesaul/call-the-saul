@@ -93,8 +93,8 @@ export default function LandingPage({
             <header className="process-heading">
               <h2 id="process-title" aria-label={p.label}>
                 <span className="process-heading-display" aria-hidden="true">
-                  {p.lines.map(({ accent, text, keep }) => (
-                    <span key={`${accent}${text}`} className={keep ? "process-line process-line-keep" : "process-line"}>
+                  {p.lines.map(({ accent, text }) => (
+                    <span key={`${accent}${text}`} className="process-line">
                       {accent && <span className="process-accent">{accent}</span>}
                       {accent && text ? " " : null}
                       {text}
