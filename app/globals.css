@@ -1137,7 +1137,8 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 
 /* Partnership menu: a white panel under the link with a red top rule, the two choices stacked */
 .masthead-menu { position: relative; }
-.masthead-menu-button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; }
+/* A taller hit area than the text, without moving it: the padding is taken back by the negative margin */
+.masthead-menu-button { display: inline-flex; align-items: center; gap: 4px; margin-block: -12px; padding: 12px 0; border: 0; background: none; cursor: pointer; }
 .masthead-menu-button svg { transition: transform .3s var(--ease); }
 .masthead-menu-button[aria-expanded="true"] svg { transform: rotate(180deg); }
 .masthead-dropdown {

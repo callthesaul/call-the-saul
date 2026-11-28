@@ -16,8 +16,9 @@ const languages: { locale: Locale; code: string; name: string }[] = [
 ];
 
 /* A header dropdown: a button and a small panel of links under it.
-   - A mouse opens it on hover and closes it on leaving; a mouse click never toggles it shut.
-     Touch and keyboard toggle it.
+   - A mouse opens it on hover and closes it 300 ms after leaving, so a path to the panel that
+     slips off the menu does not close it; a mouse click never toggles it shut. Touch and
+     keyboard toggle it.
    - It also closes on Escape (focus returns to the button), on a press outside it, when focus
      leaves it, and when one of its links is followed. */
 function HeaderMenu({
@@ -36,6 +37,15 @@ function HeaderMenu({
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const lastPointer = useRef(""); // the pointer type of the latest press on the button
+  const closeTimer = useRef<number | undefined>(undefined);
+
+  // A mouse that slips off on its way to the panel gets a moment to come back before it closes.
+  const cancelClose = () => window.clearTimeout(closeTimer.current);
+  const closeSoon = () => {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 300);
+  };
+  useEffect(() => cancelClose, []);
 
   useEffect(() => {
     if (!open) return;
@@ -59,8 +69,8 @@ function HeaderMenu({
     <div
       ref={ref}
       className={`masthead-menu ${className}`}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(true); }}
-      onPointerLeave={(event) => { if (event.pointerType === "mouse") setOpen(false); }}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") { cancelClose(); setOpen(true); } }}
+      onPointerLeave={(event) => { if (event.pointerType === "mouse") closeSoon(); }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
