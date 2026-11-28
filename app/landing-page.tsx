@@ -102,7 +102,6 @@ export default function LandingPage({
                   ))}
                 </span>
               </h2>
-              <p>{p.intro}</p>
             </header>
             <ol className="workflow" role="list">
               <li className="workflow-stage">

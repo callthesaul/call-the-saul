@@ -295,14 +295,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 .process-heading-display { display: block; }
 .process-accent { color: var(--red); }
 .process-line { display: block; }
-.process-heading > p:last-child {
-  max-width: 40rem;
-  margin: 16px auto 0;
-  color: var(--ink-2);
-  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-  line-height: 1.45;
-  text-wrap: balance;
-}
 .workflow { margin: clamp(32px, 3.5vw, 48px) 0 0; padding: 0; list-style: none; }
 .workflow-stage {
   display: grid;
@@ -877,7 +869,6 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
 }
 @media (min-width: 36rem) and (max-height: 43rem) {
   .workflow-scroll[data-pinned] .workflow-sticky { padding-block: 8px; }
-  .workflow-scroll[data-pinned] .process-heading > p:last-child { margin-top: 8px; }
   .workflow-scroll[data-pinned] .workflow { margin-top: 8px; }
   .workflow-scroll[data-pinned] .example-panel { gap: 8px; }
   .workflow-scroll[data-pinned] .profile-standards li { min-height: 36px; }
