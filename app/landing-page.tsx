@@ -1,46 +1,14 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { Check, Landmark, X } from "lucide-react";
 import CookieBanner from "./cookie-banner";
+import { copyFor } from "./copy";
+import type { Cell } from "./copy/types";
 import HeroFilmVideo from "./hero-film-video";
 import SiteHeader from "./site-header";
 import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
 import WorkflowCarousel from "./workflow-carousel";
+import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo } from "../lib/site-metadata";
-
-// AI tools vs traditional law firms vs us. `ok` picks the mark: true ✓, false ✗.
-type Cell = { text: string; ok: boolean };
-const comparisonRows: { question: string; tools: Cell; lawFirms: Cell; us: Cell }[] = [
-  {
-    question: "Who does the work",
-    tools: { text: "You", ok: false },
-    lawFirms: { text: "A lawyer", ok: true },
-    us: { text: "A lawyer, with our legal engine", ok: true },
-  },
-  {
-    question: "Who’s accountable",
-    tools: { text: "You", ok: false },
-    lawFirms: { text: "The law firm", ok: true },
-    us: { text: "A real law firm", ok: true },
-  },
-  {
-    question: "What you receive",
-    tools: { text: "A draft", ok: false },
-    lawFirms: { text: "Finished work", ok: true },
-    us: { text: "Finished work", ok: true },
-  },
-  {
-    question: "How fast",
-    tools: { text: "Instant, then your own time", ok: false },
-    lawFirms: { text: "Days to weeks", ok: false },
-    us: { text: "Within 24 hours", ok: true },
-  },
-  {
-    question: "What it costs",
-    tools: { text: "Cheap, but you carry the risk", ok: false },
-    lawFirms: { text: "The more hours they put in, the more you pay", ok: false },
-    us: { text: "One fee, known upfront", ok: true },
-  },
-];
 
 function ComparisonCell({ cell, label }: { cell: Cell; label: string }) {
   return (
@@ -53,18 +21,6 @@ function ComparisonCell({ cell, label }: { cell: Cell; label: string }) {
   );
 }
 
-// The legal work we take on, as the stops a startup passes through (same tiers as the deck).
-const journey: { stage: string; moment: string; items?: string[]; text?: string[] }[] = [
-  { stage: "Day zero", moment: "You start", items: ["Founders’ agreement", "IP assignment"] },
-  { stage: "Simple", moment: "You hire", items: ["NDA", "Consultancy agreement", "Employment contract"] },
-  {
-    stage: "Complex",
-    moment: "You raise",
-    items: ["MSA, T&Cs, DPA", "Shareholders’ agreement", "Investment agreement", "R&D NDA"],
-  },
-  { stage: "All-in", moment: "You grow", text: ["We take over all your legal work.", "You can stop worrying about it."] },
-];
-
 // Official marks of the AI tools we compare against (nominative use; CC0 drawings, public/icons/icons-credits.json).
 const aiTools = [
   { name: "ChatGPT", file: "openai.svg", width: 27, height: 28 },
@@ -74,21 +30,41 @@ const aiTools = [
 
 const iconProps = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
 
+/* Lines joined with <br />, as the hero's fixed line breaks. */
+function Lines({ lines }: { lines: string[] }) {
+  return lines.map((line, index) => (
+    <Fragment key={line}>
+      {index > 0 && <><br />{" "}</>}
+      {line}
+    </Fragment>
+  ));
+}
+
 export default function LandingPage({
   basePath = "",
   showWaitlist = true,
+  locale = "en",
 }: {
   basePath?: string;
   showWaitlist?: boolean;
+  locale?: Locale;
 }) {
+  const t = copyFor(locale);
+  const { process: p, comparison: c } = t;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t.common.skip}</a>
       {/* Direct child of the page root beside header, main and footer: while open it makes those inert and
           takes focus. Shown fixed at the bottom. */}
-      <CookieBanner basePath={basePath} />
-      <SiteHeader logo={logo} showWaitlist={showWaitlist} basePath={basePath} />
+      <CookieBanner basePath={basePath} locale={locale} />
+      <SiteHeader
+        logo={logo}
+        showWaitlist={showWaitlist}
+        basePath={basePath}
+        locale={locale}
+        languageHrefs={{ en: `${basePath}/`, fa: `${basePath}/fa/` }}
+      />
 
       <main id="main" tabIndex={-1}>
         <section
@@ -100,13 +76,13 @@ export default function LandingPage({
           <HeroFilmVideo basePath={basePath} />
           <div className="hero-film-scrim" aria-hidden="true" />
           <div className="hero-film-copy">
-            <h1 id="hero-title">Lawyer-reviewed<br /> contracts, fast and<br /> priced for startups.</h1>
+            <h1 id="hero-title"><Lines lines={t.hero.title} /></h1>
             <div className="hero-film-row">
-              <p>A lawyer handles it within 24 hours.<br /> One transparent fee.</p>
+              <p><Lines lines={t.hero.sub} /></p>
               {showWaitlist ? (
-                <WaitlistButton className="button button-primary">Join the waitlist</WaitlistButton>
+                <WaitlistButton className="button button-primary" locale={locale}>{t.header.joinWaitlist}</WaitlistButton>
               ) : (
-                <a className="button button-primary" href="#process">See how it works</a>
+                <a className="button button-primary" href="#process">{t.hero.seeHow}</a>
               )}
             </div>
           </div>
@@ -115,33 +91,33 @@ export default function LandingPage({
         <section className="process section-space" aria-labelledby="process-title">
           <WorkflowCarousel id="process">
             <header className="process-heading">
-              <h2 id="process-title" aria-label="Our smart legal engine prepares. Your lawyer reviews and signs off.">
+              <h2 id="process-title" aria-label={p.label}>
                 <span className="process-heading-display" aria-hidden="true">
-                  <span>Our smart legal engine prepares</span>{" "}
-                  <span className="process-expert">
-                    <span className="process-review-line">
-                      <span className="process-accent">Your lawyer</span>{" "}<span className="review-mark"><span className="review-word">reviews and</span></span>
-                    </span>{" "}
-                    <span>signs off</span>
-                  </span>
+                  {p.lines.map(({ accent, text }) => (
+                    <span key={`${accent}${text}`} className="process-line">
+                      {accent && <span className="process-accent">{accent}</span>}
+                      {accent && text ? " " : null}
+                      {text}
+                    </span>
+                  ))}
                 </span>
               </h2>
-              <p>Legal AI tools want to make you faster. We do the work for you.</p>
+              <p>{p.intro}</p>
             </header>
             <ol className="workflow" role="list">
               <li className="workflow-stage">
                 <div className="stage-copy">
-                  <span className="step-number">Step 1</span>
-                  <h3>Send it where your team already works</h3>
-                  <p>We work where you work: Slack, Teams, Trello or email. Drop the contract or request in your channel and the work starts.</p>
+                  <span className="step-number">{p.steps[0].label}</span>
+                  <h3>{p.steps[0].title}</h3>
+                  <p>{p.steps[0].text}</p>
                 </div>
-                <figure className="example-panel" aria-label="Request and reply">
+                <figure className="example-panel" aria-label={p.chat.panel}>
                   <div className="sheet intake-thread">
                     <div className="intake-message card-cycle">
-                      <span className="intake-avatar" aria-hidden="true">T</span>
+                      <span className="intake-avatar" aria-hidden="true">{p.chat.teamAvatar}</span>
                       <div>
-                        <p className="note-label">Your team</p>
-                        <p>We’re bringing on a new developer. Can you draft an NDA before we share our source code?</p>
+                        <p className="note-label">{p.chat.team}</p>
+                        <p>{p.chat.request}</p>
                       </div>
                     </div>
                     <div className="intake-response">
@@ -149,11 +125,11 @@ export default function LandingPage({
                         <span className="intake-avatar intake-avatar-saul"><img {...logo} alt="" /></span>
                         <div>
                           <p className="note-label">Saul</p>
-                          <p>Done ✅ The NDA is ready to send to your developer. Signed off by Sahar, your lead lawyer.</p>
+                          <p>{p.chat.reply}</p>
                         </div>
                       </div>
                       <div className="intake-typing card-cycle" aria-hidden="true">
-                        Saul is typing<span className="typing-dots">...</span>
+                        {p.chat.typing}<span className="typing-dots">...</span>
                       </div>
                     </div>
                   </div>
@@ -161,53 +137,53 @@ export default function LandingPage({
               </li>
               <li className="workflow-stage">
                 <div className="stage-copy">
-                  <span className="step-number">Step 2</span>
-                  <h3>Our smart legal engine runs the first review, adapted to your context</h3>
-                  <p>We apply your confidentiality rules to the first draft of the NDA.</p>
+                  <span className="step-number">{p.steps[1].label}</span>
+                  <h3>{p.steps[1].title}</h3>
+                  <p>{p.steps[1].text}</p>
                 </div>
-                <figure className="example-panel" aria-label="Legal profile">
+                <figure className="example-panel" aria-label={p.profile.panel}>
                   <div className="sheet">
                     <div className="sheet-heading">
-                      <p>Your legal profile</p>
-                      <span className="sheet-meta">Confidentiality</span>
+                      <p>{p.profile.heading}</p>
+                      <span className="sheet-meta">{p.profile.meta}</span>
                     </div>
                     <ul className="profile-standards" role="list">
-                      <li className="card-cycle"><Check {...iconProps} /> Protect source code and technical docs</li>
-                      <li className="card-cycle"><Check {...iconProps} /> Limit use to the agreed project</li>
-                      <li className="card-cycle profile-restriction"><X {...iconProps} /> No sharing without written consent</li>
+                      <li className="card-cycle"><Check {...iconProps} /> {p.profile.items[0]}</li>
+                      <li className="card-cycle"><Check {...iconProps} /> {p.profile.items[1]}</li>
+                      <li className="card-cycle profile-restriction"><X {...iconProps} /> {p.profile.items[2]}</li>
                     </ul>
                   </div>
                 </figure>
               </li>
               <li className="workflow-stage">
                 <div className="stage-copy">
-                  <span className="step-number">Step 3</span>
-                  <h3>An expert lawyer reviews and signs off</h3>
-                  <p>A qualified lawyer checks the NDA line by line and signs off before it’s sent.</p>
+                  <span className="step-number">{p.steps[2].label}</span>
+                  <h3>{p.steps[2].title}</h3>
+                  <p>{p.steps[2].text}</p>
                 </div>
-                <figure className="example-panel" aria-label="Signed-off contract">
+                <figure className="example-panel" aria-label={p.contract.panel}>
                   <div className="sheet">
                     <div className="sheet-heading">
-                      <p>Developer NDA</p>
-                      <span className="signoff-stamp card-cycle"><span aria-hidden="true">✓</span> Signed off by a lawyer</span>
+                      <p>{p.contract.heading}</p>
+                      <span className="signoff-stamp card-cycle"><span aria-hidden="true">✓</span> {p.contract.stamp}</span>
                     </div>
                     <div className="document-clause">
-                      <p className="clause-title">3.1 Use and disclosure</p>
+                      <p className="clause-title">{p.contract.clauseTitle}</p>
                       <p className="clause-text">
-                        The developer may use confidential information for{" "}
+                        {p.contract.before}{" "}
                         <span className="redline">
-                          <del>any business purpose</del>{" "}
-                          <ins>the agreed project only</ins>
-                        </span>. Sharing requires written consent.{" "}
-                        <span className="redline"><del>Subcontractors are exempt.</del></span>
+                          <del>{p.contract.deleted}</del>{" "}
+                          <ins>{p.contract.inserted}</ins>
+                        </span>{p.contract.after}{" "}
+                        <span className="redline"><del>{p.contract.deletedEnd}</del></span>
                       </p>
                     </div>
                   </div>
                   <div className="review-note review-note-card">
                     <span className="note-marker" aria-hidden="true" />
                     <div>
-                      <p className="note-label">Lawyer’s note</p>
-                      <p>Your source code is a company asset. The NDA limits its use to this project.</p>
+                      <p className="note-label">{p.contract.noteLabel}</p>
+                      <p>{p.contract.note}</p>
                     </div>
                   </div>
                 </figure>
@@ -218,11 +194,11 @@ export default function LandingPage({
 
         <section className="comparison section-space" id="comparison" aria-labelledby="comparison-title">
           <div className="shell">
-            <h2 id="comparison-title">We handle the contract work</h2>
-            <p>Send us an agreement to review or tell us what you need drafted</p>
+            <h2 id="comparison-title">{c.title}</h2>
+            <p>{c.intro}</p>
             <div className="comparison-card">
               <table className="comparison-table" role="table">
-                <caption className="visually-hidden">AI tools and traditional law firms compared with Call the Saul</caption>
+                <caption className="visually-hidden">{c.caption}</caption>
                 <colgroup>
                   <col className="comparison-question" />
                   <col className="comparison-tools" />
@@ -231,10 +207,10 @@ export default function LandingPage({
                 </colgroup>
                 <thead role="rowgroup">
                   <tr role="row">
-                    <th scope="col" role="columnheader"><span className="visually-hidden">Question</span></th>
+                    <th scope="col" role="columnheader"><span className="visually-hidden">{c.question}</span></th>
                     <th scope="col" role="columnheader" className="comparison-tools-head">
-                      <span className="comparison-tools-label">AI tools</span>
-                      {/* Decorative: the header reads "AI tools"; the names show on hover. An empty alt
+                      <span className="comparison-tools-label">{c.tools}</span>
+                      {/* Decorative: the header names the column; the tool names show on hover. An empty alt
                           also means a logo that fails to load leaves no broken icon or stray text. */}
                       <span className="comparison-ai-logos" aria-hidden="true">
                         {aiTools.map(({ name, file, width, height }) => (
@@ -243,23 +219,23 @@ export default function LandingPage({
                       </span>
                     </th>
                     <th scope="col" role="columnheader" className="comparison-tools-head">
-                      <span className="comparison-tools-label">Traditional law firms</span>
+                      <span className="comparison-tools-label">{c.lawFirms}</span>
                       <span className="comparison-ai-logos" aria-hidden="true">
                         <Landmark size={26} strokeWidth={1.5} />
                       </span>
                     </th>
                     <th scope="col" role="columnheader">
-                      <span className="comparison-brand"><img {...logo} alt="Call the Saul" /></span>
+                      <span className="comparison-brand"><img {...logo} alt={c.us} /></span>
                     </th>
                   </tr>
                 </thead>
                 <tbody role="rowgroup">
-                  {comparisonRows.map(({ question, tools, lawFirms, us }) => (
+                  {c.rows.map(({ question, tools, lawFirms, us }) => (
                     <tr key={question} role="row">
                       <th scope="row" role="rowheader">{question}</th>
-                      <ComparisonCell cell={tools} label="AI tools" />
-                      <ComparisonCell cell={lawFirms} label="Traditional law firms" />
-                      <ComparisonCell cell={us} label="Call the Saul" />
+                      <ComparisonCell cell={tools} label={c.tools} />
+                      <ComparisonCell cell={lawFirms} label={c.lawFirms} />
+                      <ComparisonCell cell={us} label={c.us} />
                     </tr>
                   ))}
                 </tbody>
@@ -270,9 +246,9 @@ export default function LandingPage({
 
         <section className="section-space contracts" id="firm" aria-labelledby="contracts-title">
           <div className="shell">
-            <h2 id="contracts-title">From day zero to all-in</h2>
+            <h2 id="contracts-title">{t.journey.title}</h2>
             <ol className="journey" role="list">
-              {journey.map(({ stage, moment, items, text }) => (
+              {t.journey.stops.map(({ stage, moment, items, text }) => (
                 <li key={stage} className="journey-stop">
                   <p className="journey-moment">{moment}</p>
                   <h3>{stage}</h3>
@@ -290,15 +266,15 @@ export default function LandingPage({
 
         <section className="partnership section-space" id="partnership" aria-labelledby="partnership-title">
           <div className="shell partnership-inner">
-            <h2 id="partnership-title">Partnership</h2>
+            <h2 id="partnership-title">{t.partnership.title}</h2>
             <div className="partnership-grid">
               <section id="lawyers" aria-labelledby="lawyers-title">
-                <h3 id="lawyers-title">Lawyers</h3>
+                <h3 id="lawyers-title">{t.partnership.lawyers}</h3>
               </section>
               <section id="investors" aria-labelledby="investors-title">
-                <h3 id="investors-title">Investors</h3>
-                <p>Our business model, block by block.</p>
-                <a className="text-link" href={`${basePath}/investors/`}>See the business model</a>
+                <h3 id="investors-title">{t.partnership.investors}</h3>
+                <p>{t.partnership.investorsText}</p>
+                <a className="text-link" href={`${basePath}${localePrefix(locale)}/investors/`}>{t.partnership.investorsLink}</a>
               </section>
             </div>
           </div>
@@ -306,17 +282,17 @@ export default function LandingPage({
 
       </main>
 
-      {showWaitlist && <WaitlistDialog />}
+      {showWaitlist && <WaitlistDialog locale={locale} />}
 
       <footer className="site-footer">
         <div className="shell footer-inner">
           <a className="wordmark" href="#top">
             <img {...logo} alt="Call the Saul" />
           </a>
-          <nav className="footer-links" aria-label="Footer">
-            <a href={`${basePath}/privacy/#cookies`}>Cookies Statement</a>
-            <a href={`${basePath}/privacy/#cookies`} data-cookie-settings>Cookie settings</a>
-            <a href="#top">Back to top</a>
+          <nav className="footer-links" aria-label={t.common.footerLabel}>
+            <a href={`${basePath}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
+            <a href={`${basePath}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
+            <a href="#top">{t.common.backToTop}</a>
           </nav>
         </div>
       </footer>

@@ -2,19 +2,21 @@
 
 import { X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
-import { waitlistFormUrl } from "../lib/site-metadata";
+import { copyFor } from "./copy";
+import type { Locale } from "../lib/i18n";
+import { waitlistFormUrls } from "../lib/site-metadata";
 
 const dialogId = "waitlist-dialog";
 const storageKey = "callthesaul:waitlist";
 const storageEvent = "callthesaul:waitlist-change";
 const joinedMessage = "callthesaul:waitlist-joined";
 const closeMessage = "callthesaul:waitlist-close";
-// Formaloo redirects the form iframe to https://callthesaul.com/waitlist-thanks.html after a
+// Formaloo redirects the form iframe to waitlist-thanks.html (English) or waitlist-thanks-fa.html (Persian) on https://callthesaul.com after a
 // submission; that page posts the joiner's answers and close requests here, so only messages
 // from its origin are accepted.
 const thanksOrigin = "https://callthesaul.com";
 
-// Field alias -> max length. Mirrors the limits in public/waitlist-thanks.html.
+// Field alias -> max length. Mirrors the limits in public/waitlist-thanks.html and public/waitlist-thanks-fa.html.
 const joinerLimits = { name: 100, company: 120, country: 80, role: 80, email: 254 } as const;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -75,8 +77,8 @@ function readStorage() {
   }
 }
 
-function prefilledFormUrl(joiner: Joiner) {
-  const url = new URL(waitlistFormUrl);
+function prefilledFormUrl(joiner: Joiner, locale: Locale) {
+  const url = new URL(waitlistFormUrls[locale]);
   for (const key of Object.keys(joinerLimits) as JoinerField[]) {
     if (joiner[key]) url.searchParams.set(key, joiner[key]);
   }
@@ -84,7 +86,7 @@ function prefilledFormUrl(joiner: Joiner) {
 }
 
 /* A real link to the form, upgraded to open the popup once the page is interactive. */
-export function WaitlistButton({ className, children }: { className?: string; children: ReactNode }) {
+export function WaitlistButton({ className, children, locale = "en" }: { className?: string; children: ReactNode; locale?: Locale }) {
   function open(event: MouseEvent<HTMLAnchorElement>) {
     const dialog = document.getElementById(dialogId);
     if (!(dialog instanceof HTMLDialogElement)) return;
@@ -93,13 +95,14 @@ export function WaitlistButton({ className, children }: { className?: string; ch
   }
 
   return (
-    <a className={className} href={waitlistFormUrl} onClick={open} aria-haspopup="dialog">
+    <a className={className} href={waitlistFormUrls[locale]} onClick={open} aria-haspopup="dialog">
       {children}
     </a>
   );
 }
 
-export default function WaitlistDialog() {
+export default function WaitlistDialog({ locale = "en" }: { locale?: Locale }) {
+  const t = copyFor(locale).waitlist;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const joiner = parseJoiner(useSyncExternalStore(subscribe, readStorage, () => null));
   // Fixed when "Edit my details" is clicked, so a newly saved joiner can't reload the form mid-flow.
@@ -146,20 +149,9 @@ export default function WaitlistDialog() {
   }
 
   const showForm = !joiner || editUrl !== null || showingThanks;
-  const formUrl = editUrl ?? waitlistFormUrl;
+  const formUrl = editUrl ?? waitlistFormUrls[locale];
 
-  let title = "Join the waitlist";
-  let intro = "Tell us a little about your company and we’ll be in touch about early access.";
-  if (showingThanks) {
-    title = "You’re on the waitlist";
-    intro = "Thanks for joining. Your place and your $200 credit are saved.";
-  } else if (editUrl) {
-    title = "Edit your details";
-    intro = "Change anything that’s out of date and submit again.";
-  } else if (joiner) {
-    title = "You’re already on the waitlist";
-    intro = "Your place and your $200 credit are saved.";
-  }
+  const { title, intro } = showingThanks ? t.thanks : editUrl ? t.edit : joiner ? t.already : t.join;
 
   return (
     <dialog
@@ -175,7 +167,7 @@ export default function WaitlistDialog() {
           <h2 id="waitlist-title">{title}</h2>
           <p>{intro}</p>
         </div>
-        <button className="waitlist-close" type="button" onClick={close} aria-label="Close">
+        <button className="waitlist-close" type="button" onClick={close} aria-label={t.close}>
           <X size={18} strokeWidth={1.5} aria-hidden />
         </button>
       </div>
@@ -186,30 +178,30 @@ export default function WaitlistDialog() {
             key={formVersion}
             className="waitlist-embed"
             src={formUrl}
-            title="Join the Call the Saul waitlist"
+            title={t.frameTitle}
             loading="lazy"
           />
           {!showingThanks && (
             <p className="waitlist-fallback">
-              Form not loading? <a href={formUrl} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>
+              {t.notLoading} <a href={formUrl} target="_blank" rel="noopener noreferrer">{t.openInTab}</a>
             </p>
           )}
         </>
       ) : (
         <div className="waitlist-joined">
           <dl className="waitlist-details">
-            <div><dt>Name</dt><dd>{joiner.name}</dd></div>
-            {joiner.company && <div><dt>Company</dt><dd>{joiner.company}</dd></div>}
-            <div><dt>Email</dt><dd>{joiner.email}</dd></div>
+            <div><dt>{t.name}</dt><dd>{joiner.name}</dd></div>
+            {joiner.company && <div><dt>{t.company}</dt><dd>{joiner.company}</dd></div>}
+            <div><dt>{t.email}</dt><dd>{joiner.email}</dd></div>
           </dl>
           <div className="waitlist-joined-actions">
-            <button className="button button-primary" type="button" onClick={close}>Done</button>
-            <button className="waitlist-link" type="button" onClick={() => { setEditUrl(prefilledFormUrl(joiner)); scrollToTop(); }}>
-              Edit my details
+            <button className="button button-primary" type="button" onClick={close}>{t.done}</button>
+            <button className="waitlist-link" type="button" onClick={() => { setEditUrl(prefilledFormUrl(joiner, locale)); scrollToTop(); }}>
+              {t.editDetails}
             </button>
           </div>
           <button className="waitlist-link waitlist-reset" type="button" onClick={() => { writeJoiner(null); scrollToTop(); }}>
-            Join with a different email
+            {t.differentEmail}
           </button>
         </div>
       )}

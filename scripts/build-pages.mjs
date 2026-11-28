@@ -28,7 +28,15 @@ await build({
   build: {
     outDir,
     emptyOutDir: true,
-    rollupOptions: { input: { index: resolve(root, "index.html"), investors: resolve(root, "investors/index.html") } },
+    rollupOptions: {
+      // English at the root, Persian under fa/ (same entries; each HTML file sets its <html lang>)
+      input: {
+        index: resolve(root, "index.html"),
+        investors: resolve(root, "investors/index.html"),
+        fa: resolve(root, "fa/index.html"),
+        "fa-investors": resolve(root, "fa/investors/index.html"),
+      },
+    },
   },
 });
 await build({
