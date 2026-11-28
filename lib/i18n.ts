@@ -13,14 +13,14 @@ export function localDigits(value: string | number, locale: Locale) {
   return locale === "fa" ? text.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]) : text;
 }
 
-/** Where the visitor's language is remembered: set when they pick EN / FA in the menu, or once
-    by the first-visit check in pages-site/locale-redirect.ts. Listed on the privacy page. */
-export const localeStorageKey = "callthesaul:locale";
+/** The language the visitor picked in the EN / FA menu. Only a pick sets it; the first-visit
+    check in pages-site/locale-redirect.ts reads it and never writes it. Listed on the privacy page. */
+export const languageChoiceKey = "callthesaul:language";
 
 /** Remembers the language the visitor picked, so the first-visit check never overrides it. */
 export function rememberLocale(locale: Locale) {
   try {
-    localStorage.setItem(localeStorageKey, locale);
+    localStorage.setItem(languageChoiceKey, locale);
   } catch {
     // Storage blocked (private mode): the choice still applies to this page view.
   }
