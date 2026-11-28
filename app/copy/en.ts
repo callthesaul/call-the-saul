@@ -191,11 +191,11 @@ export const en: Copy = {
     blocks: {
       segments: {
         title: "Customer segments",
-        headline: "Iranian founders, day zero to Series B",
+        headline: "Iranian founders, day zero to Series A",
         items: [
           {
             label: "First users",
-            text: "Iranian startup founders from incorporation to Series B (under 50 people, no in-house lawyer) who need contracts (SHA, NDA, fundraising, employment) or all the company’s legal work done without hiring a lawyer.",
+            text: "Iranian startup founders from incorporation to Series A (under 50 people, no in-house lawyer) who need contracts (SHA, NDA, fundraising, employment) or all the company’s legal work done without hiring a lawyer.",
           },
         ],
       },
