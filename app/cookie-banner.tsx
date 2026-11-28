@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { copyFor } from "./copy";
+import type { Locale } from "../lib/i18n";
 
 type Choice = "necessary" | "all";
 type Consent = { choice: Choice; at: string; version: number };
@@ -78,7 +80,8 @@ function saveConsent(choice: Choice) {
    close button (necessary cookies only). Any element with
    data-cookie-settings (the footer's "Cookie settings" link) reopens it; without JavaScript that
    link simply opens the statement. */
-export default function CookieBanner({ basePath }: { basePath: string }) {
+export default function CookieBanner({ basePath, locale = "en" }: { basePath: string; locale?: Locale }) {
+  const t = copyFor(locale).cookie;
   const stored = useSyncExternalStore<string | null>(subscribe, readStorage, () => null);
   const [reopened, setReopened] = useState(false);
   const [dismissed, setDismissed] = useState(false); // closes the banner even when storage is blocked
@@ -153,26 +156,22 @@ export default function CookieBanner({ basePath }: { basePath: string }) {
       }}
     >
       <div className="cookie-banner-copy">
-        <h2 id="cookie-banner-title">About Your Privacy</h2>
-        <p>
-          This website uses cookies and similar storage. Necessary ones (essential to make our website work) are
-          always on; others are only used if you accept them. You can change your choice at any time with
-          &lsquo;Cookie settings&rsquo; in the footer.
-        </p>
-        <a className="cookie-banner-link" href={`${basePath}/privacy/#cookies`}>Cookies Statement</a>
+        <h2 id="cookie-banner-title">{t.title}</h2>
+        <p>{t.text}</p>
+        <a className="cookie-banner-link" href={`${basePath}/privacy/#cookies`}>{t.statement}</a>
       </div>
       <div className="cookie-banner-actions">
         <button type="button" className="cookie-banner-button" onClick={() => choose("necessary")}>
-          Necessary Cookies Only
+          {t.necessary}
         </button>
         <button type="button" className="cookie-banner-button" onClick={() => choose("all")}>
-          Accept All Cookies
+          {t.all}
         </button>
       </div>
       <button
         type="button"
         className="cookie-banner-close"
-        aria-label="Close (necessary cookies only)"
+        aria-label={t.close}
         onClick={() => choose("necessary")}
       >
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

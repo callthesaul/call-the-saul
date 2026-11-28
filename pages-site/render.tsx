@@ -1,34 +1,42 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
-import { siteLogo, siteTitle } from "../lib/site-metadata";
+import { copyFor } from "../app/copy";
+import { localePrefix, type Locale } from "../lib/i18n";
+import { siteLogo } from "../lib/site-metadata";
 import { PublicInvestorsPage } from "./investors/main";
 import { basePath, PublicLandingPage } from "./main";
 
-/* Pre-renders each static page: its <head> tags and its HTML, hydrated later by its own entry. */
+/* Pre-renders each static page: its <head> tags and its HTML, hydrated later by its own entry.
+   Each page exists in English (at the root) and Persian (under fa/); `path` is the page within
+   its language. */
 const pages = {
-  index: {
-    title: siteTitle,
-    description: "Lawyer-reviewed commercial contracts within 24 hours. One transparent fee.",
-    Page: PublicLandingPage,
-  },
-  investors: {
-    title: "Investors | Call the Saul",
-    description: "A law firm built to scale: the Call the Saul business model on one canvas.",
-    Page: PublicInvestorsPage,
-  },
-} as const;
+  index: { locale: "en", path: "", kind: "landing" },
+  investors: { locale: "en", path: "investors/", kind: "investors" },
+  fa: { locale: "fa", path: "", kind: "landing" },
+  "fa/investors": { locale: "fa", path: "investors/", kind: "investors" },
+} as const satisfies Record<string, { locale: Locale; path: string; kind: "landing" | "investors" }>;
 
 export type PageName = keyof typeof pages;
 export const pageNames = Object.keys(pages) as PageName[];
 
 export function renderPage(name: PageName = "index") {
-  const { title, description, Page } = pages[name];
+  const { locale, path, kind } = pages[name];
+  const { meta } = copyFor(locale);
+  const title = kind === "landing" ? meta.landingTitle : meta.investorsTitle;
+  const description = kind === "landing" ? meta.landingDescription : meta.investorsDescription;
   const head = renderToStaticMarkup(
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="icon" href={`${basePath}${siteLogo.src}`} type="image/webp" />
+      {/* The same page in each language, for search engines */}
+      {(["en", "fa"] as const).map((lang) => (
+        <link key={lang} rel="alternate" hrefLang={lang} href={`${basePath}${localePrefix(lang)}/${path}`} />
+      ))}
     </>,
   );
 
-  return { head, content: renderToString(<Page />) };
+  const content = kind === "landing"
+    ? renderToString(<PublicLandingPage locale={locale} />)
+    : renderToString(<PublicInvestorsPage locale={locale} />);
+  return { head, content };
 }
