@@ -1,8 +1,7 @@
 /* The shape of every visible string on the site. Each language file (en.ts, fa.ts) fills it in
    full, so a missing Persian string is a type error, not a blank on the page. */
 
-export type Cell = { text: string; ok: boolean }; // `ok` picks the mark: true ✓, false ✗
-export type ComparisonRow = { question: string; tools: Cell; lawFirms: Cell; us: Cell };
+export type ServiceItem = { title: string; text: string };
 export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
 // One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
 export type HeadingLine = { accent?: string; text: string };
@@ -59,15 +58,16 @@ export type Copy = {
       note: string;
     };
   };
-  comparison: {
-    title: string;
-    intro: string;
-    caption: string;
-    question: string;
-    tools: string;
-    lawFirms: string;
-    us: string;
-    rows: ComparisonRow[];
+  service: {
+    status: string; exampleLabel: string;
+    deliverableTitle: string; deliverableIntro: string; deliverables: ServiceItem[]; deliveryNote: string;
+    commitmentsTitle: string; commitments: ServiceItem[];
+    trustTitle: string; trustIntro: string; trustItems: ServiceItem[]; privacyLink: string;
+    lawyersText: string; lawyersNote: string; interestAction: string; investorContact: string;
+    visionTitle: string; vision: string; stageTitle: string; stage: string;
+    mayiaTitle: string; layers: ServiceItem[];
+    roadmapTitle: string; roadmap: ServiceItem[];
+    evidenceTitle: string; evidence: string[]; evidenceNote: string;
   };
   journey: { title: string; stops: JourneyStop[] };
   partnership: { title: string; lawyers: string; investors: string; investorsText: string; investorsLink: string };

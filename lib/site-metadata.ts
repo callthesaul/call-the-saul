@@ -1,5 +1,5 @@
-export const siteTitle = "Call the Saul | Commercial contracts, reviewed by lawyers";
-export const siteDescription = "Lawyer-reviewed contracts within 24 hours. One transparent fee. Join the Call the Saul waitlist.";
+export const siteTitle = "Call the Saul | A digital law firm for Iranian businesses";
+export const siteDescription = "Preparing to launch: commercial legal work with an agreed scope and fee, reviewed and signed off by a responsible lawyer. Powered by Mayia.";
 export const siteOrigin = "https://callthesaul.com";
 export const siteLogo = { src: "/call-the-saul-logo-red.webp", width: 640, height: 311 };
 // The waitlist form on Formaloo, one per language (the Persian one is right-to-left, with its own

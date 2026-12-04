@@ -1,7 +1,7 @@
 # Call the Saul: website implementation plan
 
 Date: 2026-12-04
-Status: proposed implementation plan; no product changes implemented
+Status: original plan retained; see the [implementation report](2026-12-05-implementation-report.md) for completed work and remaining dependencies
 Branch: `plan/mayia-law-firm-positioning`
 Baseline: `eb7448e` (local shallow checkout; remote freshness not rechecked for this planning change)
 
@@ -158,4 +158,4 @@ Open operating decisions (not reasons to delay the planning branch): actual enga
 
 ## Plan verification
 
-This branch changes documentation only. Verify Markdown links, referenced file paths, UTF-8 Persian and `git diff --check`; application tests/builds are not needed for this planning commit. Keep private Mayia implementation details and client materials out of this public website repository.
+The original planning branch changes documentation only. Verify Markdown links, referenced file paths, UTF-8 Persian and `git diff --check`; application tests/builds are not needed for the planning commit. Implementation validation is recorded separately in the linked report. Keep private Mayia implementation details and client materials out of this public website repository.

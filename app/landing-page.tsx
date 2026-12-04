@@ -1,32 +1,14 @@
 import { Fragment, type CSSProperties } from "react";
-import { Check, Landmark, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import CookieBanner from "./cookie-banner";
 import { copyFor } from "./copy";
-import type { Cell } from "./copy/types";
+import { ServiceCards } from "./service-details";
 import HeroFilmVideo from "./hero-film-video";
 import SiteHeader from "./site-header";
 import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
-import WorkflowCarousel from "./workflow-carousel";
+
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo } from "../lib/site-metadata";
-
-function ComparisonCell({ cell, label }: { cell: Cell; label: string }) {
-  return (
-    <td role="cell" data-label={label}>
-      <span className="comparison-cell">
-        {cell.ok ? <Check {...iconProps} /> : <X {...iconProps} />}
-        {cell.text}
-      </span>
-    </td>
-  );
-}
-
-// Official marks of the AI tools we compare against (nominative use; CC0 drawings, public/icons/icons-credits.json).
-const aiTools = [
-  { name: "ChatGPT", file: "openai.svg", width: 27, height: 28 },
-  { name: "Gemini", file: "gemini.svg", width: 28, height: 28 },
-  { name: "Claude", file: "claude.svg", width: 28, height: 28 },
-];
 
 const iconProps = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
 
@@ -50,7 +32,7 @@ export default function LandingPage({
   locale?: Locale;
 }) {
   const t = copyFor(locale);
-  const { process: p, comparison: c } = t;
+  const { process: p, service } = t;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
   return (
     <>
@@ -76,6 +58,7 @@ export default function LandingPage({
           <HeroFilmVideo basePath={basePath} />
           <div className="hero-film-scrim" aria-hidden="true" />
           <div className="hero-film-copy">
+            <p className="launch-status">{service.status}</p>
             <h1 id="hero-title"><Lines lines={t.hero.title} /></h1>
             <div className="hero-film-row">
               <p><Lines lines={t.hero.sub} /></p>
@@ -88,8 +71,18 @@ export default function LandingPage({
           </div>
         </section>
 
+        <section className="service-section section-space" aria-labelledby="deliverable-title">
+          <div className="shell">
+            <p className="section-eyebrow">{service.exampleLabel}</p>
+            <h2 id="deliverable-title">{service.deliverableTitle}</h2>
+            <p className="section-intro">{service.deliverableIntro}</p>
+            <ServiceCards items={service.deliverables} />
+            <p className="service-note">{service.deliveryNote}</p>
+          </div>
+        </section>
+
         <section className="process section-space" aria-labelledby="process-title">
-          <WorkflowCarousel id="process">
+          <div className="shell" id="process">
             <header className="process-heading">
               <h2 id="process-title" aria-label={p.label}>
                 <span className="process-heading-display" aria-hidden="true">
@@ -103,6 +96,7 @@ export default function LandingPage({
                 </span>
               </h2>
             </header>
+            <p className="service-note">{service.exampleLabel}</p>
             <ol className="workflow" role="list">
               <li className="workflow-stage">
                 <div className="stage-copy">
@@ -188,58 +182,13 @@ export default function LandingPage({
                 </figure>
               </li>
             </ol>
-          </WorkflowCarousel>
+          </div>
         </section>
 
-        <section className="comparison section-space" id="comparison" aria-labelledby="comparison-title">
+        <section className="service-section service-section-muted section-space" id="comparison" aria-labelledby="commitments-title">
           <div className="shell">
-            <h2 id="comparison-title">{c.title}</h2>
-            <p>{c.intro}</p>
-            <div className="comparison-card">
-              <table className="comparison-table" role="table">
-                <caption className="visually-hidden">{c.caption}</caption>
-                <colgroup>
-                  <col className="comparison-question" />
-                  <col className="comparison-tools" />
-                  <col className="comparison-tools" />
-                  <col className="comparison-firm" />
-                </colgroup>
-                <thead role="rowgroup">
-                  <tr role="row">
-                    <th scope="col" role="columnheader"><span className="visually-hidden">{c.question}</span></th>
-                    <th scope="col" role="columnheader" className="comparison-tools-head">
-                      <span className="comparison-tools-label">{c.tools}</span>
-                      {/* Decorative: the header names the column; the tool names show on hover. An empty alt
-                          also means a logo that fails to load leaves no broken icon or stray text. */}
-                      <span className="comparison-ai-logos" aria-hidden="true">
-                        {aiTools.map(({ name, file, width, height }) => (
-                          <img key={name} src={`${basePath}/icons/${file}`} alt="" title={name} width={width} height={height} />
-                        ))}
-                      </span>
-                    </th>
-                    <th scope="col" role="columnheader" className="comparison-tools-head">
-                      <span className="comparison-tools-label">{c.lawFirms}</span>
-                      <span className="comparison-ai-logos" aria-hidden="true">
-                        <Landmark size={26} strokeWidth={1.5} />
-                      </span>
-                    </th>
-                    <th scope="col" role="columnheader">
-                      <span className="comparison-brand"><img {...logo} alt={c.us} /></span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody role="rowgroup">
-                  {c.rows.map(({ question, tools, lawFirms, us }) => (
-                    <tr key={question} role="row">
-                      <th scope="row" role="rowheader">{question}</th>
-                      <ComparisonCell cell={tools} label={c.tools} />
-                      <ComparisonCell cell={lawFirms} label={c.lawFirms} />
-                      <ComparisonCell cell={us} label={c.us} />
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <h2 id="commitments-title">{service.commitmentsTitle}</h2>
+            <ServiceCards items={service.commitments} />
           </div>
         </section>
 
@@ -263,12 +212,24 @@ export default function LandingPage({
           </div>
         </section>
 
+        <section className="service-section service-section-muted section-space" id="trust" aria-labelledby="trust-title">
+          <div className="shell">
+            <h2 id="trust-title">{service.trustTitle}</h2>
+            <p className="section-intro">{service.trustIntro}</p>
+            <ServiceCards items={service.trustItems} />
+            <a className="text-link" href={`${basePath}${localePrefix(locale)}/privacy/`}>{service.privacyLink}</a>
+          </div>
+        </section>
+
         <section className="partnership section-space" id="partnership" aria-labelledby="partnership-title">
           <div className="shell partnership-inner">
             <h2 id="partnership-title">{t.partnership.title}</h2>
             <div className="partnership-grid">
               <section id="lawyers" aria-labelledby="lawyers-title">
                 <h3 id="lawyers-title">{t.partnership.lawyers}</h3>
+                <p>{service.lawyersText}</p>
+                <p>{service.lawyersNote}</p>
+                {showWaitlist && <WaitlistButton className="text-link" locale={locale}>{service.interestAction}</WaitlistButton>}
               </section>
               <section id="investors" aria-labelledby="investors-title">
                 <h3 id="investors-title">{t.partnership.investors}</h3>
@@ -289,8 +250,8 @@ export default function LandingPage({
             <img {...logo} alt="Call the Saul" />
           </a>
           <nav className="footer-links" aria-label={t.common.footerLabel}>
-            <a href={`${basePath}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
-            <a href={`${basePath}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
+            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
+            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
             <a href="#top">{t.common.backToTop}</a>
           </nav>
         </div>

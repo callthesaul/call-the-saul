@@ -1477,5 +1477,34 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
   [dir="rtl"] .masthead > .wordmark { margin-inline-end: 0; }
   [dir="rtl"] .masthead .header-cta { margin-inline-start: auto; }
 }
-[dir="rtl"] .text-link::after { content: " ←"; }
+[dir="rtl"] .text-link::after { content: none; }
+
+/* Service positioning: reuse the existing red, ink, type and square-card system. */
+.text-link::after { content: none; }
+.launch-status { margin: 0 0 1.25rem; max-width: 34rem; font-size: .9375rem; line-height: 1.6; color: #fff; }
+.hero-film-copy { max-width: 64%; }
+.hero-film-copy .launch-status { border-inline-start: 3px solid #e42a30; padding-inline-start: .8rem; }
+.section-eyebrow { color: var(--red); font-size: .9375rem; font-weight: 500; margin: 0 0 1rem; }
+.section-intro { max-width: 55rem; margin-block: 1.25rem 2rem; font-size: 1.125rem; line-height: 1.8; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-block: 2rem; }
+.service-card { min-width: 0; border-top: 2px solid var(--red); padding: 1.5rem 0; }
+.service-card h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); margin: 0 0 .85rem; }
+.service-card p { margin: 0; font-size: 1.0625rem; line-height: 1.8; color: var(--ink-2); }
+.service-note { max-width: 65rem; font-size: 1rem; line-height: 1.8; color: var(--muted); margin-block: 1.5rem; }
+.service-section-muted { background: var(--surface); }
+.service-section h2, .investor-section h2 { max-width: 60rem; }
+.investor-section { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.investor-vision { max-width: 58rem; font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.6; color: var(--red); }
+.evidence-list { padding-inline-start: 1.5rem; font-size: 1.125rem; line-height: 1.8; }
+.evidence-list li { margin-block: .75rem; }
+.partnership-grid section p { line-height: 1.8; }
+.partnership-grid .text-link { display: inline-flex; margin-top: 1rem; }
+.journey-items + .journey-text { margin-top: 1rem; }
+#process { scroll-margin-top: calc(var(--masthead-height) + 1.5rem); }
+@media (max-width: 48rem) {
+  .service-grid { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}
+@media (max-width: 42rem), (orientation: portrait) and (max-width: 64rem) {
+  .hero-film-copy { max-width: none; }
+}
 [dir="rtl"] .bmc-step svg { transform: scaleX(-1); } /* previous points right, next points left */

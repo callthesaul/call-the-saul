@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { copyFor } from "./copy";
-import type { Locale } from "../lib/i18n";
+import { localePrefix, type Locale } from "../lib/i18n";
 
 type Choice = "necessary" | "all";
 type Consent = { choice: Choice; at: string; version: number };
@@ -158,7 +158,7 @@ export default function CookieBanner({ basePath, locale = "en" }: { basePath: st
       <div className="cookie-banner-copy">
         <h2 id="cookie-banner-title">{t.title}</h2>
         <p>{t.text}</p>
-        <a className="cookie-banner-link" href={`${basePath}/privacy/#cookies`}>{t.statement}</a>
+        <a className="cookie-banner-link" href={`${basePath}${localePrefix(locale)}/privacy/#cookies`}>{t.statement}</a>
       </div>
       <div className="cookie-banner-actions">
         <button type="button" className="cookie-banner-button" onClick={() => choose("necessary")}>
