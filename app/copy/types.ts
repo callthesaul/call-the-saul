@@ -1,7 +1,13 @@
 /* The shape of every visible string on the site. Each language file (en.ts, fa.ts) fills it in
    full, so a missing Persian string is a type error, not a blank on the page. */
 
+export type Cell = { text: string; ok: boolean }; // `ok` picks the mark: true ✓, false ✗
+export type ComparisonRow = { question: string; lawFirms: Cell; us: Cell };
 export type ServiceItem = { title: string; text: string };
+export type PriceItem = { title: string; detail: string; price: string };
+// `featured` is the small red flag above a plan's name (e.g. "Most chosen"); leave it out for none.
+export type PricePlan = { name: string; tagline: string; bestFor: string; items: PriceItem[]; featured?: string };
+export type Faq = { question: string; answer: string };
 export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
 // One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
 export type HeadingLine = { accent?: string; text: string };
@@ -26,6 +32,7 @@ export type Copy = {
     mainNav: string;
     howItWorks: string;
     contracts: string;
+    pricing: string;
     partnership: string;
     forInvestors: string;
     forLawyers: string;
@@ -59,9 +66,8 @@ export type Copy = {
     };
   };
   service: {
-    status: string; exampleLabel: string;
-    deliverableTitle: string; deliverableIntro: string; deliverables: ServiceItem[]; deliveryNote: string;
-    commitmentsTitle: string; commitments: ServiceItem[];
+        deliverableTitle: string; deliverableIntro: string; deliverables: ServiceItem[];
+    commitmentsTitle: string[]; commitments: ServiceItem[];
     trustTitle: string; trustIntro: string; trustItems: ServiceItem[]; privacyLink: string;
     lawyersText: string; lawyersNote: string; interestAction: string; investorContact: string;
     visionTitle: string; vision: string; stageTitle: string; stage: string;
@@ -69,7 +75,18 @@ export type Copy = {
     roadmapTitle: string; roadmap: ServiceItem[];
     evidenceTitle: string; evidence: string[]; evidenceNote: string;
   };
+  comparison: {
+    title: string;
+    intro: string;
+    caption: string;
+    question: string;
+    lawFirms: string;
+    us: string;
+    rows: ComparisonRow[];
+  };
   journey: { title: string; stops: JourneyStop[] };
+  pricing: { title: string; intro: string; plans: PricePlan[]; note: string; quote: string };
+  faq: { title: string; items: Faq[] };
   partnership: { title: string; lawyers: string; investors: string; investorsText: string; investorsLink: string };
   cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
   waitlist: {

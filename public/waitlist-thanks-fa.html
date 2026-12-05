@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>در فهرست انتظار هستید | Call the Saul</title>
+  <title>اطلاعات شما دریافت شد | Call the Saul</title>
   <style>
     /* Persian copy of waitlist-thanks.html: the Persian waitlist form redirects here. Keep the <script> identical to the English page (origins, limits, storage key); only the strings differ. */
     @font-face { font-family: Vazirmatn; src: url("./fonts/vazirmatn-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -61,11 +61,11 @@
 </head>
 <body>
   <main>
-    <span class="stamp">✓ ثبت‌نام تأیید شد</span>
-    <h1 id="title">در فهرست انتظار هستید</h1>
-    <p id="message">ممنون که پیوستید. ایمیل تأیید در راه است.</p>
-    <div class="credit"><span>پیشنهاد دسترسی زودهنگام</span><strong>۳ قرارداد اول، رایگان</strong></div>
-    <p style="margin-top:24px">با شروع پذیرش، دربارهٔ نیاز شرکتتان و ظرفیت خدمات با شما تماس می‌گیریم. دامنهٔ کار، زمان تحویل و دفعات اصلاح پیش از شروع توافق می‌شود. ثبت‌نام به‌معنای شروع کار حقوقی نیست.</p>
+    <span class="stamp">✓ اطلاعات دریافت شد</span>
+    <h1 id="title">اطلاعات شما دریافت شد</h1>
+    <p id="message">از تماس شما سپاسگزاریم. ایمیل تأیید برای شما ارسال می‌شود.</p>
+    <div class="credit"><span>پیشنهاد مؤسسه</span><strong>سه قرارداد نخست، رایگان</strong></div>
+    <p style="margin-top:24px">همکاران ما در خصوص نیاز حقوقی شرکت با شما تماس خواهند گرفت. دامنهٔ خدمات، زمان تحویل و دفعات اصلاح پیش از آغاز کار توافق می‌شود. ثبت اطلاعات به منزلهٔ آغاز خدمات حقوقی نیست.</p>
     <a class="done" id="back" href="https://callthesaul.com/fa/">بازگشت به callthesaul.com</a>
     <button class="done" id="close" type="button" hidden>بستن</button>
   </main>
@@ -85,10 +85,10 @@
       var valid = joiner.name !== "" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(joiner.email);
 
       var firstName = joiner.name.split(/\s+/)[0];
-      if (firstName) document.getElementById("title").textContent = firstName + "، ممنون";
+      if (firstName) document.getElementById("title").textContent = "با سپاس، " + firstName;
       if (valid) {
         document.getElementById("message").textContent =
-          "در فهرست انتظار هستید. ایمیل تأیید به " + joiner.email + " فرستاده شد.";
+          "اطلاعات شما دریافت شد. ایمیل تأیید به " + joiner.email + " ارسال شد.";
       }
 
       var inPopup = window.parent !== window;

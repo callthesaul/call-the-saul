@@ -6,6 +6,15 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* Persian contract text: Amiri (OFL, public/fonts/amiri-license.txt), a classic book Naskh like the Persian
+   fonts of Word, so the sample contract reads as a typeset document rather than site text */
+@font-face {
+  font-family: Amiri;
+  src: url("/fonts/amiri-arabic-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 @font-face {
   font-family: Caveat;
   src: url("/fonts/caveat-latin.woff2") format("woff2");
@@ -1247,7 +1256,7 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .hero-film-video[data-state="blocked"], .hero-film-video[data-state="error"] { visibility: hidden; }
 .hero-film-video::-webkit-media-controls-start-playback-button { display: none !important; }
 
-/* "AI tools" column head: normal case, larger, with the ChatGPT, Gemini and Claude marks under it */
+/* Law-firm column head: normal case, larger, with the landmark mark under it */
 .comparison-table thead th.comparison-tools-head { vertical-align: middle; }
 .comparison-tools-label {
   display: block;
@@ -1425,8 +1434,8 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 @keyframes journey-draw-x { from { transform: scaleX(0); } }
 @keyframes journey-draw-y { from { transform: scaleY(0); } }
 
-/* Comparison on phones: one card per question; each answer sits under its small label (AI tools,
-   Traditional law firms, Call the Saul) so it gets the full card width. The table keeps explicit
+/* Comparison on phones: one card per question; each answer sits under its small label (Traditional
+   law firms, Call the Saul) so it gets the full card width. The table keeps explicit
    ARIA roles in the markup, since display: block drops table semantics in some browsers. */
 @media (max-width: 42rem) {
   .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table th, .comparison-table td { display: block; width: auto; }
@@ -1481,9 +1490,7 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 
 /* Service positioning: reuse the existing red, ink, type and square-card system. */
 .text-link::after { content: none; }
-.launch-status { margin: 0 0 1.25rem; max-width: 34rem; font-size: .9375rem; line-height: 1.6; color: #fff; }
 .hero-film-copy { max-width: 64%; }
-.hero-film-copy .launch-status { border-inline-start: 3px solid #e42a30; padding-inline-start: .8rem; }
 .section-eyebrow { color: var(--red); font-size: .9375rem; font-weight: 500; margin: 0 0 1rem; }
 .section-intro { max-width: 55rem; margin-block: 1.25rem 2rem; font-size: 1.125rem; line-height: 1.8; }
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-block: 2rem; }
@@ -1501,10 +1508,43 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .partnership-grid .text-link { display: inline-flex; margin-top: 1rem; }
 .journey-items + .journey-text { margin-top: 1rem; }
 #process { scroll-margin-top: calc(var(--masthead-height) + 1.5rem); }
+/* Comparison: two answer columns (law firms, us) now that the AI tools column is gone. */
+.comparison-question { width: 30%; }
+.comparison-tools { width: 35%; }
+.comparison-firm { width: 35%; }
 @media (max-width: 48rem) {
   .service-grid { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
 }
 @media (max-width: 42rem), (orientation: portrait) and (max-width: 64rem) {
   .hero-film-copy { max-width: none; }
 }
+/* Pricing and FAQ: same system as the service cards (red top rule, square corners, grey hairlines, no shadows). */
+.price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); margin-top: 2.5rem; }
+.price-plan { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--red); padding-top: 1.5rem; }
+.price-flag { align-self: flex-start; margin: 0 0 .75rem; padding: .2rem .6rem; background: var(--red); color: #fff; font-family: var(--display); font-size: .8125rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.price-plan h3 { margin: 0 0 .5rem; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.price-tagline { margin: 0; font-size: 1.125rem; color: var(--ink); }
+.price-best { margin: .35rem 0 1.25rem; font-size: 1rem; color: var(--muted); }
+.price-items { margin: 0 0 1.75rem; padding: 0; list-style: none; border-top: 1px solid var(--line); flex: 1; }
+.price-items li { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.price-item-name { display: grid; gap: .2rem; min-width: 0; }
+.price-item-name strong { font-weight: 600; color: var(--ink); font-size: 1.0625rem; }
+.price-item-name span { color: var(--muted); font-size: .9375rem; }
+.price-amount { flex-shrink: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--ink); white-space: nowrap; }
+.price-plan .button { align-self: flex-start; }
+.price-note { max-width: 60rem; margin-top: 2rem; font-size: .9375rem; line-height: 1.8; color: var(--muted); }
+.faq-list { max-width: 60rem; margin-top: 2rem; border-top: 1px solid var(--line-strong); }
+.faq-item { border-bottom: 1px solid var(--line-strong); }
+.faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.25rem; cursor: pointer; list-style: none; font-family: var(--display); font-weight: 600; font-size: clamp(1.125rem, 1.6vw, 1.375rem); color: var(--ink); }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; flex-shrink: 0; color: var(--red); font-size: 1.5rem; line-height: 1; }
+.faq-item[open] summary::after { content: "\2212"; }
+.faq-item p { margin: 0 0 1.5rem; max-width: 52rem; font-size: 1.0625rem; line-height: 1.8; color: var(--ink-2); }
+[lang="fa"] .faq-item summary, [lang="fa"] .price-amount { line-height: 1.5; }
+@media (max-width: 48rem) {
+  .price-grid { grid-template-columns: minmax(0, 1fr); }
+  .price-items li { flex-direction: column; align-items: flex-start; gap: .35rem; }
+}
+/* Persian contract clause: the hosted document-style Naskh (see @font-face at the top). */
+[lang="fa"] .clause-text { font-family: Amiri, serif; font-size: 1.25rem; line-height: 1.8; }
 [dir="rtl"] .bmc-step svg { transform: scaleX(-1); } /* previous points right, next points left */

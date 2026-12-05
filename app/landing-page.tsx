@@ -1,14 +1,27 @@
 import { Fragment, type CSSProperties } from "react";
-import { Check, X } from "lucide-react";
+import { Check, Landmark, X } from "lucide-react";
 import CookieBanner from "./cookie-banner";
 import { copyFor } from "./copy";
+import type { Cell } from "./copy/types";
 import { ServiceCards } from "./service-details";
+import { FaqList, PricePlans } from "./pricing-faq";
 import HeroFilmVideo from "./hero-film-video";
 import SiteHeader from "./site-header";
 import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
 
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo } from "../lib/site-metadata";
+
+function ComparisonCell({ cell, label }: { cell: Cell; label: string }) {
+  return (
+    <td role="cell" data-label={label}>
+      <span className="comparison-cell">
+        {cell.ok ? <Check {...iconProps} /> : <X {...iconProps} />}
+        {cell.text}
+      </span>
+    </td>
+  );
+}
 
 const iconProps = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
 
@@ -32,7 +45,7 @@ export default function LandingPage({
   locale?: Locale;
 }) {
   const t = copyFor(locale);
-  const { process: p, service } = t;
+  const { process: p, comparison: c, service } = t;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
   return (
     <>
@@ -58,10 +71,9 @@ export default function LandingPage({
           <HeroFilmVideo basePath={basePath} />
           <div className="hero-film-scrim" aria-hidden="true" />
           <div className="hero-film-copy">
-            <p className="launch-status">{service.status}</p>
             <h1 id="hero-title"><Lines lines={t.hero.title} /></h1>
             <div className="hero-film-row">
-              <p><Lines lines={t.hero.sub} /></p>
+              {t.hero.sub.length > 0 && <p><Lines lines={t.hero.sub} /></p>}
               {showWaitlist ? (
                 <WaitlistButton className="button button-primary" locale={locale}>{t.header.joinWaitlist}</WaitlistButton>
               ) : (
@@ -71,13 +83,18 @@ export default function LandingPage({
           </div>
         </section>
 
+        <section className="service-section service-section-muted section-space" id="commitments" aria-labelledby="commitments-title">
+          <div className="shell">
+            <h2 id="commitments-title"><Lines lines={service.commitmentsTitle} /></h2>
+            <ServiceCards items={service.commitments} />
+          </div>
+        </section>
+
         <section className="service-section section-space" aria-labelledby="deliverable-title">
           <div className="shell">
-            <p className="section-eyebrow">{service.exampleLabel}</p>
             <h2 id="deliverable-title">{service.deliverableTitle}</h2>
             <p className="section-intro">{service.deliverableIntro}</p>
             <ServiceCards items={service.deliverables} />
-            <p className="service-note">{service.deliveryNote}</p>
           </div>
         </section>
 
@@ -96,7 +113,6 @@ export default function LandingPage({
                 </span>
               </h2>
             </header>
-            <p className="service-note">{service.exampleLabel}</p>
             <ol className="workflow" role="list">
               <li className="workflow-stage">
                 <div className="stage-copy">
@@ -152,7 +168,7 @@ export default function LandingPage({
                 <div className="stage-copy">
                   <span className="step-number">{p.steps[2].label}</span>
                   <h3>{p.steps[2].title}</h3>
-                  <p>{p.steps[2].text}</p>
+                  {p.steps[2].text && <p>{p.steps[2].text}</p>}
                 </div>
                 <figure className="example-panel" aria-label={p.contract.panel}>
                   <div className="sheet">
@@ -185,10 +201,43 @@ export default function LandingPage({
           </div>
         </section>
 
-        <section className="service-section service-section-muted section-space" id="comparison" aria-labelledby="commitments-title">
+        <section className="comparison section-space" id="comparison" aria-labelledby="comparison-title">
           <div className="shell">
-            <h2 id="commitments-title">{service.commitmentsTitle}</h2>
-            <ServiceCards items={service.commitments} />
+            <h2 id="comparison-title">{c.title}</h2>
+            <p>{c.intro}</p>
+            <div className="comparison-card">
+              <table className="comparison-table" role="table">
+                <caption className="visually-hidden">{c.caption}</caption>
+                <colgroup>
+                  <col className="comparison-question" />
+                  <col className="comparison-tools" />
+                  <col className="comparison-firm" />
+                </colgroup>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader"><span className="visually-hidden">{c.question}</span></th>
+                    <th scope="col" role="columnheader" className="comparison-tools-head">
+                      <span className="comparison-tools-label">{c.lawFirms}</span>
+                      <span className="comparison-ai-logos" aria-hidden="true">
+                        <Landmark size={26} strokeWidth={1.5} />
+                      </span>
+                    </th>
+                    <th scope="col" role="columnheader">
+                      <span className="comparison-brand"><img {...logo} alt={c.us} /></span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup">
+                  {c.rows.map(({ question, lawFirms, us }) => (
+                    <tr key={question} role="row">
+                      <th scope="row" role="rowheader">{question}</th>
+                      <ComparisonCell cell={lawFirms} label={c.lawFirms} />
+                      <ComparisonCell cell={us} label={c.us} />
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -209,6 +258,25 @@ export default function LandingPage({
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="section-space pricing" id="pricing" aria-labelledby="pricing-title">
+          <div className="shell">
+            <h2 id="pricing-title">{t.pricing.title}</h2>
+            <p className="section-intro">{t.pricing.intro}</p>
+            <PricePlans
+              plans={t.pricing.plans}
+              action={showWaitlist && <WaitlistButton className="button button-primary" locale={locale}>{t.pricing.quote}</WaitlistButton>}
+            />
+            <p className="price-note">{t.pricing.note}</p>
+          </div>
+        </section>
+
+        <section className="service-section service-section-muted section-space" id="faq" aria-labelledby="faq-title">
+          <div className="shell">
+            <h2 id="faq-title">{t.faq.title}</h2>
+            <FaqList items={t.faq.items} />
           </div>
         </section>
 
