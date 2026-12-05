@@ -379,7 +379,7 @@ export const en: Copy = {
         ]
       }
     ],
-    "reviewNote": "The fees above are for drafting. Review and amendment of a contract received from the other party is charged at 60 per cent of the drafting fee for that contract.",
+    "reviewNote": "The fees above are for drafting. Review and amendment of a contract received from the other party is charged at a 40 per cent discount, equal to 60 per cent of the drafting fee for that contract.",
     "quote": "Request a quote",
     "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements."
   },
