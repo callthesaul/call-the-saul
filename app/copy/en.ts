@@ -170,16 +170,20 @@ export const en: Copy = {
     "title": "Corporate legal services",
     "stops": [
       {
-        "moment": "Formation",
-        "stage": "Company formation and registration",
+        "moment": "Pre-formation and formation",
+        "stage": "Pre-formation and company formation",
         "items": [
+          "Advice on the choice of company type and shareholding structure",
+          "Pre-incorporation agreements between founders",
+          "Share allocation and vesting agreements",
+          "Confidentiality agreements between founders",
+          "Assignment of intellectual property to the company",
           "Registration of limited liability and private joint-stock companies",
           "Preparation of articles of association",
-          "Founders’ agreements",
           "Preparation of minutes and registration of company changes"
         ],
         "text": [
-          "Sound incorporation of the company and accurate documentation of shareholder and board resolutions."
+          "From the founders’ agreement before registration to the sound incorporation of the company and accurate documentation of shareholder and board resolutions."
         ]
       },
       {
@@ -248,8 +252,8 @@ export const en: Copy = {
             "price": "From 3 million toman"
           },
           {
-            "title": "Company formation services",
-            "detail": "Registration, articles of association, founders’ agreement",
+            "title": "Pre-formation and company formation services",
+            "detail": "Pre-incorporation agreements, registration, articles of association",
             "price": "From 9 million toman"
           }
         ]
