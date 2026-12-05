@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>You’re on the waitlist | Call the Saul</title>
+  <title>Your details have been received | Call the Saul</title>
   <style>
-    @font-face { font-family: Aspekta; src: url("/fonts/aspekta-variable.woff2") format("woff2"); font-weight: 50 1000; font-display: swap; }
-    @font-face { font-family: "Falcon Medium"; src: url("/fonts/falcon-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: Aspekta; src: url("./fonts/aspekta-variable.woff2") format("woff2"); font-weight: 50 1000; font-display: swap; }
+    @font-face { font-family: "Falcon Medium"; src: url("./fonts/falcon-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -63,10 +63,11 @@
 </head>
 <body>
   <main>
-    <span class="stamp">✓ Waitlist confirmed</span>
-    <h1 id="title">You’re on the waitlist</h1>
-    <p id="message">Thanks for joining. A confirmation email is on its way.</p>
-    <div class="credit"><span>Your early access offer</span><strong>First 3 contracts free</strong></div>
+    <span class="stamp">✓ Details received</span>
+    <h1 id="title">Your details have been received</h1>
+    <p id="message">Thank you for contacting us. A confirmation email will be sent to you.</p>
+    <div class="credit"><span>Our offer</span><strong>First three contracts free</strong></div>
+    <p style="margin-top:24px">A member of our team will contact you regarding your company’s legal requirements. The scope of services, delivery time and number of revisions are agreed before work begins. Submitting your details does not constitute the start of legal services.</p>
     <a class="done" id="back" href="https://callthesaul.com/">Back to callthesaul.com</a>
     <button class="done" id="close" type="button" hidden>Close</button>
   </main>
@@ -86,10 +87,10 @@
       var valid = joiner.name !== "" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(joiner.email);
 
       var firstName = joiner.name.split(/\s+/)[0];
-      if (firstName) document.getElementById("title").textContent = "Thanks, " + firstName;
+      if (firstName) document.getElementById("title").textContent = "Thank you, " + firstName;
       if (valid) {
         document.getElementById("message").textContent =
-          "You’re on the waitlist. A confirmation email is on its way to " + joiner.email + ".";
+          "Your details have been received. A confirmation email has been sent to " + joiner.email + ".";
       }
 
       var inPopup = window.parent !== window;

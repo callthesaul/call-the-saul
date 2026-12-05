@@ -1,326 +1,595 @@
 import type { Copy } from "./types";
 
 export const en: Copy = {
-  meta: {
-    landingTitle: "Call the Saul | Commercial contracts, reviewed by lawyers",
-    landingDescription: "Lawyer-reviewed commercial contracts within 24 hours. One transparent fee.",
-    investorsTitle: "Investors | Call the Saul",
-    investorsDescription: "A law firm built to scale: the Call the Saul business model on one canvas.",
+  "meta": {
+    "landingTitle": "Call the Saul | Intelligent legal practice, your company’s legal mind",
+    "landingDescription": "Corporate legal services at a fixed fee, approved by a lawyer: contract drafting and review, company registration and ongoing legal counsel.",
+    "investorsTitle": "Building a digital corporate law firm | Call the Saul",
+    "investorsDescription": "Our Iran-first strategy and path from contract assignments to ongoing corporate legal services."
   },
-  common: {
-    skip: "Skip to content",
-    homeLabel: "Call the Saul home",
-    footerLabel: "Footer",
-    cookiesStatement: "Cookies Statement",
-    cookieSettings: "Cookie settings",
-    backToTop: "Back to top",
+  "common": {
+    "skip": "Skip to content",
+    "homeLabel": "Call the Saul home",
+    "footerLabel": "Footer",
+    "cookiesStatement": "Privacy & cookies",
+    "cookieSettings": "Cookie settings",
+    "backToTop": "Back to top"
   },
-  header: {
-    mainNav: "Main navigation",
-    howItWorks: "How it works",
-    contracts: "Contracts",
-    partnership: "Partnership",
-    forInvestors: "For investors",
-    forLawyers: "For lawyers",
-    joinWaitlist: "Join the waitlist",
-    compare: "Compare",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    menu: "Menu",
-    language: "Language",
+  "header": {
+    "mainNav": "Main navigation",
+    "howItWorks": "How we work",
+    "contracts": "Services",
+    "partnership": "Partnership",
+    "forInvestors": "For investors",
+    "forLawyers": "For lawyers",
+    "joinWaitlist": "Contact us",
+    "compare": "Compare",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "language": "Language",
+    "pricing": "Fees"
   },
-  hero: {
-    title: ["Lawyer-reviewed", "contracts, fast and", "priced for startups."],
-    sub: ["A lawyer handles it within 24 hours.", "One transparent fee."],
-    seeHow: "See how it works",
-  },
-  process: {
-    label: "Smart like a startup. Trusted like a law firm.",
-    lines: [
-      { text: "Smart like a startup." },
-      { accent: "Trusted like a law firm.", text: "" },
+  "hero": {
+    "title": [
+      "Expert lawyers,",
+      "the foundation of our credibility."
     ],
-    steps: [
-      {
-        label: "Step 1",
-        title: "Send it where your team already works",
-        text: "We work where you work: Slack, Teams, Trello or email. Drop the contract or request in your channel and the work starts.",
-      },
-      {
-        label: "Step 2",
-        title: "Our smart legal engine runs the first review, adapted to your context",
-        text: "We apply your confidentiality rules to the first draft of the NDA.",
-      },
-      {
-        label: "Step 3",
-        title: "An expert lawyer reviews and signs off",
-        text: "A qualified lawyer checks the NDA line by line and signs off before it’s sent.",
-      },
+    "sub": [
+      "The market will not wait for you;",
+      "why should you wait for a lawyer?"
     ],
-    chat: {
-      panel: "Request and reply",
-      team: "Your team",
-      teamAvatar: "T",
-      request: "We’re bringing on a new developer. Can you draft an NDA before we share our source code?",
-      reply: "Done ✅ The NDA is ready to send to your developer. Signed off by Sahar, your lead lawyer.",
-      typing: "Saul is typing",
-    },
-    profile: {
-      panel: "Legal profile",
-      heading: "Your legal profile",
-      meta: "Confidentiality",
-      items: ["Protect source code and technical docs", "Limit use to the agreed project", "No sharing without written consent"],
-    },
-    contract: {
-      panel: "Signed-off contract",
-      heading: "Developer NDA",
-      stamp: "Signed off by a lawyer",
-      clauseTitle: "3.1 Use and disclosure",
-      before: "The developer may use confidential information for",
-      deleted: "any business purpose",
-      inserted: "the agreed project only",
-      after: ". Sharing requires written consent.",
-      deletedEnd: "Subcontractors are exempt.",
-      noteLabel: "Lawyer’s note",
-      note: "Your source code is a company asset. The NDA limits its use to this project.",
-    },
+    "seeHow": "Explore the service"
   },
-  comparison: {
-    title: "We handle the contract work",
-    intro: "Send us an agreement to review or tell us what you need drafted",
-    caption: "AI tools and traditional law firms compared with Call the Saul",
-    question: "Question",
-    tools: "AI tools",
-    lawFirms: "Traditional law firms",
-    us: "Call the Saul",
-    rows: [
+  "process": {
+    "label": "Technology in service of legal work; final approval by a corporate lawyer.",
+    "lines": [
       {
-        question: "Who does the work",
-        tools: { text: "You", ok: false },
-        lawFirms: { text: "A lawyer", ok: true },
-        us: { text: "A lawyer, with our legal engine", ok: true },
+        "text": "Technology in service of legal work;"
       },
       {
-        question: "Who’s accountable",
-        tools: { text: "You", ok: false },
-        lawFirms: { text: "The law firm", ok: true },
-        us: { text: "A real law firm", ok: true },
-      },
-      {
-        question: "What you receive",
-        tools: { text: "A draft", ok: false },
-        lawFirms: { text: "Finished work", ok: true },
-        us: { text: "Finished work", ok: true },
-      },
-      {
-        question: "How fast",
-        tools: { text: "Instant, then your own time", ok: false },
-        lawFirms: { text: "Days to weeks", ok: false },
-        us: { text: "Within 24 hours", ok: true },
-      },
-      {
-        question: "What it costs",
-        tools: { text: "Cheap, but you carry the risk", ok: false },
-        lawFirms: { text: "The more hours they put in, the more you pay", ok: false },
-        us: { text: "One fee, known upfront", ok: true },
-      },
+        "accent": "final approval by a corporate lawyer.",
+        "text": ""
+      }
     ],
-  },
-  // The legal work we take on, as the stops a startup passes through (same tiers as the deck).
-  journey: {
-    title: "From day zero to all-in",
-    stops: [
-      { stage: "Day zero", moment: "You start", items: ["Founders’ agreement", "IP assignment"] },
-      { stage: "Simple", moment: "You hire", items: ["NDA", "Consultancy agreement", "Employment contract"] },
+    "steps": [
       {
-        stage: "Complex",
-        moment: "You raise",
-        items: ["MSA, T&Cs, DPA", "Shareholders’ agreement", "Investment agreement", "R&D NDA"],
+        "label": "Request",
+        "title": "Submit your legal request",
+        "text": "Submit any legal request or question, whatever its scale. A response is provided within 24 hours at most, and the fee and delivery time are confirmed before work begins."
       },
-      { stage: "All-in", moment: "You grow", text: ["We take over all your legal work.", "You can stop worrying about it."] },
+      {
+        "label": "Smart system",
+        "title": "Preparation by the smart system",
+        "text": "The smart system designed by our firm prepares the draft on the basis of your company’s information and records, identifies high-risk points and completes repetitive tasks quickly."
+      },
+      {
+        "label": "Lawyer approval",
+        "title": "Review and final approval by the responsible lawyer",
+        "text": "No document is delivered without a lawyer’s review and approval; the final deliverable is accurate and ready to use."
+      }
     ],
-  },
-  partnership: {
-    title: "Partnership",
-    lawyers: "Lawyers",
-    investors: "Investors",
-    investorsText: "Our business model, block by block.",
-    investorsLink: "See the business model",
-  },
-  cookie: {
-    title: "About Your Privacy",
-    text: "This website uses cookies and similar storage. Necessary ones (essential to make our website work) are always on; others are only used if you accept them. You can change your choice at any time with ‘Cookie settings’ in the footer.",
-    statement: "Cookies Statement",
-    necessary: "Necessary Cookies Only",
-    all: "Accept All Cookies",
-    close: "Close (necessary cookies only)",
-  },
-  waitlist: {
-    join: { title: "Join the waitlist", intro: "Tell us a little about your company and we’ll be in touch about early access." },
-    thanks: { title: "You’re on the waitlist", intro: "Thanks for joining. Your place and your first 3 free contracts are saved." },
-    edit: { title: "Edit your details", intro: "Change anything that’s out of date and submit again." },
-    already: { title: "You’re already on the waitlist", intro: "Your place and your first 3 free contracts are saved." },
-    close: "Close",
-    frameTitle: "Join the Call the Saul waitlist",
-    notLoading: "Form not loading?",
-    openInTab: "Open it in a new tab",
-    name: "Name",
-    company: "Company",
-    email: "Email",
-    done: "Done",
-    editDetails: "Edit my details",
-    differentEmail: "Join with a different email",
-  },
-  investors: {
-    eyebrow: "Investors",
-    title: "A law firm built to scale",
-    intro: "Our business model on one canvas. Open any block for the detail, or let it walk you through.",
-  },
-  canvas: {
-    title: "Business model",
-    walk: "Walk me through it",
-    tour: "Walk-through",
-    previous: "Previous block",
-    next: "Next block",
-    play: "Play",
-    pause: "Pause",
-    end: "End walk-through",
-    readMore: "Read more",
-    close: "Close",
-    blocks: {
-      segments: {
-        title: "Customer segments",
-        headline: "Iranian founders, day zero to Series A",
-        items: [
-          {
-            label: "First users",
-            text: "Iranian startup founders from incorporation to Series A (under 50 people, no in-house lawyer) who need contracts (SHA, NDA, fundraising, employment) or all the company’s legal work done without hiring a lawyer.",
-          },
-        ],
-      },
-      value: {
-        title: "Value propositions",
-        headline: "A law firm at startup speed, signed by a lawyer",
-        items: [
-          {
-            label: "Problem",
-            text: "Early-stage founders skip legal work because law firms are slow and expensive, AI tools give drafts they can’t trust, and legal language is hard to follow.",
-          },
-          {
-            label: "Why us",
-            text: "A law firm at startup speed and price that speaks founders’ language; a lawyer confirms every piece of work and takes responsibility for it.",
-          },
-        ],
-      },
-      channels: {
-        title: "Channels",
-        headline: "Investor referrals in, work done in their chat",
-        items: [
-          {
-            label: "Discover",
-            text: "Investors, accelerators and founder communities refer their portfolio companies, plus the website waitlist with the first 3 contracts free.",
-          },
-          {
-            label: "Access and buy",
-            text: "Founders sign up on the website, then send work and get it back in their own Slack, Teams, Trello or email, paying a fixed fee per job or an All-in plan.",
-          },
-        ],
-      },
-      relationships: {
-        title: "Customer relationships",
-        headline: "One lead lawyer who explains everything",
-        items: [
-          {
-            label: "Onboard and support",
-            text: "A short setup connects Saul to the team’s chat and builds their legal profile. Each client gets one lead lawyer who explains every piece of work in plain language, including by voice note.",
-          },
-          {
-            label: "Retain",
-            text: "The legal profile and lead lawyer remember the company, so every new job is faster than the last. Clients move from single jobs to the All-in plan as they grow.",
-          },
-        ],
-      },
-      revenue: {
-        title: "Revenue streams",
-        headline: "Fixed fee per job, or All-in monthly",
-        items: [
-          {
-            label: "Who pays, and for what",
-            text: "Founders and startups pay for finished, lawyer-signed legal work: per document at a fixed fee by complexity (day zero, simple, complex), or a monthly All-in plan.",
-          },
-          { label: "How we charge", text: "The price is set before work starts and paid by card or invoice. No hourly billing." },
-        ],
-      },
-      resources: {
-        title: "Key resources",
-        headline: "Licensed lawyers and a legal knowledge graph",
-        items: [
-          {
-            label: "People and assets",
-            text: "Qualified lawyers in each target country who sign off the work, the law firm’s licence and professional liability insurance, and a small product team.",
-          },
-          {
-            label: "Technology and data",
-            text: "The smart legal engine that does the first review, a legal knowledge graph linking each client’s company, contracts, clauses and past decisions, Saul’s connections to Slack, Teams, Trello and email, and a library of tested templates and clause positions.",
-          },
-        ],
-      },
-      activities: {
-        title: "Key activities",
-        headline: "Our legal engine reviews, a lawyer signs off in 24 hours",
-        items: [
-          {
-            label: "Deliver",
-            text: "Take requests in the client’s chat, run our smart legal engine’s first review against the knowledge graph and the client’s legal profile, then a lawyer checks, explains and signs off the work within 24 hours.",
-          },
-          {
-            label: "Build and grow",
-            points: [
-              "Lawyers build and maintain the playbooks the legal engine follows",
-              "Every finished job improves the legal engine, the knowledge graph and the template library",
-              "Recruit and train partner lawyers",
-              "Win clients through investor and founder-community partnerships",
-            ],
-          },
-        ],
-      },
-      partners: {
-        title: "Key partnerships",
-        headline: "Local lawyers, AI models, chat tools and Formaloo",
-        items: [
-          {
-            label: "Delivery partners",
-            points: [
-              "Independent lawyers and small law firms in each country, who review, sign off and take responsibility for the work",
-              "AI model providers",
-              "Slack, Teams and Trello, for the chat integrations",
-              "Formaloo, for the waitlist and client intake, e-signature on finished documents, and part of each client’s company brain",
-            ],
-          },
-          {
-            label: "Growth partners",
-            text: "VCs, accelerators and founder communities refer their portfolio companies in exchange for perks such as the first 3 contracts free; incorporation services send day-zero founders.",
-          },
-        ],
-      },
-      costs: {
-        title: "Cost structure",
-        headline: "Lawyer fees first, legal engine and team second",
-        items: [
-          {
-            label: "Operate",
-            points: [
-              "Lawyer fees per signed-off job, the largest variable cost",
-              "Professional liability insurance and licensing",
-              "AI model usage, plus Formaloo and other software subscriptions",
-            ],
-          },
-          {
-            label: "Build and grow",
-            text: "A small product team to build the legal engine, the knowledge graph and the integrations; the free first contracts for the waitlist and partner perks; marketing through founder communities.",
-          },
-        ],
-      },
+    "chat": {
+      "panel": "Request and reply",
+      "team": "Your team",
+      "teamAvatar": "T",
+      "request": "A new developer is joining the team. Before granting access to our source code, please prepare a non-disclosure agreement (NDA).",
+      "reply": "The review is complete. The revised non-disclosure agreement, a summary of the changes and the responsible lawyer’s approval are attached.",
+      "typing": "Saul is typing"
     },
+    "profile": {
+      "panel": "Legal file",
+      "heading": "Company legal file",
+      "meta": "Confidentiality",
+      "items": [
+        "Protection of source code and technical documentation",
+        "Use solely within the agreed project",
+        "No disclosure without written consent"
+      ]
+    },
+    "contract": {
+      "panel": "Signed-off contract",
+      "heading": "Developer non-disclosure agreement",
+      "stamp": "Signed off by a lawyer",
+      "clauseTitle": "3.1 Use and disclosure",
+      "before": "The developer may use confidential information",
+      "deleted": "for any business purpose",
+      "inserted": "solely within the scope of the agreed project",
+      "after": ". Disclosure is subject to written consent.",
+      "deletedEnd": "Subcontractors are exempt from this clause.",
+      "noteLabel": "Lawyer’s note",
+      "note": "Source code is a company asset. This clause limits its use to the agreed project."
+    }
   },
+  "comparison": {
+    "title": "Entrust your company’s contract work to us",
+    "intro": "Submit your contract for review, or specify the contract you require.",
+    "caption": "Traditional law firms compared with Call the Saul",
+    "question": "Matter",
+    "lawFirms": "Traditional law firms",
+    "us": "Call the Saul",
+    "rows": [
+      {
+        "question": "Performed by",
+        "lawFirms": {
+          "text": "A lawyer",
+          "ok": true
+        },
+        "us": {
+          "text": "A lawyer, supported by our smart system",
+          "ok": true
+        }
+      },
+      {
+        "question": "Legal responsibility",
+        "lawFirms": {
+          "text": "The law firm",
+          "ok": true
+        },
+        "us": {
+          "text": "The firm and the responsible lawyer",
+          "ok": true
+        }
+      },
+      {
+        "question": "Deliverable",
+        "lawFirms": {
+          "text": "Final document",
+          "ok": true
+        },
+        "us": {
+          "text": "Final document, with lawyer approval",
+          "ok": true
+        }
+      },
+      {
+        "question": "Turnaround",
+        "lawFirms": {
+          "text": "Several days to several weeks",
+          "ok": false
+        },
+        "us": {
+          "text": "Within 24 hours at most",
+          "ok": true
+        }
+      },
+      {
+        "question": "Fees",
+        "lawFirms": {
+          "text": "Based on hours worked, and unpredictable",
+          "ok": false
+        },
+        "us": {
+          "text": "Fixed and agreed before work begins",
+          "ok": true
+        }
+      }
+    ]
+  },
+  "journey": {
+    "title": "Corporate legal services",
+    "stops": [
+      {
+        "moment": "Formation",
+        "stage": "Company formation and registration",
+        "items": [
+          "Registration of limited liability and private joint-stock companies",
+          "Preparation of articles of association",
+          "Founders’ agreements",
+          "Preparation of minutes and registration of company changes"
+        ],
+        "text": [
+          "Sound incorporation of the company and accurate documentation of shareholder and board resolutions."
+        ]
+      },
+      {
+        "moment": "Commercial activity",
+        "stage": "Commercial contracts",
+        "items": [
+          "Drafting and review of commercial contracts",
+          "Service and contractor agreements",
+          "Sales and agency agreements",
+          "Non-disclosure agreements (NDA)"
+        ],
+        "text": [
+          "Drafting and review of the contracts that underpin the company’s commercial activity, ready for signature."
+        ]
+      },
+      {
+        "moment": "Fundraising",
+        "stage": "Investment and shares",
+        "items": [
+          "Investment agreements",
+          "Shareholders’ agreements",
+          "Capital increases",
+          "Transfer of shares and share interests"
+        ],
+        "text": [
+          "Protection of the rights of founders and the company, from the first funding round to the entry of new shareholders."
+        ]
+      },
+      {
+        "moment": "Organisational growth",
+        "stage": "Human resources and intellectual property",
+        "items": [
+          "Employment and collaboration agreements",
+          "Consultancy agreements",
+          "Internal regulations and policies",
+          "Trademark registration"
+        ],
+        "text": [
+          "Employment relationships founded on sound contracts, and intellectual property retained by the company."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Fees",
+    "intro": "The fee for each service is set before work begins, with no hourly billing and no hidden costs.",
+    "plans": [
+      {
+        "name": "Fixed-fee services",
+        "tagline": "Defined scope, set fee",
+        "bestFor": "Suitable for one-off services with a defined deliverable",
+        "items": [
+          {
+            "title": "Contract review and amendment",
+            "detail": "Service, contractor and sales contracts",
+            "price": "From 1.5 million toman"
+          },
+          {
+            "title": "Contract drafting",
+            "detail": "Commercial, partnership and investment contracts",
+            "price": "From 4 million toman"
+          },
+          {
+            "title": "Minutes and registration of changes",
+            "detail": "Capital increases, change of directors, share transfers",
+            "price": "From 3 million toman"
+          },
+          {
+            "title": "Company formation services",
+            "detail": "Registration, articles of association, founders’ agreement",
+            "price": "From 9 million toman"
+          }
+        ]
+      },
+      {
+        "name": "Ongoing legal counsel",
+        "featured": "Recommended",
+        "tagline": "Continuous legal support for your company",
+        "bestFor": "Suitable for growing companies with ongoing legal needs",
+        "items": [
+          {
+            "title": "Company legal adviser",
+            "detail": "Legal advice whenever required",
+            "price": "From 6 million toman per month"
+          },
+          {
+            "title": "Dedicated legal team",
+            "detail": "All of the company’s day-to-day legal affairs",
+            "price": "From 12 million toman per month"
+          },
+          {
+            "title": "Part-time general counsel",
+            "detail": "Management of the company’s legal affairs on a part-time basis",
+            "price": "From 25 million toman per month"
+          }
+        ]
+      }
+    ],
+    "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements.",
+    "quote": "Request a quote"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "question": "How does working with the firm operate?",
+        "answer": "You submit your request through the contact form. Before work begins, the scope of services, fee and delivery time are confirmed. Under ongoing counsel arrangements, a dedicated lawyer is responsible for the company’s affairs, and specialist lawyers in the relevant field contribute to specialised matters."
+      },
+      {
+        "question": "How quickly are requests answered?",
+        "answer": "Every request is answered within 24 hours at most. The delivery time for each service is confirmed, together with its fee, before work begins."
+      },
+      {
+        "question": "Which areas does the firm cover?",
+        "answer": "The firm focuses on corporate and commercial law, including company formation and registration, commercial contracts, investment and shares, employment relations and intellectual property. If a matter falls outside the firm’s areas of expertise, you will be informed at the outset."
+      },
+      {
+        "question": "How are the quality of services and legal responsibility assured?",
+        "answer": "All services are reviewed and approved by a specialist lawyer, who bears professional responsibility for them. The smart system increases the speed of work, but decisions and final approval always rest with the lawyer."
+      },
+      {
+        "question": "What role does the firm’s smart system play?",
+        "answer": "The smart system designed by the firm is used for legal research, preparation of first drafts and identification of risks. Repetitive tasks are performed by the system, while legal analysis, strategy and final review remain the lawyer’s responsibility."
+      },
+      {
+        "question": "How are fees determined?",
+        "answer": "Fees are not charged by the hour. A fixed fee for each service is confirmed before work begins, and payment is made only for services you have approved."
+      }
+    ]
+  },
+  "partnership": {
+    "title": "Work with us",
+    "lawyers": "Lawyers",
+    "investors": "Investors",
+    "investorsText": "The firm’s strategy, the role of technology and our development plan.",
+    "investorsLink": "Information for investors"
+  },
+  "cookie": {
+    "title": "About Your Privacy",
+    "text": "This website uses cookies and similar storage. Necessary ones (essential to make our website work) are always on; others are only used if you accept them. You can change your choice at any time with ‘Cookie settings’ in the footer.",
+    "statement": "Cookies Statement",
+    "necessary": "Necessary Cookies Only",
+    "all": "Accept All Cookies",
+    "close": "Close (necessary cookies only)"
+  },
+  "waitlist": {
+    "join": {
+      "title": "Contact us",
+      "intro": "Please submit your contact details and a member of our team will contact you regarding your company’s legal requirements. Submitting your details does not constitute the start of legal services. Your first three contracts are provided free of charge."
+    },
+    "thanks": {
+      "title": "Your details have been received",
+      "intro": "Thank you for contacting us. A member of our team will be in touch shortly. Your three free contracts are reserved."
+    },
+    "edit": {
+      "title": "Edit your details",
+      "intro": "Please amend any details that have changed and resubmit."
+    },
+    "already": {
+      "title": "Your details are already registered",
+      "intro": "A member of our team will be in touch shortly. Your three free contracts are reserved."
+    },
+    "close": "Close",
+    "frameTitle": "Contact Call the Saul",
+    "notLoading": "Is the form not loading?",
+    "openInTab": "Open in a new tab",
+    "name": "Name",
+    "company": "Company",
+    "email": "Email",
+    "done": "Done",
+    "editDetails": "Edit my details",
+    "differentEmail": "Use a different email"
+  },
+  "investors": {
+    "eyebrow": "For investors",
+    "title": "Building a digital corporate law firm for Iran",
+    "intro": "Call the Saul starts with defined commercial assignments and aims to grow into a continuing legal partner for companies."
+  },
+  "canvas": {
+    "title": "Business model",
+    "walk": "Explore step by step",
+    "tour": "Walk-through",
+    "previous": "Previous block",
+    "next": "Next block",
+    "play": "Play",
+    "pause": "Pause",
+    "end": "End walk-through",
+    "readMore": "Read more",
+    "close": "Close",
+    "blocks": {
+      "segments": {
+        "title": "Target customers",
+        "headline": "Growing Iranian companies with recurring legal needs",
+        "items": [
+          {
+            "label": "Initial audience",
+            "text": "Revenue-generating startups and small technology and B2B service companies without a full-time legal team. We are testing demand around recurring customer, contractor and hiring agreements."
+          },
+          {
+            "label": "Expansion",
+            "text": "Larger SMEs and corporate teams as specialist coverage and delivery capacity develop."
+          }
+        ]
+      },
+      "value": {
+        "title": "Value proposition",
+        "headline": "Completed legal work, with a responsible lawyer",
+        "items": [
+          {
+            "label": "The service",
+            "text": "An agreed legal deliverable, a fee and delivery time set before work begins, and review and final sign-off by the responsible lawyer."
+          },
+          {
+            "label": "What we are testing",
+            "text": "Whether clients value consistent delivery and continuity enough to purchase repeatedly."
+          }
+        ]
+      },
+      "channels": {
+        "title": "Acquisition and access",
+        "headline": "Trusted introductions, a clear way to request work",
+        "items": [
+          {
+            "label": "Acquisition",
+            "text": "Founder networks, investors, accelerators, accountants and company-service providers are proposed referral channels. Referrals and paid demand will be measured separately."
+          },
+          {
+            "label": "Access",
+            "text": "Clients reach us through the contact form. Communication and document-delivery channels are agreed with each client."
+          }
+        ]
+      },
+      "relationships": {
+        "title": "Client relationships",
+        "headline": "A continuing legal relationship",
+        "items": [
+          {
+            "label": "Service design",
+            "text": "A responsible lawyer, clear communication and a record of the company’s instructions and decisions. Specialist escalation and reviewer coverage are part of the operating model."
+          },
+          {
+            "label": "Retention",
+            "text": "Test repeat assignments before offering a monthly service with defined capacity, response standards and separately scoped exceptions."
+          }
+        ]
+      },
+      "revenue": {
+        "title": "Revenue",
+        "headline": "An agreed fee per assignment; recurring service later",
+        "items": [
+          {
+            "label": "Initial model",
+            "text": "Fixed-scope assignments with agreed deliverables, revision allowances and delivery times. Price is confirmed before work begins."
+          },
+          {
+            "label": "Recurring model",
+            "text": "A planned monthly service for repeat needs, with defined capacity. The first 3 free contracts are an acquisition cost to account for, not evidence of paid demand."
+          }
+        ]
+      },
+      "resources": {
+        "title": "Key resources",
+        "headline": "Legal expertise, client context and a smart system",
+        "items": [
+          {
+            "label": "Legal delivery",
+            "text": "Qualified Iranian corporate and commercial lawyers, maintained playbooks, review standards and client relationships. The legal team and service arrangements are being developed."
+          },
+          {
+            "label": "Technology",
+            "text": "Our smart system is the underlying technology. Call the Saul builds the client experience and delivery operation around it; platform access alone does not establish service quality."
+          }
+        ]
+      },
+      "activities": {
+        "title": "Key activities",
+        "headline": "Scope, prepare, review, approve and deliver",
+        "items": [
+          {
+            "label": "Delivery",
+            "text": "Understand the request, assess suitability and conflicts, agree scope and price, assign the work, prepare with technology support, obtain lawyer approval and deliver with explanations."
+          },
+          {
+            "label": "Improvement",
+            "text": "Measure review time, revisions, quality, deadline performance and repeat purchases. Improve reusable playbooks through reviewed learning with appropriate data permissions."
+          }
+        ]
+      },
+      "partners": {
+        "title": "Partners and suppliers",
+        "headline": "Lawyers, referral partners and technology providers",
+        "items": [
+          {
+            "label": "Delivery and distribution",
+            "text": "Specialist lawyers extend coverage; founder networks and business-service providers can introduce clients. Relationships must be established before they are presented as partnerships."
+          },
+          {
+            "label": "Technology suppliers",
+            "text": "Our smart system supports the delivery model. Formaloo currently hosts the contact form. Other software suppliers and future integrations support operations rather than replace legal responsibility."
+          }
+        ]
+      },
+      "costs": {
+        "title": "Cost structure",
+        "headline": "Account for the whole assignment",
+        "items": [
+          {
+            "label": "Delivery costs",
+            "text": "Lawyer preparation and review, supervision, intake, client communication, revisions and variable smart-system/AI costs."
+          },
+          {
+            "label": "Building the firm",
+            "text": "Recruitment, service operations, technology support, customer acquisition and free introductory work. Track contribution after all delivery costs, alongside fixed overhead."
+          }
+        ]
+      }
+    }
+  },
+  "service": {
+    "deliverableTitle": "You receive a ready-to-use document, not merely a legal opinion",
+    "deliverableIntro": "Whether you require a new contract or have received one from the other party, you receive the final version, tailored to your company’s requirements and ready to send, together with a brief, clear explanation of the changes, key clauses and risks.",
+    "deliverables": [
+      {
+        "title": "Final version of the document",
+        "text": "The final version of the document, together with a marked-up version showing changes where required."
+      },
+      {
+        "title": "Key points and matters for decision",
+        "text": "An explanation of the changes made, the legal risks and the matters on which the company must decide."
+      },
+      {
+        "title": "Approval of the responsible lawyer",
+        "text": "An approval record stating the responsible lawyer and the reviewed version of the document."
+      }
+    ],
+    "commitmentsTitle": [
+      "One message to your lawyer;",
+      "message received, contract on its way."
+    ],
+    "commitments": [
+      {
+        "title": "Response within 24 hours",
+        "text": "Every legal request receives a response within 24 hours at most, so that your company’s legal affairs keep pace with its business."
+      },
+      {
+        "title": "Lawyer approval on every deliverable",
+        "text": "All documents and legal opinions are reviewed and approved by a lawyer before delivery. No deliverable is issued by the smart system alone."
+      },
+      {
+        "title": "Fixed legal fees",
+        "text": "Fees are not charged by the hour. The fee for each service is set and agreed before work begins, and no unforeseen charges will be made."
+      }
+    ],
+    "trustTitle": "Transparency from the outset",
+    "trustIntro": "Before any matter is accepted, the responsible lawyer is introduced and the terms of engagement are agreed in writing.",
+    "trustItems": [
+      {
+        "title": "Company documents",
+        "text": "The contact form is intended solely for contact details. Please do not send confidential documents or contracts through it."
+      },
+      {
+        "title": "Data protection",
+        "text": "Arrangements for document access, data processing, storage location and retention periods are set out in the terms of engagement."
+      }
+    ],
+    "privacyLink": "Privacy and cookie policy",
+    "lawyersText": "The firm is expanding its network of lawyers specialising in corporate and commercial law. The collaboration model is based on defined matters, careful review and clear explanations to clients.",
+    "lawyersNote": "Lawyers interested in working with us may submit their contact details through the form.",
+    "interestAction": "Express interest in collaborating",
+    "investorContact": "Interested in the business? Leave your contact details to start a conversation.",
+    "visionTitle": "Our ambition",
+    "vision": "To become Iran’s largest corporate law firm, starting with the recurring legal needs of growing businesses.",
+    "stageTitle": "Where we are today",
+    "stage": "Our first commercial test is a focused service for paying pilot clients. The model below describes our intended business and the assumptions we will test.",
+    "mayiaTitle": "One service, three responsibilities",
+    "layers": [
+      {
+        "title": "Smart system",
+        "text": "The technology foundation for preparation and workflow support."
+      },
+      {
+        "title": "Call the Saul",
+        "text": "The client relationship, scope, pricing, assignment and delivery operation."
+      },
+      {
+        "title": "Responsible lawyers",
+        "text": "Legal judgment, final review, signed approval and specialist escalation."
+      }
+    ],
+    "roadmapTitle": "Grow through reliable delivery",
+    "roadmap": [
+      {
+        "title": "Prove the first service",
+        "text": "Test defined assignments with paying companies and measure delivery quality and full cost."
+      },
+      {
+        "title": "Build recurring relationships",
+        "text": "Learn from repeat purchases and offer a monthly service with defined capacity."
+      },
+      {
+        "title": "Expand corporate coverage",
+        "text": "Add specialist expertise and larger clients as quality and delivery capacity are demonstrated."
+      }
+    ],
+    "evidenceTitle": "What we need to demonstrate",
+    "evidence": [
+      "Repeat paid demand from the right companies.",
+      "Consistent quality, acceptable review time and delivery within the agreed schedule.",
+      "Positive contribution after lawyer time, revisions, support and technology costs."
+    ],
+    "evidenceNote": "These are validation milestones, not claims of achieved traction or financial performance."
+  }
 };

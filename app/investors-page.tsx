@@ -2,12 +2,12 @@ import BusinessModelCanvas from "./business-model-canvas";
 import CookieBanner from "./cookie-banner";
 import { copyFor } from "./copy";
 import SiteHeader from "./site-header";
-import WaitlistDialog from "./waitlist-dialog";
+import { ServiceCards } from "./service-details";
+import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo } from "../lib/site-metadata";
 
-/* The investors page: the business model canvas on its own screen, linked from the
-   Investors card in the landing page's Partnership section. */
+/* Iran-first investor narrative and business model hypotheses. */
 export default function InvestorsPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
@@ -32,7 +32,30 @@ export default function InvestorsPage({ basePath = "", locale = "en" }: { basePa
             <h1>{t.investors.title}</h1>
             <p>{t.investors.intro}</p>
           </header>
+          <section className="investor-section" aria-labelledby="vision-title">
+            <h2 id="vision-title">{t.service.visionTitle}</h2>
+            <p className="investor-vision">{t.service.vision}</p>
+          </section>
+          <section className="investor-section" aria-labelledby="stage-title">
+            <h2 id="stage-title">{t.service.stageTitle}</h2>
+            <p className="section-intro">{t.service.stage}</p>
+          </section>
+          <section className="investor-section" aria-labelledby="mayia-title">
+            <h2 id="mayia-title">{t.service.mayiaTitle}</h2>
+            <ServiceCards items={t.service.layers} />
+          </section>
           <BusinessModelCanvas locale={locale} />
+          <section className="investor-section" aria-labelledby="roadmap-title">
+            <h2 id="roadmap-title">{t.service.roadmapTitle}</h2>
+            <ServiceCards items={t.service.roadmap} />
+          </section>
+          <section className="investor-section" aria-labelledby="evidence-title">
+            <h2 id="evidence-title">{t.service.evidenceTitle}</h2>
+            <ul className="evidence-list">{t.service.evidence.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className="service-note">{t.service.evidenceNote}</p>
+            <p>{t.service.investorContact}</p>
+            <WaitlistButton className="button button-primary" locale={locale}>{t.service.interestAction}</WaitlistButton>
+          </section>
         </div>
       </main>
 
@@ -44,8 +67,8 @@ export default function InvestorsPage({ basePath = "", locale = "en" }: { basePa
             <img {...logo} alt="Call the Saul" />
           </a>
           <nav className="footer-links" aria-label={t.common.footerLabel}>
-            <a href={`${basePath}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
-            <a href={`${basePath}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
+            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
+            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
             <a href="#top">{t.common.backToTop}</a>
           </nav>
         </div>

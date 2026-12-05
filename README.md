@@ -1,10 +1,53 @@
-# vinext-starter
+# Call the Saul
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+The bilingual early-access website for Call the Saul, a startup building a digital corporate law firm for businesses in Iran. The proposed service sells completed legal assignments reviewed and signed off by a responsible lawyer. Mayia is the underlying technology; Call the Saul manages the client relationship and service delivery.
+
+This repository is the marketing and investor website. It does **not** call Mayia, process legal documents, operate a client portal or implement lawyer sign-off. The current content distinguishes planned services and business hypotheses from demonstrated operations. It runs on [vinext](https://github.com/cloudflare/vinext), with shared React pages and static deployment targets.
+
+## Pages and content
+
+| Route | Purpose |
+| --- | --- |
+| `/`, `/fa/` | English and Persian service, process, trust and collaboration pages |
+| `/investors/`, `/fa/investors/` | Vision, startup stage, Mayia relationship, nine-block canvas and validation roadmap |
+| `/privacy/`, `/fa/privacy/` | Localized early-access privacy and browser-storage information |
+| `/waitlist-thanks.html`, `/waitlist-thanks-fa.html` | Formaloo return pages; not indexed |
+
+- `app/copy/en.ts` and `app/copy/fa.ts` contain paired copy, checked against `app/copy/types.ts`.
+- `app/landing-page.tsx`, `app/investors-page.tsx` and `app/service-details.tsx` render the shared content. `app/business-model-canvas.tsx` provides the interactive canvas.
+- `app/globals.css` contains the visual system, responsive layouts and RTL styles. Fonts, decorative film and static policy/confirmation pages live in `public/`.
+- `pages-site/` and `scripts/build-pages.mjs` prerender and hydrate the four React pages for static hosting. Static HTML must contain the main content before JavaScript runs.
+- `lib/site-metadata.ts` holds the site identity and real form destinations; locale metadata is also supplied by the dictionaries.
+
+## Early access and launch dependencies
+
+The public calls to action open the existing English or Persian **Formaloo** form in a dialog, with a direct-link fallback. Both static and Sites builds include this integration. The confirmation pages send validated, length-limited registration details to allowed parent origins, and the dialog can remember registration details in local storage. The existing first-three-contracts-free offer is preserved. Registration does not start a legal engagement.
+
+The lawyer and investor interest links currently use the same general-interest form. Dedicated contact destinations, verified team profiles and firm details have not been supplied. Optional need/urgency fields, the country selector and email templates are controlled in Formaloo, not in this checkout; changing this site does not update them.
+
+Before accepting legal assignments, establish the engagement entity and responsible lawyers, pilot scope, fees, delivery and revision terms, signed approval mechanism, document access and processing policies, and Mayia's operational/commercial arrangement. Do not publish unverified credentials, customer counts, security assurances or delivery guarantees. The current film and document panels are illustrative, not evidence of live integrations or customer work.
+
+The legacy `POST /api/interest` route and the D1 `inquiries` table remain in the full-stack build. The public Formaloo flow does not use this endpoint. Static hosting does not provide API routes or D1 persistence.
+
+See the [implementation plan](docs/plans/2026-12-04-mayia-law-firm-website.md), [startup assessment](docs/plans/2026-12-04-startup-assessment.md) and [implementation report](docs/plans/2026-12-05-implementation-report.md).
+
+## Local development and checks
+
+Use Node.js 24 and a compatible npm version (minimum Node requirement below). Install the lockfile with `npm run install:ci`, then run `npm run dev`. The commands below validate the shared source and deployment formats:
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run build:github
+npm run build:cloudflare
+```
+
+The full build can clear `dist/`; run the static builds afterwards when comparing outputs. Preview `dist/cloudflare` through a local static server for root-path QA. Mount `dist/github` under `/call-the-saul/` when testing its default base path. Check both languages, mobile and desktop, policy links, canvas controls, waitlist open/close/focus and language switching. Do not submit production registrations as part of routine QA.
 
 ## Static landing page deployments
 
-These builds serve the landing page and animated walkthrough without the waitlist form. They share the same page source as the Sites build.
+These builds serve the landing pages, investor canvas, policies and embedded Formaloo waitlist. They share the same page source as the Sites build. Building a branch does not publish it.
 
 - **GitHub Pages:** The `Deploy GitHub Pages` workflow publishes `dist/github` from `main`. Set the Pages publishing source to **GitHub Actions**. To build locally, run `npm ci` and `npm run build:github`. The project path defaults to `/call-the-saul`. Set `PAGES_BASE_PATH` to an empty string for a root site.
 - **Cloudflare Pages:** Connect this repository in **Workers & Pages → Create → Pages → Connect to Git**. Select `main` as the production branch, **None** as the framework preset, `npm run build:cloudflare` as the build command, and `dist/cloudflare` as the output directory. Use Node.js 24. For a Direct Upload project, run `npm ci`, `npm run build:cloudflare`, and `npx wrangler pages deploy dist/cloudflare --project-name <project-name> --branch main` after signing into Wrangler.
@@ -22,7 +65,7 @@ The Sites initializer copies the shared starter and selects managed-linux only w
 
 Run `node <plugin-root>/scripts/configure-execution-profile.mjs` only when the profile is unknown for the current checkout and environment. Profile changes do not alter tracked source or require reinstalling otherwise-valid dependencies; restart an existing preview to use the new selection. Do not commit or upload `.sites-runtime/`.
 
-This starter does not use `wrangler.jsonc`.
+This project does not use `wrangler.jsonc`.
 
 Publish archives outside the source checkout or under its ignored `outputs/` directory. Local `.env*`, `.dev.vars*`, TypeScript build state, and tool runtime directories are ignored; keep the hosting manifest, migrations, and authored scripts in source control.
 
@@ -57,7 +100,7 @@ Local tool usage metrics are disabled by default. Set `WRANGLER_SEND_METRICS=tru
 - the remaining `scripts/` files select execution profiles and run installation, development, and builds; the plugin's helpers orchestrate the Sites lifecycle
 - `dist/` contains generated deployment output; `.vinext/`, `.wrangler/`, and `.sites-runtime/` contain ignored local tool state
 - `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
+- `db/schema.ts` defines the legacy `inquiries` table; the public form uses Formaloo
 - `@cloudflare/workers-types` provides Worker types; `cloudflare-env.d.ts` declares optional `DB`/`BUCKET` bindings—update these declarations if binding names change
 - `examples/d1/` contains an optional D1 example surface
 - `drizzle.config.ts` supports local migration generation when needed

@@ -180,6 +180,7 @@ export default function SiteHeader({
         <div className="masthead-links">
           <a className="masthead-link" href={`${home}#process`}>{t.howItWorks}</a>
           <a className="masthead-link" href={`${home}#firm`}>{t.contracts}</a>
+          <a className="masthead-link" href={`${home}#pricing`}>{t.pricing}</a>
         </div>
         <a className="wordmark" href={home || "#top"} aria-label={copyFor(locale).common.homeLabel}>
           <img {...logo} alt="" />
@@ -228,6 +229,7 @@ export default function SiteHeader({
       <nav id="mobile-nav" className="mobile-nav" aria-label={t.menu} hidden={!navOpen}>
         <a href={`${home}#process`} onClick={closeNav}>{t.howItWorks}</a>
         <a href={`${home}#firm`} onClick={closeNav}>{t.contracts}</a>
+        <a href={`${home}#pricing`} onClick={closeNav}>{t.pricing}</a>
         <p className="mobile-nav-group">{t.partnership}</p>
         <a className="mobile-nav-sub" href={investorsHref} onClick={closeNav}>{t.forInvestors}</a>
         <a className="mobile-nav-sub" href={`${home}#lawyers`} onClick={closeNav}>{t.forLawyers}</a>
