@@ -3,11 +3,11 @@ import type { Copy } from "./types";
 export const en: Copy = {
   "meta": {
     "landingTitle": "Call the Saul | Intelligent legal practice, your company’s legal mind",
-    "landingDescription": "Corporate legal services at a fixed fee, approved by a lawyer: contract drafting and review, company registration and ongoing legal counsel.",
+    "landingDescription": "Corporate legal services at a fixed fee, approved by a lawyer: contract drafting and review, pre-incorporation agreements and ongoing legal counsel.",
     "investorsTitle": "Building a digital corporate law firm | Call the Saul",
     "investorsDescription": "Our Iran-first strategy and path from contract assignments to ongoing corporate legal services.",
     "pricingTitle": "Fees | Call the Saul",
-    "pricingDescription": "Fixed fees for each contract and corporate legal service: from pre-incorporation agreements and company registration to commercial contracts, investment and ongoing legal counsel."
+    "pricingDescription": "Fixed fees for each contract and corporate legal service: from pre-incorporation agreements to commercial contracts, investment and ongoing legal counsel."
   },
   "common": {
     "skip": "Skip to content",
@@ -180,12 +180,10 @@ export const en: Copy = {
           "Share allocation and vesting agreements",
           "Confidentiality agreements between founders",
           "Assignment of intellectual property to the company",
-          "Registration of limited liability and private joint-stock companies",
-          "Preparation of articles of association",
-          "Preparation of minutes and registration of company changes"
+          "Preparation of articles of association"
         ],
         "text": [
-          "From the founders’ agreement before registration to the sound incorporation of the company and accurate documentation of shareholder and board resolutions."
+          "From the founders’ agreement before incorporation to the articles of association and the company’s founding legal documents."
         ]
       },
       {
@@ -258,23 +256,8 @@ export const en: Copy = {
             "price": "3.5 million toman"
           },
           {
-            "title": "Registration of a limited liability company",
-            "detail": "Preparation of documents through to registration",
-            "price": "7 million toman"
-          },
-          {
-            "title": "Registration of a private joint-stock company",
-            "detail": "Preparation of documents through to registration",
-            "price": "9 million toman"
-          },
-          {
             "title": "Bespoke articles of association",
             "price": "4 million toman"
-          },
-          {
-            "title": "Minutes and registration of company changes",
-            "detail": "Change of directors, address or business activity",
-            "price": "3 million toman"
           }
         ]
       },
@@ -320,7 +303,6 @@ export const en: Copy = {
           },
           {
             "title": "Capital increase",
-            "detail": "Minutes and registration",
             "price": "4 million toman"
           },
           {
@@ -396,7 +378,7 @@ export const en: Copy = {
       },
       {
         "question": "Which areas does the firm cover?",
-        "answer": "The firm focuses on corporate and commercial law, including company formation and registration, commercial contracts, investment and shares, employment relations and intellectual property. If a matter falls outside the firm’s areas of expertise, you will be informed at the outset."
+        "answer": "The firm focuses on corporate and commercial law, including pre-formation and company formation, commercial contracts, investment and shares, employment relations and intellectual property. If a matter falls outside the firm’s areas of expertise, you will be informed at the outset."
       },
       {
         "question": "How are the quality of services and legal responsibility assured?",
