@@ -38,8 +38,8 @@ export const en: Copy = {
       "the foundation of our credibility."
     ],
     "sub": [
-      "The market does not wait for lawyers;",
-      "why do lawyers keep you waiting?"
+      "The market does not wait for companies;",
+      "why do lawyers keep companies waiting?"
     ],
     "seeHow": "Explore the service"
   },
