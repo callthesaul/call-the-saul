@@ -4,7 +4,7 @@ import CookieBanner from "./cookie-banner";
 import { copyFor } from "./copy";
 import type { Cell } from "./copy/types";
 import { ServiceCards } from "./service-details";
-import { FaqList, PricePlans } from "./pricing-faq";
+import { FaqList } from "./pricing-faq";
 import HeroFilmVideo from "./hero-film-video";
 import SiteHeader from "./site-header";
 import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
@@ -258,18 +258,6 @@ export default function LandingPage({
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="section-space pricing" id="pricing" aria-labelledby="pricing-title">
-          <div className="shell">
-            <h2 id="pricing-title">{t.pricing.title}</h2>
-            <p className="section-intro">{t.pricing.intro}</p>
-            <PricePlans
-              plans={t.pricing.plans}
-              action={showWaitlist && <WaitlistButton className="button button-primary" locale={locale}>{t.pricing.quote}</WaitlistButton>}
-            />
-            <p className="price-note">{t.pricing.note}</p>
           </div>
         </section>
 

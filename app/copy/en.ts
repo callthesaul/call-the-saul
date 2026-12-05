@@ -5,7 +5,9 @@ export const en: Copy = {
     "landingTitle": "Call the Saul | Intelligent legal practice, your company’s legal mind",
     "landingDescription": "Corporate legal services at a fixed fee, approved by a lawyer: contract drafting and review, company registration and ongoing legal counsel.",
     "investorsTitle": "Building a digital corporate law firm | Call the Saul",
-    "investorsDescription": "Our Iran-first strategy and path from contract assignments to ongoing corporate legal services."
+    "investorsDescription": "Our Iran-first strategy and path from contract assignments to ongoing corporate legal services.",
+    "pricingTitle": "Fees | Call the Saul",
+    "pricingDescription": "Fixed fees for each contract and corporate legal service: from pre-incorporation agreements and company registration to commercial contracts, investment and ongoing legal counsel."
   },
   "common": {
     "skip": "Skip to content",
@@ -36,8 +38,8 @@ export const en: Copy = {
       "the foundation of our credibility."
     ],
     "sub": [
-      "The market will not wait for you;",
-      "why should you wait for a lawyer?"
+      "The market does not wait for lawyers;",
+      "why do lawyers keep you waiting?"
     ],
     "seeHow": "Explore the service"
   },
@@ -228,33 +230,128 @@ export const en: Copy = {
     ]
   },
   "pricing": {
-    "title": "Fees",
-    "intro": "The fee for each service is set before work begins, with no hourly billing and no hidden costs.",
-    "plans": [
+    "title": "Fee schedule",
+    "intro": "The fee for each contract and service is set before work begins, with no hourly billing and no hidden costs.",
+    "categories": [
       {
-        "name": "Fixed-fee services",
-        "tagline": "Defined scope, set fee",
-        "bestFor": "Suitable for one-off services with a defined deliverable",
+        "name": "Pre-formation and company formation",
         "items": [
           {
-            "title": "Contract review and amendment",
-            "detail": "Service, contractor and sales contracts",
-            "price": "From 1.5 million toman"
+            "title": "Advice on company type and shareholding structure",
+            "detail": "Consultation and written report",
+            "price": "From 2.5 million toman"
           },
           {
-            "title": "Contract drafting",
-            "detail": "Commercial, partnership and investment contracts",
+            "title": "Pre-incorporation agreement between founders",
+            "price": "From 6 million toman"
+          },
+          {
+            "title": "Share allocation and vesting agreement",
+            "price": "From 5 million toman"
+          },
+          {
+            "title": "Confidentiality agreement between founders",
+            "price": "From 2 million toman"
+          },
+          {
+            "title": "Assignment of intellectual property to the company",
+            "price": "From 3.5 million toman"
+          },
+          {
+            "title": "Registration of a limited liability company",
+            "detail": "Preparation of documents through to registration",
+            "price": "From 7 million toman"
+          },
+          {
+            "title": "Registration of a private joint-stock company",
+            "detail": "Preparation of documents through to registration",
+            "price": "From 9 million toman"
+          },
+          {
+            "title": "Bespoke articles of association",
             "price": "From 4 million toman"
           },
           {
-            "title": "Minutes and registration of changes",
-            "detail": "Capital increases, change of directors, share transfers",
+            "title": "Minutes and registration of company changes",
+            "detail": "Change of directors, address or business activity",
             "price": "From 3 million toman"
+          }
+        ]
+      },
+      {
+        "name": "Commercial contracts",
+        "items": [
+          {
+            "title": "Service agreement",
+            "price": "From 4 million toman"
           },
           {
-            "title": "Pre-formation and company formation services",
-            "detail": "Pre-incorporation agreements, registration, articles of association",
-            "price": "From 9 million toman"
+            "title": "Contractor agreement",
+            "price": "From 5 million toman"
+          },
+          {
+            "title": "Sales agreement",
+            "price": "From 4 million toman"
+          },
+          {
+            "title": "Agency agreement",
+            "price": "From 5.5 million toman"
+          },
+          {
+            "title": "Commercial partnership agreement",
+            "price": "From 6 million toman"
+          },
+          {
+            "title": "Non-disclosure agreement (NDA)",
+            "price": "From 1.5 million toman"
+          }
+        ]
+      },
+      {
+        "name": "Investment and shares",
+        "items": [
+          {
+            "title": "Investment agreement",
+            "price": "From 12 million toman"
+          },
+          {
+            "title": "Shareholders’ agreement",
+            "price": "From 10 million toman"
+          },
+          {
+            "title": "Capital increase",
+            "detail": "Minutes and registration",
+            "price": "From 4 million toman"
+          },
+          {
+            "title": "Transfer of shares and share interests",
+            "price": "From 3.5 million toman"
+          }
+        ]
+      },
+      {
+        "name": "Human resources and intellectual property",
+        "items": [
+          {
+            "title": "Employment contract",
+            "price": "From 2 million toman"
+          },
+          {
+            "title": "Collaboration agreement",
+            "price": "From 2.5 million toman"
+          },
+          {
+            "title": "Consultancy agreement",
+            "price": "From 2.5 million toman"
+          },
+          {
+            "title": "Internal regulations and policies",
+            "price": "From 5 million toman"
+          },
+          {
+            "title": "Trademark registration",
+            "detail": "Preparation of documents through to registration",
+            "price": "From 4.5 million toman"
           }
         ]
       },
@@ -282,8 +379,9 @@ export const en: Copy = {
         ]
       }
     ],
-    "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements.",
-    "quote": "Request a quote"
+    "reviewNote": "The fees above are for drafting. Review and amendment of a contract received from the other party is charged at 60 per cent of the drafting fee for that contract.",
+    "quote": "Request a quote",
+    "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements."
   },
   "faq": {
     "title": "Frequently asked questions",
