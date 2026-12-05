@@ -1542,6 +1542,21 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .faq-item[open] summary::after { content: "\2212"; }
 .faq-item p { margin: 0 0 1.5rem; max-width: 52rem; font-size: 1.0625rem; line-height: 1.8; color: var(--ink-2); }
 [lang="fa"] .faq-item summary, [lang="fa"] .price-amount { line-height: 1.5; }
+/* Fee page: the subscription levels, then the per-contract fees, each under its own heading. */
+.price-section + .price-section { margin-top: clamp(4rem, 7vw, 6rem); padding-top: clamp(2.5rem, 4vw, 3.5rem); border-top: 1px solid var(--line-strong); }
+.price-section > h2 { margin: 0; }
+.price-section > .section-intro { margin-bottom: 2.5rem; }
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.price-flag[aria-hidden="true"] { visibility: hidden; } /* keeps the three names on one line */
+.plan-featured { border-top-width: 6px; padding-top: calc(1.5rem - 4px); }
+.plan-price { margin: .25rem 0 .5rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 1.875rem); line-height: 1.3; color: var(--ink); }
+.plan-features { margin: 0 0 1.75rem; padding: 0; list-style: none; border-top: 1px solid var(--line); flex: 1; }
+.plan-features li { display: flex; align-items: flex-start; gap: .6rem; padding-block: .8rem; border-bottom: 1px solid var(--line); font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.plan-features svg { flex-shrink: 0; margin-top: .2em; color: var(--red); }
+@media (max-width: 64rem) {
+  .plan-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .price-flag[aria-hidden="true"] { display: none; }
+}
 @media (max-width: 48rem) {
   .price-grid { grid-template-columns: minmax(0, 1fr); }
   .price-items li { flex-direction: column; align-items: flex-start; gap: .35rem; }
