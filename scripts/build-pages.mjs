@@ -33,8 +33,10 @@ await build({
       input: {
         index: resolve(root, "index.html"),
         investors: resolve(root, "investors/index.html"),
+        pricing: resolve(root, "pricing/index.html"),
         fa: resolve(root, "fa/index.html"),
         "fa-investors": resolve(root, "fa/investors/index.html"),
+        "fa-pricing": resolve(root, "fa/pricing/index.html"),
       },
     },
   },

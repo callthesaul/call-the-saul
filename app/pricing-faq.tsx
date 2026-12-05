@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Faq, PricePlan } from "./copy/types";
 
-/** Price plans: fixed-price work and monthly legal-team plans, side by side. `action` is the
+/** Fee schedule blocks (service areas and monthly plans) in a two-column grid. `action` is the
     contact button, passed in so this file stays free of the waitlist dialog's client code. */
 export function PricePlans({ plans, action }: { plans: PricePlan[]; action?: ReactNode }) {
   return (
@@ -10,14 +10,14 @@ export function PricePlans({ plans, action }: { plans: PricePlan[]; action?: Rea
         <article className="price-plan" key={name}>
           {featured && <p className="price-flag">{featured}</p>}
           <h3>{name}</h3>
-          <p className="price-tagline">{tagline}</p>
-          <p className="price-best">{bestFor}</p>
+          {tagline && <p className="price-tagline">{tagline}</p>}
+          {bestFor && <p className="price-best">{bestFor}</p>}
           <ul role="list" className="price-items">
             {items.map(({ title, detail, price }) => (
               <li key={title}>
                 <span className="price-item-name">
                   <strong>{title}</strong>
-                  <span>{detail}</span>
+                  {detail && <span>{detail}</span>}
                 </span>
                 <span className="price-amount">{price}</span>
               </li>

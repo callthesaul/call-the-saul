@@ -3,6 +3,7 @@ import { copyFor } from "../app/copy";
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo, siteOrigin } from "../lib/site-metadata";
 import { PublicInvestorsPage } from "./investors/main";
+import { PublicPricingPage } from "./pricing/main";
 import { localeRedirectScript } from "./locale-redirect";
 import { basePath, PublicLandingPage } from "./main";
 
@@ -12,9 +13,13 @@ import { basePath, PublicLandingPage } from "./main";
 const pages = {
   index: { locale: "en", path: "", kind: "landing" },
   investors: { locale: "en", path: "investors/", kind: "investors" },
+  pricing: { locale: "en", path: "pricing/", kind: "pricing" },
   fa: { locale: "fa", path: "", kind: "landing" },
   "fa/investors": { locale: "fa", path: "investors/", kind: "investors" },
-} as const satisfies Record<string, { locale: Locale; path: string; kind: "landing" | "investors" }>;
+  "fa/pricing": { locale: "fa", path: "pricing/", kind: "pricing" },
+} as const satisfies Record<string, { locale: Locale; path: string; kind: PageKind }>;
+
+type PageKind = "landing" | "investors" | "pricing";
 
 export type PageName = keyof typeof pages;
 export const pageNames = Object.keys(pages) as PageName[];
@@ -22,8 +27,12 @@ export const pageNames = Object.keys(pages) as PageName[];
 export function renderPage(name: PageName = "index") {
   const { locale, path, kind } = pages[name];
   const { meta } = copyFor(locale);
-  const title = kind === "landing" ? meta.landingTitle : meta.investorsTitle;
-  const description = kind === "landing" ? meta.landingDescription : meta.investorsDescription;
+  const titles = {
+    landing: [meta.landingTitle, meta.landingDescription],
+    investors: [meta.investorsTitle, meta.investorsDescription],
+    pricing: [meta.pricingTitle, meta.pricingDescription],
+  } as const satisfies Record<PageKind, readonly [string, string]>;
+  const [title, description] = titles[kind];
   const head = renderToStaticMarkup(
     <>
       <title>{title}</title>
@@ -43,8 +52,11 @@ export function renderPage(name: PageName = "index") {
     </>,
   );
 
-  const content = kind === "landing"
-    ? renderToString(<PublicLandingPage locale={locale} />)
-    : renderToString(<PublicInvestorsPage locale={locale} />);
+  const page = {
+    landing: <PublicLandingPage locale={locale} />,
+    investors: <PublicInvestorsPage locale={locale} />,
+    pricing: <PublicPricingPage locale={locale} />,
+  }[kind];
+  const content = renderToString(page);
   return { head, content };
 }

@@ -4,9 +4,11 @@
 export type Cell = { text: string; ok: boolean }; // `ok` picks the mark: true ✓, false ✗
 export type ComparisonRow = { question: string; lawFirms: Cell; us: Cell };
 export type ServiceItem = { title: string; text: string };
-export type PriceItem = { title: string; detail: string; price: string };
-// `featured` is the small red flag above a plan's name (e.g. "Most chosen"); leave it out for none.
-export type PricePlan = { name: string; tagline: string; bestFor: string; items: PriceItem[]; featured?: string };
+// `detail` is an optional grey line under the service name.
+export type PriceItem = { title: string; detail?: string; price: string };
+// One block of the fee schedule: a service area or a monthly plan. `featured` is the small red flag
+// above its name (e.g. "Recommended"); `tagline` and `bestFor` are optional lines under the name.
+export type PricePlan = { name: string; tagline?: string; bestFor?: string; items: PriceItem[]; featured?: string };
 export type Faq = { question: string; answer: string };
 export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
 // One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
@@ -19,7 +21,14 @@ export type CanvasItem = { label: string; text?: string; points?: string[] };
 export type CanvasBlock = { title: string; headline: string; items: CanvasItem[] };
 
 export type Copy = {
-  meta: { landingTitle: string; landingDescription: string; investorsTitle: string; investorsDescription: string };
+  meta: {
+    landingTitle: string;
+    landingDescription: string;
+    investorsTitle: string;
+    investorsDescription: string;
+    pricingTitle: string;
+    pricingDescription: string;
+  };
   common: {
     skip: string;
     homeLabel: string;
@@ -85,7 +94,8 @@ export type Copy = {
     rows: ComparisonRow[];
   };
   journey: { title: string; stops: JourneyStop[] };
-  pricing: { title: string; intro: string; plans: PricePlan[]; note: string; quote: string };
+  // The fee schedule page: one block per service area, each contract with its own fee.
+  pricing: { title: string; intro: string; categories: PricePlan[]; reviewNote: string; note: string; quote: string };
   faq: { title: string; items: Faq[] };
   partnership: { title: string; lawyers: string; investors: string; investorsText: string; investorsLink: string };
   cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
