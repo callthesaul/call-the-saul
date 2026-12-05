@@ -240,7 +240,7 @@ export const en: Copy = {
           "tagline": "For early-stage companies with limited legal needs",
           "features": [
             "2 contracts drafted or reviewed per month",
-            "Unlimited short legal questions",
+            "Unlimited legal questions",
             "Response within 24 hours",
             "A dedicated lawyer who knows your company",
             "10 per cent discount on services outside the subscription"
@@ -253,7 +253,7 @@ export const en: Copy = {
           "tagline": "For growing companies with ongoing contract work",
           "features": [
             "5 contracts drafted or reviewed per month",
-            "Unlimited short legal questions",
+            "Unlimited legal questions",
             "Response within 24 hours",
             "A dedicated lawyer who knows your company",
             "Monthly meeting with your lawyer",
@@ -266,7 +266,7 @@ export const en: Copy = {
           "tagline": "For companies that entrust all of their legal affairs to the firm",
           "features": [
             "Unlimited contract drafting and review*",
-            "Unlimited short legal questions",
+            "Unlimited legal questions",
             "Same-business-day response",
             "A dedicated lawyer who knows your company",
             "Monthly meeting with your lawyer"
