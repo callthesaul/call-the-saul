@@ -230,6 +230,54 @@ export const en: Copy = {
   "pricing": {
     "title": "Fee schedule",
     "intro": "The fee for each contract and service is set before work begins, with no hourly billing and no hidden costs.",
+    "subscription": {
+      "title": "Monthly legal subscription",
+      "intro": "A dedicated lawyer who knows your company, with a monthly contract allowance, for a fixed monthly fee.",
+      "plans": [
+        {
+          "name": "Essential",
+          "price": "6 million toman per month",
+          "tagline": "For early-stage companies with limited legal needs",
+          "features": [
+            "2 contracts drafted or reviewed per month",
+            "Unlimited short legal questions",
+            "Response within 24 hours",
+            "A dedicated lawyer who knows your company",
+            "10 per cent discount on services outside the subscription"
+          ]
+        },
+        {
+          "name": "Growth",
+          "price": "12 million toman per month",
+          "featured": "Recommended",
+          "tagline": "For growing companies with ongoing contract work",
+          "features": [
+            "5 contracts drafted or reviewed per month",
+            "Unlimited short legal questions",
+            "Response within 24 hours",
+            "A dedicated lawyer who knows your company",
+            "Monthly meeting with your lawyer",
+            "20 per cent discount on services outside the subscription"
+          ]
+        },
+        {
+          "name": "Complete",
+          "price": "25 million toman per month",
+          "tagline": "For companies that entrust all of their legal affairs to the firm",
+          "features": [
+            "Unlimited contract drafting and review*",
+            "Unlimited short legal questions",
+            "Same-business-day response",
+            "A dedicated lawyer who knows your company",
+            "Monthly meeting with your lawyer"
+          ]
+        }
+      ],
+      "footnote": "* Subject to reasonable use. Investment agreements and shareholders’ agreements are outside the subscription and charged separately.",
+      "action": "Request a subscription"
+    },
+    "fixedTitle": "Contract fees",
+    "fixedIntro": "For one-off needs, each contract and service is delivered at a fixed fee agreed in advance.",
     "categories": [
       {
         "name": "Pre-formation and company formation",
@@ -336,34 +384,11 @@ export const en: Copy = {
             "price": "4.5 million toman"
           }
         ]
-      },
-      {
-        "name": "Ongoing legal counsel",
-        "featured": "Recommended",
-        "tagline": "Continuous legal support for your company",
-        "bestFor": "Suitable for growing companies with ongoing legal needs",
-        "items": [
-          {
-            "title": "Company legal adviser",
-            "detail": "Legal advice whenever required",
-            "price": "6 million toman per month"
-          },
-          {
-            "title": "Dedicated legal team",
-            "detail": "All of the company’s day-to-day legal affairs",
-            "price": "12 million toman per month"
-          },
-          {
-            "title": "Part-time general counsel",
-            "detail": "Management of the company’s legal affairs on a part-time basis",
-            "price": "25 million toman per month"
-          }
-        ]
       }
     ],
     "reviewNote": "The fees above are for drafting. Review and amendment of a contract received from the other party is charged at a 40 per cent discount, equal to 60 per cent of the drafting fee for that contract.",
-    "quote": "Request a quote",
-    "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements."
+    "note": "Fees exclude VAT and government and registration charges. To receive a pro forma invoice, please set out your legal requirements.",
+    "quote": "Request a quote"
   },
   "faq": {
     "title": "Frequently asked questions",

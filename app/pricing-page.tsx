@@ -1,18 +1,20 @@
 import CookieBanner from "./cookie-banner";
 import { copyFor } from "./copy";
-import { PricePlans } from "./pricing-faq";
+import { PricePlans, SubscriptionPlans } from "./pricing-faq";
 import SiteHeader from "./site-header";
 import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
 import { localePrefix, type Locale } from "../lib/i18n";
 import { siteLogo } from "../lib/site-metadata";
 
-/* The fee schedule: every contract and service with its own fixed fee, grouped by service area,
-   then the monthly counsel plans. */
+/* The fee schedule: first the monthly subscription levels, then every contract and service with
+   its own fixed fee, grouped by service area. */
 export default function PricingPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
   const home = `${basePath}${localePrefix(locale)}/`;
+  const { subscription } = t.pricing;
   const quote = <WaitlistButton className="button button-primary" locale={locale}>{t.pricing.quote}</WaitlistButton>;
+  const subscribe = <WaitlistButton className="button button-primary" locale={locale}>{subscription.action}</WaitlistButton>;
   return (
     <>
       <a className="skip-link" href="#main">{t.common.skip}</a>
@@ -32,10 +34,20 @@ export default function PricingPage({ basePath = "", locale = "en" }: { basePath
             <h1>{t.pricing.title}</h1>
             <p>{t.pricing.intro}</p>
           </header>
-          <PricePlans plans={t.pricing.categories} />
-          <div className="price-cta">{quote}</div>
-          <p className="price-note">{t.pricing.reviewNote}</p>
-          <p className="price-note">{t.pricing.note}</p>
+          <section className="price-section" aria-labelledby="subscription-title">
+            <h2 id="subscription-title">{subscription.title}</h2>
+            <p className="section-intro">{subscription.intro}</p>
+            <SubscriptionPlans plans={subscription.plans} action={subscribe} />
+            <p className="price-note">{subscription.footnote}</p>
+          </section>
+          <section className="price-section" aria-labelledby="fixed-title">
+            <h2 id="fixed-title">{t.pricing.fixedTitle}</h2>
+            <p className="section-intro">{t.pricing.fixedIntro}</p>
+            <PricePlans plans={t.pricing.categories} />
+            <div className="price-cta">{quote}</div>
+            <p className="price-note">{t.pricing.reviewNote}</p>
+            <p className="price-note">{t.pricing.note}</p>
+          </section>
         </div>
       </main>
 

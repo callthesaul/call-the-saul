@@ -9,6 +9,8 @@ export type PriceItem = { title: string; detail?: string; price: string };
 // One block of the fee schedule: a service area or a monthly plan. `featured` is the small red flag
 // above its name (e.g. "Recommended"); `tagline` and `bestFor` are optional lines under the name.
 export type PricePlan = { name: string; tagline?: string; bestFor?: string; items: PriceItem[]; featured?: string };
+// A level of the monthly subscription: what it includes, as a list, and its monthly fee.
+export type SubscriptionPlan = { name: string; price: string; tagline: string; features: string[]; featured?: string };
 export type Faq = { question: string; answer: string };
 export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
 // One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
@@ -95,7 +97,18 @@ export type Copy = {
   };
   journey: { title: string; stops: JourneyStop[] };
   // The fee schedule page: one block per service area, each contract with its own fee.
-  pricing: { title: string; intro: string; categories: PricePlan[]; reviewNote: string; note: string; quote: string };
+  pricing: {
+    title: string;
+    intro: string;
+    // The monthly subscription levels, at the top of the page.
+    subscription: { title: string; intro: string; plans: SubscriptionPlan[]; footnote: string; action: string };
+    fixedTitle: string;
+    fixedIntro: string;
+    categories: PricePlan[];
+    reviewNote: string;
+    note: string;
+    quote: string;
+  };
   faq: { title: string; items: Faq[] };
   partnership: { title: string; lawyers: string; investors: string; investorsText: string; investorsLink: string };
   cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
