@@ -265,7 +265,7 @@ export const en: Copy = {
           "price": "25 million toman per month",
           "tagline": "For companies that entrust all of their legal affairs to the firm",
           "features": [
-            "Unlimited contract drafting and review*",
+            "Unlimited contract drafting and review",
             "Unlimited legal questions",
             "Same-business-day response",
             "A dedicated lawyer who knows your company",
@@ -273,7 +273,7 @@ export const en: Copy = {
           ]
         }
       ],
-      "footnote": "* Subject to reasonable use. Investment agreements and shareholders’ agreements are outside the subscription and charged separately.",
+      "footnote": "The Complete subscription is subject to reasonable use. Investment agreements and shareholders’ agreements are outside the subscription and charged separately.",
       "action": "Request a subscription"
     },
     "fixedTitle": "Contract fees",
