@@ -239,42 +239,42 @@ export const en: Copy = {
           {
             "title": "Advice on company type and shareholding structure",
             "detail": "Consultation and written report",
-            "price": "From 2.5 million toman"
+            "price": "2.5 million toman"
           },
           {
             "title": "Pre-incorporation agreement between founders",
-            "price": "From 6 million toman"
+            "price": "6 million toman"
           },
           {
             "title": "Share allocation and vesting agreement",
-            "price": "From 5 million toman"
+            "price": "5 million toman"
           },
           {
             "title": "Confidentiality agreement between founders",
-            "price": "From 2 million toman"
+            "price": "2 million toman"
           },
           {
             "title": "Assignment of intellectual property to the company",
-            "price": "From 3.5 million toman"
+            "price": "3.5 million toman"
           },
           {
             "title": "Registration of a limited liability company",
             "detail": "Preparation of documents through to registration",
-            "price": "From 7 million toman"
+            "price": "7 million toman"
           },
           {
             "title": "Registration of a private joint-stock company",
             "detail": "Preparation of documents through to registration",
-            "price": "From 9 million toman"
+            "price": "9 million toman"
           },
           {
             "title": "Bespoke articles of association",
-            "price": "From 4 million toman"
+            "price": "4 million toman"
           },
           {
             "title": "Minutes and registration of company changes",
             "detail": "Change of directors, address or business activity",
-            "price": "From 3 million toman"
+            "price": "3 million toman"
           }
         ]
       },
@@ -283,27 +283,27 @@ export const en: Copy = {
         "items": [
           {
             "title": "Service agreement",
-            "price": "From 4 million toman"
+            "price": "4 million toman"
           },
           {
             "title": "Contractor agreement",
-            "price": "From 5 million toman"
+            "price": "5 million toman"
           },
           {
             "title": "Sales agreement",
-            "price": "From 4 million toman"
+            "price": "4 million toman"
           },
           {
             "title": "Agency agreement",
-            "price": "From 5.5 million toman"
+            "price": "5.5 million toman"
           },
           {
             "title": "Commercial partnership agreement",
-            "price": "From 6 million toman"
+            "price": "6 million toman"
           },
           {
             "title": "Non-disclosure agreement (NDA)",
-            "price": "From 1.5 million toman"
+            "price": "1.5 million toman"
           }
         ]
       },
@@ -312,20 +312,20 @@ export const en: Copy = {
         "items": [
           {
             "title": "Investment agreement",
-            "price": "From 12 million toman"
+            "price": "12 million toman"
           },
           {
             "title": "Shareholders’ agreement",
-            "price": "From 10 million toman"
+            "price": "10 million toman"
           },
           {
             "title": "Capital increase",
             "detail": "Minutes and registration",
-            "price": "From 4 million toman"
+            "price": "4 million toman"
           },
           {
             "title": "Transfer of shares and share interests",
-            "price": "From 3.5 million toman"
+            "price": "3.5 million toman"
           }
         ]
       },
@@ -334,24 +334,24 @@ export const en: Copy = {
         "items": [
           {
             "title": "Employment contract",
-            "price": "From 2 million toman"
+            "price": "2 million toman"
           },
           {
             "title": "Collaboration agreement",
-            "price": "From 2.5 million toman"
+            "price": "2.5 million toman"
           },
           {
             "title": "Consultancy agreement",
-            "price": "From 2.5 million toman"
+            "price": "2.5 million toman"
           },
           {
             "title": "Internal regulations and policies",
-            "price": "From 5 million toman"
+            "price": "5 million toman"
           },
           {
             "title": "Trademark registration",
             "detail": "Preparation of documents through to registration",
-            "price": "From 4.5 million toman"
+            "price": "4.5 million toman"
           }
         ]
       },
@@ -364,17 +364,17 @@ export const en: Copy = {
           {
             "title": "Company legal adviser",
             "detail": "Legal advice whenever required",
-            "price": "From 6 million toman per month"
+            "price": "6 million toman per month"
           },
           {
             "title": "Dedicated legal team",
             "detail": "All of the company’s day-to-day legal affairs",
-            "price": "From 12 million toman per month"
+            "price": "12 million toman per month"
           },
           {
             "title": "Part-time general counsel",
             "detail": "Management of the company’s legal affairs on a part-time basis",
-            "price": "From 25 million toman per month"
+            "price": "25 million toman per month"
           }
         ]
       }
