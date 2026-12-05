@@ -38,16 +38,16 @@ export function renderPage(name: PageName = "index") {
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="icon" href={`${basePath}${siteLogo.src}`} type="image/webp" />
-      {/* The same page in each language, for search engines (which need full URLs); English is the default */}
+      {/* The same page in each language, for search engines (which need full URLs); Persian is the default */}
       {(["en", "fa", "x-default"] as const).map((lang) => (
         <link
           key={lang}
           rel="alternate"
           hrefLang={lang}
-          href={`${siteOrigin}${basePath}${localePrefix(lang === "x-default" ? "en" : lang)}/${path}`}
+          href={`${siteOrigin}${basePath}${localePrefix(lang === "x-default" ? "fa" : lang)}/${path}`}
         />
       ))}
-      {/* English pages only: send visitors in Iran, or with a Persian browser, to the Persian page */}
+      {/* English pages only: send visitors to the Persian page unless they picked English */}
       {locale === "en" && <script dangerouslySetInnerHTML={{ __html: localeRedirectScript }} />}
     </>,
   );
