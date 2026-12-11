@@ -160,8 +160,8 @@ export const nl: Copy = {
       link: "Beveiliging en gegevens in detail",
     },
     pricing: {
-      title: "Eén jaarlijkse vergoeding, afgezet tegen de uitgaven die wij overnemen",
-      text: "Geen licenties en geen uurtarieven. We spreken af welk routinewerk we overnemen, en de vergoeding bedraagt 30 tot 50% van wat dat werk u vandaag kost. Ondersteuning is inbegrepen en er zijn geen opstartkosten.",
+      title: "Bespaar tot 70% op uw routinematige juridische werk",
+      text: "Geen licenties en geen uurtarieven. We spreken af welk routinewerk we overnemen, en de vergoeding bedraagt 30 tot 50% van wat dat werk u vandaag kost: u bespaart 50 tot 70%. Ondersteuning is inbegrepen en er zijn geen opstartkosten.",
       link: "Zo werken onze prijzen",
     },
     faq: {
@@ -181,13 +181,13 @@ export const nl: Copy = {
     },
   },
   pricing: {
-    title: "Eén jaarlijkse vergoeding voor uw routinematige juridische werk",
-    intro: "Geen licenties, geen uurtarieven en geen opstartkosten. We spreken af welk routinewerk we overnemen, en u betaalt daarvoor één jaarlijkse vergoeding, maandelijks gefactureerd.",
+    title: "Bespaar tot 70% op uw routinematige juridische werk",
+    intro: "Eén jaarlijkse vergoeding voor het routinewerk dat wij overnemen, aan 30 tot 50% van wat het u vandaag kost. Geen licenties, geen uurtarieven en geen opstartkosten; maandelijks gefactureerd.",
     howTitle: "Zo wordt de vergoeding bepaald",
     how: [
       { label: "01", title: "We bekijken uw routinematige juridische uitgaven", text: "Externe advocaten, interim-juristen en de interne tijd die vandaag naar standaarddocumenten gaat." },
       { label: "02", title: "We spreken af wat we overnemen", text: "De documenttypes, het verwachte volume en de doorlooptijd, vastgelegd in het contract." },
-      { label: "03", title: "Uw vergoeding is 30 tot 50% van die uitgaven", text: "Eén jaarlijkse vergoeding, vastgelegd voor u tekent. Uw juridische budget daalt; het werk gebeurt nog steeds." },
+      { label: "03", title: "Uw vergoeding is 30 tot 50% van die uitgaven", text: "Eén jaarlijkse vergoeding, vastgelegd voor u tekent. U bespaart 50 tot 70% van die uitgaven, en het werk gebeurt nog steeds." },
     ],
     includedTitle: "Wat de vergoeding omvat",
     included: [

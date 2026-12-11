@@ -160,8 +160,8 @@ export const en: Copy = {
       link: "Security and data in detail",
     },
     pricing: {
-      title: "One yearly fee, set against the spend we take over",
-      text: "No seats and no hourly rates. We agree on the routine work we take over, and the fee is 30 to 50% of what that work costs you today. Support is included and there is no set-up fee.",
+      title: "Save up to 70% on your routine legal work",
+      text: "No seats and no hourly rates. We agree on the routine work we take over, and the fee is 30 to 50% of what that work costs you today, so you save 50 to 70%. Support is included and there is no set-up fee.",
       link: "How pricing works",
     },
     faq: {
@@ -181,13 +181,13 @@ export const en: Copy = {
     },
   },
   pricing: {
-    title: "One yearly fee for your routine legal work",
-    intro: "No seats, no hourly rates and no set-up fee. We agree on the routine work we take over, and you pay one yearly fee for it, billed monthly.",
+    title: "Save up to 70% on your routine legal work",
+    intro: "One yearly fee for the routine work we take over, at 30 to 50% of what it costs you today. No seats, no hourly rates and no set-up fee; billed monthly.",
     howTitle: "How the fee is set",
     how: [
       { label: "01", title: "We look at your routine legal spend", text: "Outside counsel, interim lawyers and the in-house time that goes to standard documents today." },
       { label: "02", title: "We agree what we take over", text: "The document types, the expected volume and the turnaround, written into the contract." },
-      { label: "03", title: "Your fee is 30 to 50% of that spend", text: "One yearly fee, fixed before you sign. Your legal budget goes down; the work still gets done." },
+      { label: "03", title: "Your fee is 30 to 50% of that spend", text: "One yearly fee, fixed before you sign. You save 50 to 70% of that spend, and the work still gets done." },
     ],
     includedTitle: "What the fee includes",
     included: [

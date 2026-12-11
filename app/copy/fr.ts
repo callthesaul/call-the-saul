@@ -160,8 +160,8 @@ export const fr: Copy = {
       link: "Sécurité et données en détail",
     },
     pricing: {
-      title: "Un forfait annuel, mesuré aux dépenses que nous reprenons",
-      text: "Ni licences ni tarifs horaires. Nous convenons du travail courant que nous reprenons, et le forfait représente 30 à 50 % de ce que ce travail vous coûte aujourd’hui. Le support est inclus et il n’y a pas de frais de mise en place.",
+      title: "Économisez jusqu’à 70 % sur votre travail juridique courant",
+      text: "Ni licences ni tarifs horaires. Nous convenons du travail courant que nous reprenons, et le forfait représente 30 à 50 % de ce que ce travail vous coûte aujourd’hui : vous économisez 50 à 70 %. Le support est inclus et il n’y a pas de frais de mise en place.",
       link: "Comment fonctionnent nos tarifs",
     },
     faq: {
@@ -181,13 +181,13 @@ export const fr: Copy = {
     },
   },
   pricing: {
-    title: "Un seul forfait annuel pour votre travail juridique courant",
-    intro: "Ni licences, ni tarifs horaires, ni frais de mise en place. Nous convenons du travail courant que nous reprenons, et vous payez pour cela un seul forfait annuel, facturé mensuellement.",
+    title: "Économisez jusqu’à 70 % sur votre travail juridique courant",
+    intro: "Un seul forfait annuel pour le travail courant que nous reprenons, à 30 à 50 % de ce qu’il vous coûte aujourd’hui. Ni licences, ni tarifs horaires, ni frais de mise en place ; facturé mensuellement.",
     howTitle: "Comment le forfait est fixé",
     how: [
       { label: "01", title: "Nous examinons vos dépenses juridiques courantes", text: "Avocats externes, juristes intérimaires et le temps interne consacré aujourd’hui aux documents standard." },
       { label: "02", title: "Nous convenons de ce que nous reprenons", text: "Les types de documents, le volume attendu et les délais, inscrits dans le contrat." },
-      { label: "03", title: "Votre forfait représente 30 à 50 % de ces dépenses", text: "Un seul forfait annuel, fixé avant la signature. Votre budget juridique baisse ; le travail est toujours fait." },
+      { label: "03", title: "Votre forfait représente 30 à 50 % de ces dépenses", text: "Un seul forfait annuel, fixé avant la signature. Vous économisez 50 à 70 % de ces dépenses, et le travail est toujours fait." },
     ],
     includedTitle: "Ce que comprend le forfait",
     included: [
