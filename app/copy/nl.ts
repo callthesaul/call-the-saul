@@ -54,8 +54,8 @@ export const nl: Copy = {
   home: {
     hero: {
       eyebrow: "De AI-juridische backoffice voor bedrijfsjuristen",
-      title: "Uw juridische backoffice. Uitgevoerd door agents op uw playbook. U tekent.",
-      sub: "Call the Saul stelt uw routinecontracten op, beoordeelt ze en stuurt ze door, in uw eigen sjablonen, in het Nederlands, Frans en Engels. Uw juristen houden het oordeel en de handtekening.",
+      title: "Werf uw volgende jurist niet aan. Versterk uw huidige jurist.",
+      sub: "Het bedrijf heeft elk jaar meer contracten nodig; uw juridische team groeit niet mee. Call the Saul stelt uw routinecontracten op en beoordeelt ze in uw eigen sjablonen, in het Nederlands, Frans en Engels. Uw juristen keuren goed en tekenen.",
       seeHow: "Zo werkt het",
     },
     split: {
@@ -134,19 +134,19 @@ export const nl: Copy = {
       ],
     },
     comparison: {
-      title: "Waarvoor u betaalt, en wie het werk doet",
-      intro: "De meeste opties komen bovenop uw juridische budget, of laten het werk bij uw juristen. Wij halen routinewerk van het budget af.",
-      caption: "Juridische AI-licenties, externe advocaten en Call the Saul vergeleken",
+      title: "Drie manieren om meer contracten aan te kunnen",
+      intro: "De meeste teams werven nog een jurist aan of kopen een tool die hun juristen zelf moeten draaien. Wij halen het routinewerk van hun bureau.",
+      caption: "Juridische AI-licenties, een extra aanwerving en Call the Saul vergeleken",
       question: "Vraag",
       seats: "Juridische AI-licenties",
-      outside: "Externe advocaten of interim",
+      outside: "Een extra jurist of interim",
       us: "Call the Saul",
       rows: [
-        { question: "Wie doet het routinewerk", seats: { text: "Uw juristen, met een tool", ok: false }, outside: { text: "Externe advocaten", ok: true }, us: { text: "Onze agents, op uw playbook", ok: true } },
-        { question: "Uw sjablonen en playbook", seats: { text: "Nadat uw team ze heeft ingericht", ok: false }, outside: { text: "Meestal hun eigen", ok: false }, us: { text: "Vanaf de eerste dag", ok: true } },
-        { question: "Hoe u betaalt", seats: { text: "Per licentie, bovenop het juridische budget", ok: false }, outside: { text: "Per uur of per dag", ok: false }, us: { text: "Eén jaarlijkse vergoeding, een deel van de uitgaven die wij overnemen", ok: true } },
-        { question: "Ondersteuning", seats: { text: "Een helpdesk", ok: false }, outside: { text: "Gefactureerd als extra tijd", ok: false }, us: { text: "Inbegrepen, door de mensen achter het product", ok: true } },
-        { question: "Wie tekent", seats: { text: "Uw juristen", ok: true }, outside: { text: "Uw juristen, na hun advies", ok: true }, us: { text: "Uw juristen", ok: true } },
+        { question: "Wie doet het routinewerk", seats: { text: "Uw juristen, met een tool", ok: false }, outside: { text: "Eén persoon meer", ok: true }, us: { text: "Onze agents, op uw playbook", ok: true } },
+        { question: "Uw sjablonen en playbook", seats: { text: "Nadat uw team ze heeft ingericht", ok: false }, outside: { text: "Al doende geleerd, en weg als die persoon vertrekt", ok: false }, us: { text: "Vanaf de eerste dag", ok: true } },
+        { question: "Hoe u betaalt", seats: { text: "Per licentie, bovenop het juridische budget", ok: false }, outside: { text: "Een volledig loon, of een dagtarief", ok: false }, us: { text: "Eén jaarlijkse vergoeding, een deel van de uitgaven die wij overnemen", ok: true } },
+        { question: "Als het werk groeit", seats: { text: "Uw juristen doen meer", ok: false }, outside: { text: "Opnieuw aanwerven", ok: false }, us: { text: "Wij nemen het op; nieuwe prijs bij verlenging", ok: true } },
+        { question: "Wie tekent", seats: { text: "Uw juristen", ok: true }, outside: { text: "Uw juristen", ok: true }, us: { text: "Uw juristen", ok: true } },
       ],
     },
     trust: {
@@ -250,9 +250,9 @@ export const nl: Copy = {
     vision: "Een wereld waarin bedrijfsjuristen hun dagen besteden aan oordeel en strategie, terwijl het routinematige juridische werk dat hun tijd verspilt en het juridische budget opdrijft, automatisch draait in hun backoffice.",
     problemTitle: "Het probleem",
     problem: [
-      { title: "Juristen aan routinewerk", text: "Bedrijfsjuristen besteden een groot deel van hun week aan standaardcontracten die hun oordeel niet nodig hebben." },
-      { title: "Een juridisch budget dat blijft groeien", text: "Pieken gaan naar externe advocaten en interim-juristen, gefactureerd per uur of per dag." },
-      { title: "Tools die kosten toevoegen", text: "Juridische AI wordt per licentie verkocht, bovenop het budget, en de juristen doen nog steeds het werk." },
+      { title: "Meer contracten, hetzelfde team", text: "Het bedrijf heeft elk jaar meer contracten nodig. Juridische teams groeien zelden mee, dus juristen besteden hun week aan standaarddocumenten." },
+      { title: "Aanwerven is traag en duur", text: "Een extra bedrijfsjurist kost meer dan €100k per jaar en is pas na maanden gevonden. Interim-juristen vertrekken met wat ze geleerd hebben." },
+      { title: "Tools die werk toevoegen", text: "Juridische AI wordt per licentie verkocht, bovenop het budget. De juristen doen nog steeds het werk en moeten de tool zelf inrichten en onderhouden." },
     ],
     modelTitle: "Het model",
     model: [
