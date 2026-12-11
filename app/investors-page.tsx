@@ -1,78 +1,55 @@
-import BusinessModelCanvas from "./business-model-canvas";
-import CookieBanner from "./cookie-banner";
+import { BookingButton } from "./booking-dialog";
 import { copyFor } from "./copy";
-import SiteHeader from "./site-header";
+import PageFrame from "./page-frame";
 import { ServiceCards } from "./service-details";
-import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
-import { localePrefix, type Locale } from "../lib/i18n";
-import { siteLogo } from "../lib/site-metadata";
+import type { Locale } from "../lib/i18n";
 
-/* Iran-first investor narrative and business model hypotheses. */
+/* The investor page: mission, vision, problem, model, where we are, founders and the round. */
 export default function InvestorsPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
-  const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
-  const home = `${basePath}${localePrefix(locale)}/`;
+  const v = t.investors;
   return (
-    <>
-      <a className="skip-link" href="#main">{t.common.skip}</a>
-      <CookieBanner basePath={basePath} locale={locale} />
-      <SiteHeader
-        logo={logo}
-        showWaitlist
-        basePath={basePath}
-        home={home}
-        locale={locale}
-        languageHrefs={{ en: `${basePath}/investors/`, fa: `${basePath}/fa/investors/` }}
-      />
-
-      <main id="main" tabIndex={-1} className="investors-page">
-        <div className="shell">
-          <header className="investors-intro">
-            <p className="investors-eyebrow">{t.investors.eyebrow}</p>
-            <h1>{t.investors.title}</h1>
-            <p>{t.investors.intro}</p>
-          </header>
-          <section className="investor-section" aria-labelledby="vision-title">
-            <h2 id="vision-title">{t.service.visionTitle}</h2>
-            <p className="investor-vision">{t.service.vision}</p>
-          </section>
-          <section className="investor-section" aria-labelledby="stage-title">
-            <h2 id="stage-title">{t.service.stageTitle}</h2>
-            <p className="section-intro">{t.service.stage}</p>
-          </section>
-          <section className="investor-section" aria-labelledby="mayia-title">
-            <h2 id="mayia-title">{t.service.mayiaTitle}</h2>
-            <ServiceCards items={t.service.layers} />
-          </section>
-          <BusinessModelCanvas locale={locale} />
-          <section className="investor-section" aria-labelledby="roadmap-title">
-            <h2 id="roadmap-title">{t.service.roadmapTitle}</h2>
-            <ServiceCards items={t.service.roadmap} />
-          </section>
-          <section className="investor-section" aria-labelledby="evidence-title">
-            <h2 id="evidence-title">{t.service.evidenceTitle}</h2>
-            <ul className="evidence-list">{t.service.evidence.map(item => <li key={item}>{item}</li>)}</ul>
-            <p className="service-note">{t.service.evidenceNote}</p>
-            <p>{t.service.investorContact}</p>
-            <WaitlistButton className="button button-primary" locale={locale}>{t.service.interestAction}</WaitlistButton>
-          </section>
-        </div>
-      </main>
-
-      <WaitlistDialog locale={locale} />
-
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <a className="wordmark" href={home}>
-            <img {...logo} alt="Call the Saul" />
-          </a>
-          <nav className="footer-links" aria-label={t.common.footerLabel}>
-            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
-            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
-            <a href="#top">{t.common.backToTop}</a>
-          </nav>
-        </div>
-      </footer>
-    </>
+    <PageFrame basePath={basePath} locale={locale} kind="investors" mainClassName="investors-page">
+      <div className="shell">
+        <header className="investors-intro">
+          <p className="investors-eyebrow">{v.eyebrow}</p>
+          <h1>{v.title}</h1>
+          <p>{v.intro}</p>
+        </header>
+        <section className="investor-section" aria-labelledby="vision-title">
+          <h2 id="vision-title">{v.visionTitle}</h2>
+          <p className="investor-vision">{v.vision}</p>
+        </section>
+        <section className="investor-section" aria-labelledby="problem-title">
+          <h2 id="problem-title">{v.problemTitle}</h2>
+          <ServiceCards items={v.problem} />
+        </section>
+        <section className="investor-section" aria-labelledby="model-title">
+          <h2 id="model-title">{v.modelTitle}</h2>
+          <ServiceCards items={v.model} />
+        </section>
+        <section className="investor-section" aria-labelledby="traction-title">
+          <h2 id="traction-title">{v.tractionTitle}</h2>
+          <ul className="evidence-list" role="list">{v.traction.map((item) => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section className="investor-section" aria-labelledby="team-title">
+          <h2 id="team-title">{v.teamTitle}</h2>
+          <div className="team-grid">
+            {v.team.map(({ name, role, text }) => (
+              <article key={name} className="service-card">
+                <h3>{name}</h3>
+                <p className="team-role">{role}</p>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="investor-section" aria-labelledby="round-title">
+          <h2 id="round-title">{v.roundTitle}</h2>
+          <p className="section-intro">{v.round}</p>
+          <BookingButton className="button button-primary" locale={locale}>{t.header.bookCall}</BookingButton>
+        </section>
+      </div>
+    </PageFrame>
   );
 }

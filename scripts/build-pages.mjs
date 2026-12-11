@@ -1,5 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { build } from "vite";
@@ -23,21 +23,22 @@ const outDir = resolve(repoRoot, "dist", target);
 const renderDir = resolve(repoRoot, "dist", "pages-render", target);
 const config = () => ({ configFile: false, root, publicDir, base, plugins: [react()] });
 
+// Every page template under pages-site/ (one per language and page, see pages-site/pages.ts),
+// keyed by its folder: "index" for the English home page, "nl/pricing" and so on.
+const templates = (await readdir(root, { recursive: true })).filter((file) => file.endsWith("index.html"));
+const input = Object.fromEntries(templates.map((file) => {
+  const folder = relative(root, dirname(resolve(root, file))).replaceAll("\\", "/");
+  return [folder || "index", resolve(root, file)];
+}));
+
 await build({
   ...config(),
   build: {
     outDir,
     emptyOutDir: true,
     rollupOptions: {
-      // English at the root, Persian under fa/ (same entries; each HTML file sets its <html lang>)
-      input: {
-        index: resolve(root, "index.html"),
-        investors: resolve(root, "investors/index.html"),
-        pricing: resolve(root, "pricing/index.html"),
-        fa: resolve(root, "fa/index.html"),
-        "fa-investors": resolve(root, "fa/investors/index.html"),
-        "fa-pricing": resolve(root, "fa/pricing/index.html"),
-      },
+      // English at the root, Dutch under nl/, French under fr/ (each HTML file sets its <html lang>)
+      input,
     },
   },
 });

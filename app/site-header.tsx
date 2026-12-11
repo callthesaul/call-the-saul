@@ -3,17 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { copyFor } from "./copy";
-import { WaitlistButton } from "./waitlist-dialog";
-import { localePrefix, rememberLocale, type Locale } from "../lib/i18n";
+import { BookingButton } from "./booking-dialog";
+import { languages, rememberLocale, type Locale } from "../lib/i18n";
+import { pageHref } from "../lib/routes";
 
 type Logo = { src: string; width: number; height: number };
 type MenuItem = { href: string; label: ReactNode; lang?: Locale; current?: boolean; onSelect?: () => void };
-
-// Each language's code and its name written in that language, for the language menu and the phone EN / FA links.
-const languages: { locale: Locale; code: string; name: string }[] = [
-  { locale: "en", code: "EN", name: "English" },
-  { locale: "fa", code: "FA", name: "فارسی" },
-];
 
 /* A header dropdown: a button and a small panel of links under it.
    - A mouse opens it on hover and closes it 300 ms after leaving, so a path to the panel that
@@ -110,32 +105,33 @@ function HeaderMenu({
   );
 }
 
-/* The header sits transparent over the hero film at the top of the page and becomes a white
-   bar with one hairline once the visitor scrolls. On other pages (`home` set) the links point
-   back to the landing page and the bar is always white, since there is no film behind it.
-   - "Partnership" opens a small menu: For investors (its own page) and For lawyers.
-   - The language menu shows the current language (EN / FA) and lists both; `languageHrefs` is
-     this same page in each language.
-   Phones get a hamburger instead: the logo, the waitlist button and ☰, which opens a panel
-   with every link and EN / FA at the end. */
+/* The header sits transparent over the dark hero at the top of the landing page and becomes a
+   white bar with one hairline once the visitor scrolls. On other pages (`home` set) the links point
+   back to the landing page and the bar is always white.
+   - The language menu shows the current language (EN / NL / FR) and lists all three;
+     `languageHrefs` is this same page in each language.
+   Phones get a hamburger instead: the logo, the booking button and ☰, which opens a panel with
+   every link and the languages at the end. */
 export default function SiteHeader({
   logo,
-  showWaitlist,
   basePath = "",
   home = "",
   locale = "en",
   languageHrefs,
 }: {
   logo: Logo;
-  showWaitlist: boolean;
   basePath?: string;
   home?: string;
   locale?: Locale;
   languageHrefs: Record<Locale, string>;
 }) {
   const t = copyFor(locale).header;
-  const investorsHref = `${basePath}${localePrefix(locale)}/investors/`;
-  const pricingHref = `${basePath}${localePrefix(locale)}/pricing/`;
+  const links = [
+    { href: `${home}#process`, label: t.howItWorks },
+    { href: pageHref(basePath, locale, "security"), label: t.security },
+    { href: pageHref(basePath, locale, "pricing"), label: t.pricing },
+    { href: pageHref(basePath, locale, "investors"), label: t.investors },
+  ];
   const current = languages.find((language) => language.locale === locale) ?? languages[0];
   const [atTop, setAtTop] = useState(true);
   const [navOpen, setNavOpen] = useState(false); // the phone panel
@@ -179,23 +175,12 @@ export default function SiteHeader({
     <header ref={headerRef} className={["site-header", atTop && !home && !navOpen ? "is-top" : "", navOpen ? "is-open" : ""].filter(Boolean).join(" ")}>
       <nav className="masthead" aria-label={t.mainNav}>
         <div className="masthead-links">
-          <a className="masthead-link" href={`${home}#process`}>{t.howItWorks}</a>
-          <a className="masthead-link" href={`${home}#firm`}>{t.contracts}</a>
-          <a className="masthead-link" href={pricingHref}>{t.pricing}</a>
+          {links.map(({ href, label }) => <a key={href} className="masthead-link" href={href}>{label}</a>)}
         </div>
         <a className="wordmark" href={home || "#top"} aria-label={copyFor(locale).common.homeLabel}>
           <img {...logo} alt="" />
         </a>
         <div className="masthead-actions">
-          <HeaderMenu
-            id="partnership-menu"
-            className="masthead-partnership"
-            button={t.partnership}
-            items={[
-              { href: investorsHref, label: t.forInvestors },
-              { href: `${home}#lawyers`, label: t.forLawyers },
-            ]}
-          />
           <HeaderMenu
             id="language-menu"
             className="masthead-language"
@@ -209,11 +194,7 @@ export default function SiteHeader({
               label: <><span className="language-code">{code}</span> {name}</>,
             }))}
           />
-          {showWaitlist ? (
-            <WaitlistButton className="button button-primary header-cta" locale={locale}>{t.joinWaitlist}</WaitlistButton>
-          ) : (
-            <a className="button button-primary header-cta" href={`${home}#comparison`}>{t.compare}</a>
-          )}
+          <BookingButton className="button button-primary header-cta" locale={locale}>{t.bookCall}</BookingButton>
           <button
             ref={burgerRef}
             type="button"
@@ -228,12 +209,7 @@ export default function SiteHeader({
         </div>
       </nav>
       <nav id="mobile-nav" className="mobile-nav" aria-label={t.menu} hidden={!navOpen}>
-        <a href={`${home}#process`} onClick={closeNav}>{t.howItWorks}</a>
-        <a href={`${home}#firm`} onClick={closeNav}>{t.contracts}</a>
-        <a href={pricingHref} onClick={closeNav}>{t.pricing}</a>
-        <p className="mobile-nav-group">{t.partnership}</p>
-        <a className="mobile-nav-sub" href={investorsHref} onClick={closeNav}>{t.forInvestors}</a>
-        <a className="mobile-nav-sub" href={`${home}#lawyers`} onClick={closeNav}>{t.forLawyers}</a>
+        {links.map(({ href, label }) => <a key={href} href={href} onClick={closeNav}>{label}</a>)}
         <div className="mobile-nav-languages" role="group" aria-label={t.language}>
           {languages.map(({ locale: lang, code, name }) => (
             <a
