@@ -1,35 +1,43 @@
 # Call the Saul
 
-The bilingual early-access website for Call the Saul, a startup building a digital corporate law firm for businesses in Iran. The proposed service sells completed legal assignments reviewed and signed off by a responsible lawyer. Mayia is the underlying technology; Call the Saul manages the client relationship and service delivery.
+The marketing website of Call the Saul, the AI legal back office for in-house teams. Call the Saul runs the routine legal work of in-house legal teams (intake and register, drafting from the client's templates, first review against the client's playbook, approval routing) in Outlook, Teams and Word. The client's own lawyers approve and sign. One yearly fee, set as a share of the routine legal spend taken over. Belgium first, in English, Dutch and French.
 
-This repository is the marketing and investor website. It does **not** call Mayia, process legal documents, operate a client portal or implement lawyer sign-off. The current content distinguishes planned services and business hypotheses from demonstrated operations. It runs on [vinext](https://github.com/cloudflare/vinext), with shared React pages and static deployment targets.
+This repository is the public website only. It does not run the product, process legal documents or hold client data. It runs on [vinext](https://github.com/cloudflare/vinext), with shared React pages and static deployment targets.
 
 ## Pages and content
 
+Every page exists in three languages: English at the root, Dutch under `/nl/`, French under `/fr/`.
+
 | Route | Purpose |
 | --- | --- |
-| `/`, `/fa/` | English and Persian service, process, trust and collaboration pages |
-| `/investors/`, `/fa/investors/` | Vision, startup stage, Mayia relationship, nine-block canvas and validation roadmap |
-| `/privacy/`, `/fa/privacy/` | Localized early-access privacy and browser-storage information |
-| `/waitlist-thanks.html`, `/waitlist-thanks-fa.html` | Formaloo return pages; not indexed |
+| `/` | Front/back office split, the four steps with example panels, scope, comparison, data, pricing in short, FAQ |
+| `/pricing/` | How the yearly fee is set, what it includes, terms, the pilot for smaller teams. No amounts on purpose |
+| `/security/` | Hosting choice, EU-only AI processing, approval, ownership, continuity clause, procurement |
+| `/investors/` | Mission, vision, problem, model, where we are, founders, the round |
+| `/privacy/` | The booking form, the form provider, retention and rights, browser storage |
+| `/book-call-thanks*.html` | Formaloo return pages (EN, NL, FR); not indexed |
 
-- `app/copy/en.ts` and `app/copy/fa.ts` contain paired copy, checked against `app/copy/types.ts`.
-- `app/landing-page.tsx`, `app/investors-page.tsx` and `app/service-details.tsx` render the shared content. `app/business-model-canvas.tsx` provides the interactive canvas.
-- `app/globals.css` contains the visual system, responsive layouts and RTL styles. Fonts, decorative film and static policy/confirmation pages live in `public/`.
-- `pages-site/` and `scripts/build-pages.mjs` prerender and hydrate the four React pages for static hosting. Static HTML must contain the main content before JavaScript runs.
-- `lib/site-metadata.ts` holds the site identity and real form destinations; locale metadata is also supplied by the dictionaries.
+- `app/copy/en.ts`, `nl.ts` and `fr.ts` hold every visible string, checked against `app/copy/types.ts`, so a missing translation is a type error. The Dutch and French copy needs a native reviewer before it is treated as final.
+- `app/page-frame.tsx` is what every page shares (header, booking dialog, footer, cookie banner). `app/landing-page.tsx`, `pricing-page.tsx`, `security-page.tsx`, `investors-page.tsx` and `privacy-page.tsx` are the pages.
+- `lib/i18n.ts` lists the languages; `lib/routes.ts` the pages and their paths; `lib/site-metadata.ts` the site identity and the booking form links.
+- `pages-site/` and `scripts/build-pages.mjs` pre-render and hydrate every page for static hosting: one HTML template per language and page, one entry script (`pages-site/main.tsx`) that reads the page from `<body data-page>`. Static HTML contains the main content before JavaScript runs.
+- `pages-site/locale-redirect.ts`: on a first visit to an English page, a browser whose first language is Dutch or French goes to that language, unless the visitor picked a language in the menu.
 
-## Early access and launch dependencies
+## Booking a call
 
-The public calls to action open the existing English or Persian **Formaloo** form in a dialog, with a direct-link fallback. Both static and Sites builds include this integration. The confirmation pages send validated, length-limited registration details to allowed parent origins, and the dialog can remember registration details in local storage. The existing first-three-contracts-free offer is preserved. Registration does not start a legal engagement.
+Every "Book a call" button opens the language's Formaloo form in a dialog (`app/booking-dialog.tsx`), with a direct-link fallback. The forms live in the Formaloo workspace and collect name, work email, company, role, yearly legal budget (as a range) and an optional message:
 
-The lawyer and investor interest links currently use the same general-interest form. Dedicated contact destinations, verified team profiles and firm details have not been supplied. Optional need/urgency fields, the country selector and email templates are controlled in Formaloo, not in this checkout; changing this site does not update them.
+| Language | Form |
+| --- | --- |
+| English | https://callthesaul.formaloo.me/8az4kl |
+| Dutch | https://callthesaul.formaloo.me/stwnst |
+| French | https://callthesaul.formaloo.me/upub15 |
 
-Before accepting legal assignments, establish the engagement entity and responsible lawyers, pilot scope, fees, delivery and revision terms, signed approval mechanism, document access and processing policies, and Mayia's operational/commercial arrangement. Do not publish unverified credentials, customer counts, security assurances or delivery guarantees. The current film and document panels are illustrative, not evidence of live integrations or customer work.
+After a submission Formaloo sends the form frame to `public/book-call-thanks*.html` on callthesaul.com, whose Close button asks the dialog to close (messages from the site's own origin only). Field labels, notifications and the thank-you redirect are set in Formaloo, not in this checkout.
 
-The legacy `POST /api/interest` route and the D1 `inquiries` table remain in the full-stack build. The public Formaloo flow does not use this endpoint. Static hosting does not provide API routes or D1 persistence.
+Never name clients, prospects or partner firms on the site, and do not publish prices, credentials, customer counts or security certifications that have not been confirmed. The example panels on the home page are illustrative and say so.
 
-See the [implementation plan](docs/plans/2026-12-04-mayia-law-firm-website.md), [startup assessment](docs/plans/2026-12-04-startup-assessment.md) and [implementation report](docs/plans/2026-12-05-implementation-report.md).
+The legacy `POST /api/interest` route and the D1 `inquiries` table remain in the full-stack build. The public booking flow does not use them. Static hosting does not provide API routes or D1 persistence.
 
 ## Local development and checks
 
@@ -43,11 +51,11 @@ npm run build:github
 npm run build:cloudflare
 ```
 
-The full build can clear `dist/`; run the static builds afterwards when comparing outputs. Preview `dist/cloudflare` through a local static server for root-path QA. Mount `dist/github` under `/call-the-saul/` when testing its default base path. Check both languages, mobile and desktop, policy links, canvas controls, waitlist open/close/focus and language switching. Do not submit production registrations as part of routine QA.
+The full build can clear `dist/`; run the static builds afterwards when comparing outputs. Preview `dist/cloudflare` through a local static server for root-path QA. Mount `dist/github` under `/call-the-saul/` when testing its default base path. Check all three languages, mobile and desktop, the privacy page, the booking dialog (open, close, focus) and language switching. Do not submit production bookings as part of routine QA.
 
 ## Static landing page deployments
 
-These builds serve the landing pages, investor canvas, policies and embedded Formaloo waitlist. They share the same page source as the Sites build. Building a branch does not publish it.
+These builds serve every page in English, Dutch and French, the privacy page and the embedded Formaloo booking form. They share the same page source as the Sites build. Building a branch does not publish it.
 
 - **GitHub Pages:** The `Deploy GitHub Pages` workflow publishes `dist/github` from `main`. Set the Pages publishing source to **GitHub Actions**. To build locally, run `npm ci` and `npm run build:github`. The project path defaults to `/call-the-saul`. Set `PAGES_BASE_PATH` to an empty string for a root site.
 - **Cloudflare Pages:** Connect this repository in **Workers & Pages → Create → Pages → Connect to Git**. Select `main` as the production branch, **None** as the framework preset, `npm run build:cloudflare` as the build command, and `dist/cloudflare` as the output directory. Use Node.js 24. For a Direct Upload project, run `npm ci`, `npm run build:cloudflare`, and `npx wrangler pages deploy dist/cloudflare --project-name <project-name> --branch main` after signing into Wrangler.

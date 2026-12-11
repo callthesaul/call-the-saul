@@ -1,145 +1,150 @@
-/* The shape of every visible string on the site. Each language file (en.ts, fa.ts) fills it in
-   full, so a missing Persian string is a type error, not a blank on the page. */
+/* The shape of every visible string on the site. Each language file (en.ts, nl.ts, fr.ts) fills it
+   in full, so a missing Dutch or French string is a type error, not a blank on the page. */
 
-export type Cell = { text: string; ok: boolean }; // `ok` picks the mark: true ✓, false ✗
-export type ComparisonRow = { question: string; lawFirms: Cell; us: Cell };
-export type ServiceItem = { title: string; text: string };
-// `detail` is an optional grey line under the service name.
-export type PriceItem = { title: string; detail?: string; price: string };
-// One block of the fee schedule: a service area or a monthly plan. `featured` is the small red flag
-// above its name (e.g. "Recommended"); `tagline` and `bestFor` are optional lines under the name.
-export type PricePlan = { name: string; tagline?: string; bestFor?: string; items: PriceItem[]; featured?: string };
-// A level of the monthly subscription: what it includes, as a list, and its monthly fee.
-export type SubscriptionPlan = { name: string; price: string; tagline: string; features: string[]; featured?: string };
+export type Item = { title: string; text: string };
+export type Step = { label: string; title: string; text: string };
 export type Faq = { question: string; answer: string };
-export type JourneyStop = { stage: string; moment: string; items?: string[]; text?: string[] };
-// One line of the How it works heading; `accent` is the red part at its start (a line can be all accent).
-export type HeadingLine = { accent?: string; text: string };
-
-export type CanvasKey =
-  | "segments" | "value" | "channels" | "relationships" | "revenue"
-  | "resources" | "activities" | "partners" | "costs";
-export type CanvasItem = { label: string; text?: string; points?: string[] };
-export type CanvasBlock = { title: string; headline: string; items: CanvasItem[] };
+// `ok` picks the mark in the comparison table: true ✓, false ✗
+export type Cell = { text: string; ok: boolean };
+export type CompareRow = { question: string; seats: Cell; outside: Cell; us: Cell };
+export type Person = { name: string; role: string; text: string };
+export type StorageRow = { name: string; purpose: string; duration: string };
 
 export type Copy = {
   meta: {
     landingTitle: string;
     landingDescription: string;
-    investorsTitle: string;
-    investorsDescription: string;
     pricingTitle: string;
     pricingDescription: string;
+    securityTitle: string;
+    securityDescription: string;
+    investorsTitle: string;
+    investorsDescription: string;
+    privacyTitle: string;
+    privacyDescription: string;
   };
   common: {
     skip: string;
     homeLabel: string;
     footerLabel: string;
-    cookiesStatement: string;
+    privacy: string;
     cookieSettings: string;
     backToTop: string;
+    /** The footer line that says who is responsible for legal work. */
+    notLawFirm: string;
+    /** Under the example panels: they show how the product works, not a real client's file. */
+    illustrative: string;
   };
   header: {
     mainNav: string;
     howItWorks: string;
-    contracts: string;
+    security: string;
     pricing: string;
-    partnership: string;
-    forInvestors: string;
-    forLawyers: string;
-    joinWaitlist: string;
-    compare: string;
+    investors: string;
+    bookCall: string;
     openMenu: string;
     closeMenu: string;
     menu: string;
-    /** Label of the language menu (EN / FA). */
+    /** Label of the language menu (EN / NL / FR). */
     language: string;
   };
-  hero: { title: string[]; sub: string[]; seeHow: string };
-  process: {
-    label: string;
-    lines: HeadingLine[];
-    steps: { label: string; title: string; text: string }[];
-    chat: { panel: string; team: string; teamAvatar: string; request: string; reply: string; typing: string };
-    profile: { panel: string; heading: string; meta: string; items: [string, string, string] };
-    contract: {
-      panel: string;
-      heading: string;
-      stamp: string;
-      clauseTitle: string;
-      before: string;
-      deleted: string;
-      inserted: string;
-      after: string;
-      deletedEnd: string;
-      noteLabel: string;
-      note: string;
+  booking: { title: string; intro: string; close: string; frameTitle: string; notLoading: string; openInTab: string };
+  cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
+  home: {
+    hero: { eyebrow: string; title: string; sub: string; seeHow: string };
+    split: {
+      title: string;
+      intro: string;
+      front: { label: string; title: string; items: string[]; foot: string };
+      back: { label: string; title: string; items: string[]; foot: string };
     };
+    process: {
+      title: string;
+      intro: string;
+      steps: [Step, Step, Step, Step];
+      intake: { panel: string; channel: string; from: string; request: string; reply: string };
+      playbook: { panel: string; heading: string; meta: string; items: [string, string, string] };
+      contract: {
+        panel: string;
+        heading: string;
+        clauseTitle: string;
+        before: string;
+        deleted: string;
+        inserted: string;
+        after: string;
+        noteLabel: string;
+        note: string;
+      };
+      approval: { panel: string; heading: string; rows: [string, string][]; stamp: string };
+    };
+    scope: { title: string; intro: string; items: Item[]; surfacesTitle: string; surfaces: Item[] };
+    comparison: {
+      title: string;
+      intro: string;
+      caption: string;
+      question: string;
+      seats: string;
+      outside: string;
+      us: string;
+      rows: CompareRow[];
+    };
+    trust: { title: string; intro: string; items: Item[]; link: string };
+    pricing: { title: string; text: string; link: string };
+    faq: { title: string; items: Faq[] };
+    cta: { title: string; text: string };
   };
-  service: {
-        deliverableTitle: string; deliverableIntro: string; deliverables: ServiceItem[];
-    commitmentsTitle: string[]; commitments: ServiceItem[];
-    trustTitle: string; trustIntro: string; trustItems: ServiceItem[]; privacyLink: string;
-    lawyersText: string; lawyersNote: string; interestAction: string; investorContact: string;
-    visionTitle: string; vision: string; stageTitle: string; stage: string;
-    mayiaTitle: string; layers: ServiceItem[];
-    roadmapTitle: string; roadmap: ServiceItem[];
-    evidenceTitle: string; evidence: string[]; evidenceNote: string;
-  };
-  comparison: {
-    title: string;
-    intro: string;
-    caption: string;
-    question: string;
-    lawFirms: string;
-    us: string;
-    rows: ComparisonRow[];
-  };
-  journey: { title: string; stops: JourneyStop[] };
-  // The fee schedule page: one block per service area, each contract with its own fee.
   pricing: {
     title: string;
     intro: string;
-    // The monthly subscription levels, at the top of the page.
-    subscription: { title: string; intro: string; plans: SubscriptionPlan[]; footnote: string; action: string };
-    fixedTitle: string;
-    fixedIntro: string;
-    categories: PricePlan[];
-    reviewNote: string;
-    note: string;
-    quote: string;
+    howTitle: string;
+    how: [Step, Step, Step];
+    includedTitle: string;
+    included: string[];
+    termsTitle: string;
+    terms: Item[];
+    smallTitle: string;
+    smallText: string;
+    faqTitle: string;
+    faq: Faq[];
+    cta: { title: string; text: string };
   };
-  faq: { title: string; items: Faq[] };
-  partnership: { title: string; lawyers: string; investors: string; investorsText: string; investorsLink: string };
-  cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
-  waitlist: {
-    join: { title: string; intro: string };
-    thanks: { title: string; intro: string };
-    edit: { title: string; intro: string };
-    already: { title: string; intro: string };
-    close: string;
-    frameTitle: string;
-    notLoading: string;
-    openInTab: string;
-    name: string;
-    company: string;
-    email: string;
-    done: string;
-    editDetails: string;
-    differentEmail: string;
-  };
-  investors: { eyebrow: string; title: string; intro: string };
-  canvas: {
+  security: {
     title: string;
-    walk: string;
-    tour: string;
-    previous: string;
-    next: string;
-    play: string;
-    pause: string;
-    end: string;
-    readMore: string;
-    close: string;
-    blocks: Record<CanvasKey, CanvasBlock>;
+    intro: string;
+    items: Item[];
+    continuityTitle: string;
+    continuity: string[];
+    procurementTitle: string;
+    procurement: string;
+    cta: { title: string; text: string };
+  };
+  investors: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    visionTitle: string;
+    vision: string;
+    problemTitle: string;
+    problem: Item[];
+    modelTitle: string;
+    model: Item[];
+    tractionTitle: string;
+    traction: string[];
+    teamTitle: string;
+    team: Person[];
+    roundTitle: string;
+    round: string;
+  };
+  privacy: {
+    title: string;
+    intro: string;
+    sections: { title: string; paragraphs: string[] }[];
+    storageTitle: string;
+    storageCaption: string;
+    storageHead: { name: string; purpose: string; duration: string };
+    storage: StorageRow[];
+    storageNote: string;
+    changeChoice: string;
+    effective: string;
   };
 };

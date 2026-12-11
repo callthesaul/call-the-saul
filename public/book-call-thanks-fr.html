@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Merci, nous avons bien reçu votre demande | Call the Saul</title>
+  <style>
+    /* Same design system as callthesaul.com (app/globals.css, v2): Fira Sans, logo red, square corners. */
+    @font-face { font-family: "Fira Sans"; src: url("./fonts/fira-sans-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Fira Sans Condensed"; src: url("./fonts/fira-sans-condensed-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; align-content: start; justify-items: center; padding: 48px 28px; background: #fff; color: #323232; font: 1.0625rem/1.65 "Fira Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { width: 100%; max-width: 460px; }
+    .stamp { display: inline-block; padding: 4px 10px; border: 1px solid #c3161c; color: #c3161c; font: 700 .8125rem/1.4 "Fira Sans Condensed", Arial, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
+    h1 { margin: 20px 0 12px; color: #141414; font: 700 2rem/1.1 "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif; }
+    p { margin: 0; }
+    .done { display: inline-flex; align-items: center; min-height: 48px; margin-top: 28px; padding: 0 24px; border: 0; background: #c3161c; color: #fff; font: 700 .9375rem/1 "Fira Sans Condensed", Arial, sans-serif; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
+    .done[hidden] { display: none; }
+    .done:hover { background: #8f0f15; }
+    .done:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="stamp">✓ Demande reçue</span>
+    <h1>Merci, nous avons bien reçu votre demande</h1>
+    <p>Nous répondons sous un jour ouvrable pour planifier un appel de 30 minutes. Prendre rendez-vous ne crée ni contrat ni mission juridique.</p>
+    <a class="done" id="back" href="https://callthesaul.com/fr/">Retour à callthesaul.com</a>
+    <button class="done" id="close" type="button" hidden>Fermer</button>
+  </main>
+  <script>
+    (function () {
+      // Inside the booking dialog on callthesaul.com: show Close, which asks the page to close the
+      // dialog (app/booking-dialog.tsx accepts this message from the site's own origin only).
+      if (window.parent === window) return;
+      document.getElementById("back").hidden = true;
+      var close = document.getElementById("close");
+      close.hidden = false;
+      close.addEventListener("click", function () {
+        window.parent.postMessage({ type: "callthesaul:booking-close" }, "https://callthesaul.com");
+      });
+    })();
+  </script>
+</body>
+</html>

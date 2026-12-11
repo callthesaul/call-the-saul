@@ -9,7 +9,7 @@ type Consent = { choice: Choice; at: string; version: number };
 
 const storageKey = "callthesaul:cookie-consent";
 const storageEvent = "callthesaul:cookie-consent-change";
-/** Fired whenever the banner opens or closes; the hero film pauses while it is open and starts when it closes. */
+/** Fired whenever the banner opens or closes; other parts of the page can listen for it. */
 export const cookieBannerEvent = "callthesaul:cookie-banner-change";
 const consentVersion = 1;
 const dayMs = 24 * 60 * 60 * 1000;
@@ -119,7 +119,7 @@ export default function CookieBanner({ basePath, locale = "en" }: { basePath: st
         element !== banner &&
         !element.classList.contains("cookie-banner-backdrop") &&
         !element.inert && // made inert by something else: leave it to its owner
-        !(element instanceof HTMLDialogElement && element.open), // an open modal (the waitlist) must stay usable
+        !(element instanceof HTMLDialogElement && element.open), // an open modal (the booking dialog) must stay usable
     );
     background.forEach((element) => { element.inert = true; });
     banner.focus({ preventScroll: true });

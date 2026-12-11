@@ -1,62 +1,46 @@
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { copyFor } from "../app/copy";
-import { localePrefix, type Locale } from "../lib/i18n";
+import { locales } from "../lib/i18n";
+import { pageHref, type PageKind } from "../lib/routes";
 import { siteLogo, siteOrigin } from "../lib/site-metadata";
-import { PublicInvestorsPage } from "./investors/main";
-import { PublicPricingPage } from "./pricing/main";
 import { localeRedirectScript } from "./locale-redirect";
-import { basePath, PublicLandingPage } from "./main";
+import { basePath, PublicPage } from "./main";
+import { pageEntries } from "./pages";
 
-/* Pre-renders each static page: its <head> tags and its HTML, hydrated later by its own entry.
-   Each page exists in English (at the root) and Persian (under fa/); `path` is the page within
-   its language. */
-const pages = {
-  index: { locale: "en", path: "", kind: "landing" },
-  investors: { locale: "en", path: "investors/", kind: "investors" },
-  pricing: { locale: "en", path: "pricing/", kind: "pricing" },
-  fa: { locale: "fa", path: "", kind: "landing" },
-  "fa/investors": { locale: "fa", path: "investors/", kind: "investors" },
-  "fa/pricing": { locale: "fa", path: "pricing/", kind: "pricing" },
-} as const satisfies Record<string, { locale: Locale; path: string; kind: PageKind }>;
+export const pageNames = pageEntries.map(({ name }) => name);
 
-type PageKind = "landing" | "investors" | "pricing";
-
-export type PageName = keyof typeof pages;
-export const pageNames = Object.keys(pages) as PageName[];
-
-export function renderPage(name: PageName = "index") {
-  const { locale, path, kind } = pages[name];
+/* Pre-renders each static page: its <head> tags and its HTML, hydrated later by main.tsx. */
+export function renderPage(name: string) {
+  const entry = pageEntries.find((page) => page.name === name);
+  if (!entry) throw new Error(`Unknown page "${name}".`);
+  const { locale, kind } = entry;
   const { meta } = copyFor(locale);
   const titles = {
     landing: [meta.landingTitle, meta.landingDescription],
-    investors: [meta.investorsTitle, meta.investorsDescription],
     pricing: [meta.pricingTitle, meta.pricingDescription],
+    security: [meta.securityTitle, meta.securityDescription],
+    investors: [meta.investorsTitle, meta.investorsDescription],
+    privacy: [meta.privacyTitle, meta.privacyDescription],
   } as const satisfies Record<PageKind, readonly [string, string]>;
   const [title, description] = titles[kind];
+  const url = (lang: typeof locale) => `${siteOrigin}${pageHref(basePath, lang, kind)}`;
   const head = renderToStaticMarkup(
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
+      <link rel="canonical" href={url(locale)} />
       <link rel="icon" href={`${basePath}${siteLogo.src}`} type="image/webp" />
-      {/* The same page in each language, for search engines (which need full URLs); Persian is the default */}
-      {(["en", "fa", "x-default"] as const).map((lang) => (
-        <link
-          key={lang}
-          rel="alternate"
-          hrefLang={lang}
-          href={`${siteOrigin}${basePath}${localePrefix(lang === "x-default" ? "fa" : lang)}/${path}`}
-        />
-      ))}
-      {/* English pages only: send visitors to the Persian page unless they picked English */}
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url(locale)} />
+      <meta property="og:type" content="website" />
+      {/* The same page in each language, for search engines (which need full URLs); English is the default */}
+      {locales.map((lang) => <link key={lang} rel="alternate" hrefLang={lang} href={url(lang)} />)}
+      <link rel="alternate" hrefLang="x-default" href={url("en")} />
+      {/* English pages only: a first visit from a Dutch or French browser goes to that language */}
       {locale === "en" && <script dangerouslySetInnerHTML={{ __html: localeRedirectScript }} />}
     </>,
   );
-
-  const page = {
-    landing: <PublicLandingPage locale={locale} />,
-    investors: <PublicInvestorsPage locale={locale} />,
-    pricing: <PublicPricingPage locale={locale} />,
-  }[kind];
-  const content = renderToString(page);
+  const content = renderToString(<PublicPage kind={kind} locale={locale} />);
   return { head, content };
 }

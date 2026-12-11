@@ -1,70 +1,60 @@
-import CookieBanner from "./cookie-banner";
+import { Check } from "lucide-react";
 import { copyFor } from "./copy";
-import { PricePlans, SubscriptionPlans } from "./pricing-faq";
-import SiteHeader from "./site-header";
-import WaitlistDialog, { WaitlistButton } from "./waitlist-dialog";
-import { localePrefix, type Locale } from "../lib/i18n";
-import { siteLogo } from "../lib/site-metadata";
+import PageFrame, { CallToAction } from "./page-frame";
+import { FaqList } from "./pricing-faq";
+import { ServiceCards } from "./service-details";
+import type { Locale } from "../lib/i18n";
 
-/* The fee schedule: first the monthly subscription levels, then every contract and service with
-   its own fixed fee, grouped by service area. */
+/* How the yearly fee works: how it is set, what it includes, the terms, the pilot for smaller
+   teams and pricing questions. No amounts: each fee is set per client from its own legal spend. */
 export default function PricingPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
-  const t = copyFor(locale);
-  const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
-  const home = `${basePath}${localePrefix(locale)}/`;
-  const { subscription } = t.pricing;
-  const quote = <WaitlistButton className="button button-primary" locale={locale}>{t.pricing.quote}</WaitlistButton>;
-  const subscribe = <WaitlistButton className="button button-primary" locale={locale}>{subscription.action}</WaitlistButton>;
+  const t = copyFor(locale).pricing;
   return (
-    <>
-      <a className="skip-link" href="#main">{t.common.skip}</a>
-      <CookieBanner basePath={basePath} locale={locale} />
-      <SiteHeader
-        logo={logo}
-        showWaitlist
-        basePath={basePath}
-        home={home}
-        locale={locale}
-        languageHrefs={{ en: `${basePath}/pricing/`, fa: `${basePath}/fa/pricing/` }}
-      />
+    <PageFrame basePath={basePath} locale={locale} kind="pricing" mainClassName="subpage">
+      <div className="shell">
+        <header className="subpage-intro">
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
+        </header>
 
-      <main id="main" tabIndex={-1} className="subpage pricing-page">
-        <div className="shell">
-          <header className="subpage-intro">
-            <h1>{t.pricing.title}</h1>
-            <p>{t.pricing.intro}</p>
-          </header>
-          <section className="price-section" aria-labelledby="subscription-title">
-            <h2 id="subscription-title">{subscription.title}</h2>
-            <p className="section-intro">{subscription.intro}</p>
-            <SubscriptionPlans plans={subscription.plans} action={subscribe} />
-            <p className="price-note">{subscription.footnote}</p>
-          </section>
-          <section className="price-section" aria-labelledby="fixed-title">
-            <h2 id="fixed-title">{t.pricing.fixedTitle}</h2>
-            <p className="section-intro">{t.pricing.fixedIntro}</p>
-            <PricePlans plans={t.pricing.categories} />
-            <div className="price-cta">{quote}</div>
-            <p className="price-note">{t.pricing.reviewNote}</p>
-            <p className="price-note">{t.pricing.note}</p>
-          </section>
-        </div>
-      </main>
+        <section className="page-section" aria-labelledby="how-title">
+          <h2 id="how-title">{t.howTitle}</h2>
+          <ol className="steps" role="list">
+            {t.how.map(({ label, title, text }) => (
+              <li key={label} className="step">
+                <span className="step-number">{label}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <WaitlistDialog locale={locale} />
+        <section className="page-section" aria-labelledby="included-title">
+          <h2 id="included-title">{t.includedTitle}</h2>
+          <ul className="check-list" role="list">
+            {t.included.map((item) => (
+              <li key={item}><Check aria-hidden="true" size={18} strokeWidth={2.25} /><span>{item}</span></li>
+            ))}
+          </ul>
+        </section>
 
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <a className="wordmark" href={home}>
-            <img {...logo} alt="Call the Saul" />
-          </a>
-          <nav className="footer-links" aria-label={t.common.footerLabel}>
-            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`}>{t.common.cookiesStatement}</a>
-            <a href={`${basePath}${localePrefix(locale)}/privacy/#cookies`} data-cookie-settings>{t.common.cookieSettings}</a>
-            <a href="#top">{t.common.backToTop}</a>
-          </nav>
-        </div>
-      </footer>
-    </>
+        <section className="page-section" aria-labelledby="terms-title">
+          <h2 id="terms-title">{t.termsTitle}</h2>
+          <ServiceCards items={t.terms} columns={2} />
+        </section>
+
+        <section className="page-section" aria-labelledby="small-title">
+          <h2 id="small-title">{t.smallTitle}</h2>
+          <p className="section-intro">{t.smallText}</p>
+        </section>
+
+        <section className="page-section" aria-labelledby="pricing-faq-title">
+          <h2 id="pricing-faq-title">{t.faqTitle}</h2>
+          <FaqList items={t.faq} />
+        </section>
+      </div>
+      <CallToAction locale={locale} title={t.cta.title} text={t.cta.text} />
+    </PageFrame>
   );
 }
