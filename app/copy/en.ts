@@ -54,8 +54,8 @@ export const en: Copy = {
   home: {
     hero: {
       eyebrow: "The AI legal back office for in-house teams",
-      title: "Your legal back office. Run by agents on your playbook. You sign.",
-      sub: "Call the Saul drafts, reviews and routes your routine contracts in your own templates, in Dutch, French and English. Your lawyers keep the judgment and the signature.",
+      title: "Don’t hire your next lawyer. Enable your current one.",
+      sub: "The business needs more contracts every year; your legal team doesn’t grow. Call the Saul drafts and reviews your routine contracts in your own templates, in Dutch, French and English. Your lawyers approve and sign.",
       seeHow: "See how it works",
     },
     split: {
@@ -134,19 +134,19 @@ export const en: Copy = {
       ],
     },
     comparison: {
-      title: "What you pay for, and who does the work",
-      intro: "Most options either add cost on top of your legal budget or leave the work with your lawyers. We take routine work off the budget.",
-      caption: "Legal AI seats, outside counsel and Call the Saul compared",
+      title: "Three ways to handle more contracts",
+      intro: "Most teams either hire another lawyer or buy a tool their lawyers must run. We take the routine work off their desk instead.",
+      caption: "Legal AI seats, another hire and Call the Saul compared",
       question: "Question",
       seats: "Legal AI seats",
-      outside: "Outside counsel or interim",
+      outside: "Another hire or interim",
       us: "Call the Saul",
       rows: [
-        { question: "Who does the routine work", seats: { text: "Your lawyers, with a tool", ok: false }, outside: { text: "External lawyers", ok: true }, us: { text: "Our agents, on your playbook", ok: true } },
-        { question: "Your templates and playbook", seats: { text: "After your team sets them up", ok: false }, outside: { text: "Usually their own", ok: false }, us: { text: "From the first day", ok: true } },
-        { question: "How you pay", seats: { text: "Per seat, on top of the legal budget", ok: false }, outside: { text: "Per hour or per day", ok: false }, us: { text: "One yearly fee, a share of the spend we take over", ok: true } },
-        { question: "Support", seats: { text: "A help desk", ok: false }, outside: { text: "Billed as extra time", ok: false }, us: { text: "Included, from the people behind the product", ok: true } },
-        { question: "Who signs", seats: { text: "Your lawyers", ok: true }, outside: { text: "Your lawyers, after their advice", ok: true }, us: { text: "Your lawyers", ok: true } },
+        { question: "Who does the routine work", seats: { text: "Your lawyers, with a tool", ok: false }, outside: { text: "One more person", ok: true }, us: { text: "Our agents, on your playbook", ok: true } },
+        { question: "Your templates and playbook", seats: { text: "After your team sets them up", ok: false }, outside: { text: "Learned on the job, and gone when they leave", ok: false }, us: { text: "From the first day", ok: true } },
+        { question: "How you pay", seats: { text: "Per seat, on top of the legal budget", ok: false }, outside: { text: "A full salary, or a day rate", ok: false }, us: { text: "One yearly fee, a share of the spend we take over", ok: true } },
+        { question: "When the work grows", seats: { text: "Your lawyers do more", ok: false }, outside: { text: "Hire again", ok: false }, us: { text: "We take it on; re-priced at renewal", ok: true } },
+        { question: "Who signs", seats: { text: "Your lawyers", ok: true }, outside: { text: "Your lawyers", ok: true }, us: { text: "Your lawyers", ok: true } },
       ],
     },
     trust: {
@@ -250,9 +250,9 @@ export const en: Copy = {
     vision: "A world where in-house lawyers spend their days on judgment and strategy, while the routine legal work that wastes their time and inflates the legal budget runs automatically in their back office.",
     problemTitle: "The problem",
     problem: [
-      { title: "Lawyers on routine work", text: "In-house lawyers spend much of their week on standard contracts that do not need their judgment." },
-      { title: "A legal budget that keeps growing", text: "Peaks go to outside counsel and interim lawyers, billed by the hour or the day." },
-      { title: "Tools that add cost", text: "Legal AI is sold per seat, on top of the budget, and the lawyers still do the work." },
+      { title: "More contracts, same team", text: "The business needs more contracts every year. In-house teams rarely grow with it, so lawyers spend their week on standard documents." },
+      { title: "Hiring is slow and expensive", text: "Another in-house lawyer costs over €100k a year and takes months to find. Interim lawyers leave with what they learned." },
+      { title: "Tools that add work", text: "Legal AI is sold per seat, on top of the budget. The lawyers still do the work, and must set up and run the tool." },
     ],
     modelTitle: "The model",
     model: [

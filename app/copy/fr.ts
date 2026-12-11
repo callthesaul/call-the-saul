@@ -54,8 +54,8 @@ export const fr: Copy = {
   home: {
     hero: {
       eyebrow: "Le back-office juridique IA des juristes d’entreprise",
-      title: "Votre back-office juridique. Exécuté par des agents sur votre playbook. Vous signez.",
-      sub: "Call the Saul rédige, revoit et achemine vos contrats courants dans vos propres modèles, en néerlandais, en français et en anglais. Vos juristes gardent le jugement et la signature.",
+      title: "N’embauchez pas votre prochain juriste. Renforcez celui que vous avez.",
+      sub: "L’entreprise a besoin de plus de contrats chaque année ; votre équipe juridique ne grandit pas. Call the Saul rédige et revoit vos contrats courants dans vos propres modèles, en néerlandais, en français et en anglais. Vos juristes approuvent et signent.",
       seeHow: "Comment ça marche",
     },
     split: {
@@ -134,19 +134,19 @@ export const fr: Copy = {
       ],
     },
     comparison: {
-      title: "Ce que vous payez, et qui fait le travail",
-      intro: "La plupart des options s’ajoutent à votre budget juridique ou laissent le travail à vos juristes. Nous retirons le travail courant du budget.",
-      caption: "Licences d’IA juridique, avocats externes et Call the Saul comparés",
+      title: "Trois façons de gérer plus de contrats",
+      intro: "La plupart des équipes recrutent un juriste de plus ou achètent un outil que leurs juristes doivent faire tourner. Nous retirons le travail courant de leur bureau.",
+      caption: "Licences d’IA juridique, un recrutement et Call the Saul comparés",
       question: "Question",
       seats: "Licences d’IA juridique",
-      outside: "Avocats externes ou intérim",
+      outside: "Un recrutement ou un intérim",
       us: "Call the Saul",
       rows: [
-        { question: "Qui fait le travail courant", seats: { text: "Vos juristes, avec un outil", ok: false }, outside: { text: "Des avocats externes", ok: true }, us: { text: "Nos agents, sur votre playbook", ok: true } },
-        { question: "Vos modèles et votre playbook", seats: { text: "Après configuration par votre équipe", ok: false }, outside: { text: "En général les leurs", ok: false }, us: { text: "Dès le premier jour", ok: true } },
-        { question: "Comment vous payez", seats: { text: "Par licence, en plus du budget juridique", ok: false }, outside: { text: "À l’heure ou à la journée", ok: false }, us: { text: "Un forfait annuel, une part des dépenses que nous reprenons", ok: true } },
-        { question: "Support", seats: { text: "Un service d’assistance", ok: false }, outside: { text: "Facturé en temps supplémentaire", ok: false }, us: { text: "Inclus, par les personnes derrière le produit", ok: true } },
-        { question: "Qui signe", seats: { text: "Vos juristes", ok: true }, outside: { text: "Vos juristes, après leur avis", ok: true }, us: { text: "Vos juristes", ok: true } },
+        { question: "Qui fait le travail courant", seats: { text: "Vos juristes, avec un outil", ok: false }, outside: { text: "Une personne de plus", ok: true }, us: { text: "Nos agents, sur votre playbook", ok: true } },
+        { question: "Vos modèles et votre playbook", seats: { text: "Après configuration par votre équipe", ok: false }, outside: { text: "Appris sur le tas, et perdus à son départ", ok: false }, us: { text: "Dès le premier jour", ok: true } },
+        { question: "Comment vous payez", seats: { text: "Par licence, en plus du budget juridique", ok: false }, outside: { text: "Un salaire complet, ou un tarif journalier", ok: false }, us: { text: "Un forfait annuel, une part des dépenses que nous reprenons", ok: true } },
+        { question: "Quand le travail augmente", seats: { text: "Vos juristes en font plus", ok: false }, outside: { text: "Recruter à nouveau", ok: false }, us: { text: "Nous le reprenons ; nouveau prix au renouvellement", ok: true } },
+        { question: "Qui signe", seats: { text: "Vos juristes", ok: true }, outside: { text: "Vos juristes", ok: true }, us: { text: "Vos juristes", ok: true } },
       ],
     },
     trust: {
@@ -250,9 +250,9 @@ export const fr: Copy = {
     vision: "Un monde où les juristes d’entreprise consacrent leurs journées au jugement et à la stratégie, tandis que le travail juridique courant, qui leur fait perdre du temps et gonfle le budget juridique, tourne automatiquement dans leur back-office.",
     problemTitle: "Le problème",
     problem: [
-      { title: "Des juristes sur du travail courant", text: "Les juristes d’entreprise passent une grande partie de leur semaine sur des contrats standard qui n’exigent pas leur jugement." },
-      { title: "Un budget juridique qui ne cesse de croître", text: "Les pics partent chez des avocats externes et des juristes intérimaires, facturés à l’heure ou à la journée." },
-      { title: "Des outils qui ajoutent des coûts", text: "L’IA juridique se vend par licence, en plus du budget, et les juristes font toujours le travail." },
+      { title: "Plus de contrats, la même équipe", text: "L’entreprise a besoin de plus de contrats chaque année. Les équipes juridiques grandissent rarement au même rythme : les juristes passent leur semaine sur des documents standard." },
+      { title: "Recruter est lent et coûteux", text: "Un juriste d’entreprise de plus coûte plus de 100 k€ par an et prend des mois à trouver. Les juristes intérimaires partent avec ce qu’ils ont appris." },
+      { title: "Des outils qui ajoutent du travail", text: "L’IA juridique se vend par licence, en plus du budget. Les juristes font toujours le travail, et doivent configurer et faire tourner l’outil." },
     ],
     modelTitle: "Le modèle",
     model: [
