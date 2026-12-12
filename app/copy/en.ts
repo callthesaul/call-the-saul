@@ -9,7 +9,7 @@ export const en: Copy = {
     securityTitle: "Security and data | Call the Saul",
     securityDescription: "Hosting in your own tenant or our EU cloud, EU-only AI processing when you need it, and a continuity clause in every contract.",
     investorsTitle: "Investors | Call the Saul",
-    investorsDescription: "Call the Saul is the AI legal back office for in-house teams, starting in Belgium. Live in production and raising its first round.",
+    investorsDescription: "Call the Saul is the AI legal back office for in-house teams, starting in Belgium. A €250k contract in final negotiation, and raising its first round.",
     privacyTitle: "Privacy and cookies | Call the Saul",
     privacyDescription: "How callthesaul.com handles the details you send us and what it stores in your browser.",
   },
@@ -55,7 +55,7 @@ export const en: Copy = {
     hero: {
       eyebrow: "The AI legal back office for in-house teams",
       title: "Don’t hire your next lawyer. Enable your current one.",
-      sub: "The business needs more contracts every year; your legal team doesn’t grow. Call the Saul drafts and reviews your routine contracts in your own templates, in Dutch, French and English. Your lawyers approve and sign.",
+      sub: "The business needs more contracts every year; your legal team doesn’t grow. Call the Saul drafts and reviews your routine contracts in your own templates, in Dutch, French and English. Your lawyers approve and sign. We set it up and keep it running.",
       seeHow: "See how it works",
     },
     split: {
@@ -73,6 +73,19 @@ export const en: Copy = {
         items: ["Intake and a register of every request", "Drafts from your own templates", "First review against your playbook", "Approval routing to the right lawyer"],
         foot: "Prepares, shows the source, never signs.",
       },
+    },
+    proof: {
+      label: "Where we are",
+      items: [
+        { title: "€250k", text: "contract in final negotiation with an in-house legal team" },
+        { title: "€15k", text: "paid pilot with a law firm" },
+        { title: "3,000", text: "past matters behind our templates" },
+        { title: "NL · FR · EN", text: "Belgian law in Dutch, French and English" },
+      ],
+    },
+    team: {
+      title: "A lawyer who knows the work, an engineer who builds the agents",
+      intro: "Ten years of Belgian corporate practice, turned into the templates our agents use.",
     },
     process: {
       title: "From request to signature, in the tools you already use",
@@ -134,19 +147,20 @@ export const en: Copy = {
       ],
     },
     comparison: {
-      title: "Three ways to handle more contracts",
-      intro: "Most teams either hire another lawyer or buy a tool their lawyers must run. We take the routine work off their desk instead.",
-      caption: "Legal AI seats, another hire and Call the Saul compared",
+      title: "Four ways to handle more contracts",
+      intro: "AI tools make your lawyers faster, but your lawyers still do the work. The Big Four and a new hire add people. We do the routine work for the lawyers you already have.",
+      caption: "AI tools, a Big Four managed service, another hire and Call the Saul compared",
       question: "Question",
-      seats: "Legal AI seats",
+      seats: "AI tools (LegalFly, Harvey, Legora)",
+      firm: "Big Four managed service",
       outside: "Another hire or interim",
       us: "Call the Saul",
       rows: [
-        { question: "Who does the routine work", seats: { text: "Your lawyers, with a tool", ok: false }, outside: { text: "One more person", ok: true }, us: { text: "Our agents, on your playbook", ok: true } },
-        { question: "Your templates and playbook", seats: { text: "After your team sets them up", ok: false }, outside: { text: "Learned on the job, and gone when they leave", ok: false }, us: { text: "From the first day", ok: true } },
-        { question: "How you pay", seats: { text: "Per seat, on top of the legal budget", ok: false }, outside: { text: "A full salary, or a day rate", ok: false }, us: { text: "One yearly fee, a share of the spend we take over", ok: true } },
-        { question: "When the work grows", seats: { text: "Your lawyers do more", ok: false }, outside: { text: "Hire again", ok: false }, us: { text: "We take it on; re-priced at renewal", ok: true } },
-        { question: "Who signs", seats: { text: "Your lawyers", ok: true }, outside: { text: "Your lawyers", ok: true }, us: { text: "Your lawyers", ok: true } },
+        { question: "Who does the routine work", seats: { text: "Your lawyers, with a tool", ok: false }, firm: { text: "Their consultants and lawyers", ok: true }, outside: { text: "One more person", ok: true }, us: { text: "Our agents, on your playbook", ok: true } },
+        { question: "Your templates and playbook", seats: { text: "After your team sets them up", ok: false }, firm: { text: "Rebuilt in their tools, over months", ok: false }, outside: { text: "Learned on the job, and gone when they leave", ok: false }, us: { text: "From the first day", ok: true } },
+        { question: "How you pay", seats: { text: "Per seat, on top of the legal budget", ok: false }, firm: { text: "A project fee, then day rates", ok: false }, outside: { text: "A full salary, or a day rate", ok: false }, us: { text: "One yearly fee, a share of the spend we take over", ok: true } },
+        { question: "When the work grows", seats: { text: "Your lawyers do more", ok: false }, firm: { text: "More consultant days", ok: false }, outside: { text: "Hire again", ok: false }, us: { text: "We take it on; re-priced at renewal", ok: true } },
+        { question: "Who signs", seats: { text: "Your lawyers", ok: true }, firm: { text: "Your lawyers", ok: true }, outside: { text: "Your lawyers", ok: true }, us: { text: "Your lawyers", ok: true } },
       ],
     },
     trust: {
@@ -182,7 +196,7 @@ export const en: Copy = {
   },
   pricing: {
     title: "Save up to 70% on your routine legal work",
-    intro: "One yearly fee for the routine work we take over, at 30 to 50% of what it costs you today. No seats, no hourly rates and no set-up fee; billed monthly.",
+    intro: "One yearly fee for the routine work we take over, at 30 to 50% of what it costs you today. No seats, no hourly rates and no set-up fee. Support included, billed monthly. For companies with €100k or more a year in legal spend. Example: routine work that costs you €300k a year means a yearly fee of €90k to €150k.",
     howTitle: "How the fee is set",
     how: [
       { label: "01", title: "We look at your routine legal spend", text: "Outside counsel, interim lawyers and the in-house time that goes to standard documents today." },
@@ -262,13 +276,14 @@ export const en: Copy = {
     ],
     tractionTitle: "Where we are",
     traction: [
-      "Live in production with a first client.",
-      "First enterprise contract in negotiation.",
+      "A €250k contract with an in-house legal team, in final negotiation.",
+      "A €15k paid pilot with a law firm.",
+      "About 3,000 past matters turned into our template library.",
       "Belgium first, in Dutch, French and English. The Netherlands next.",
     ],
     teamTitle: "Founders",
     team: [
-      { name: "Sahar Mehrabi", role: "CEO", text: "Corporate lawyer with more than ten years of practice in Belgium. Owns the product, the playbooks and quality." },
+      { name: "Sahar Mehrabi", role: "CEO", text: "Corporate lawyer with more than ten years of practice in Belgium. Turned about 3,000 past matters into the templates and playbooks our agents use. Owns the product and quality." },
       { name: "Mohammad Mahmoudi", role: "CTO", text: "More than five years in legal technology and AI. Leads the platform and the agents." },
     ],
     roundTitle: "We are raising our first round",

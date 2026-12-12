@@ -9,7 +9,7 @@ export const nl: Copy = {
     securityTitle: "Beveiliging en gegevens | Call the Saul",
     securityDescription: "Hosting in uw eigen tenant of in onze EU-cloud, AI-verwerking uitsluitend in de EU wanneer u dat vraagt, en een continuïteitsclausule in elk contract.",
     investorsTitle: "Investeerders | Call the Saul",
-    investorsDescription: "Call the Saul is de AI-juridische backoffice voor bedrijfsjuristen, te beginnen in België. In productie en bezig met een eerste financieringsronde.",
+    investorsDescription: "Call the Saul is de AI-juridische backoffice voor bedrijfsjuristen, te beginnen in België. Een contract van €250k in eindonderhandeling, en bezig met een eerste financieringsronde.",
     privacyTitle: "Privacy en cookies | Call the Saul",
     privacyDescription: "Hoe callthesaul.com omgaat met de gegevens die u ons stuurt en wat de website in uw browser bewaart.",
   },
@@ -55,7 +55,7 @@ export const nl: Copy = {
     hero: {
       eyebrow: "De AI-juridische backoffice voor bedrijfsjuristen",
       title: "Werf uw volgende jurist niet aan. Versterk uw huidige jurist.",
-      sub: "Het bedrijf heeft elk jaar meer contracten nodig; uw juridische team groeit niet mee. Call the Saul stelt uw routinecontracten op en beoordeelt ze in uw eigen sjablonen, in het Nederlands, Frans en Engels. Uw juristen keuren goed en tekenen.",
+      sub: "Het bedrijf heeft elk jaar meer contracten nodig; uw juridische team groeit niet mee. Call the Saul stelt uw routinecontracten op en beoordeelt ze in uw eigen sjablonen, in het Nederlands, Frans en Engels. Uw juristen keuren goed en tekenen. Wij richten het in en houden het draaiende.",
       seeHow: "Zo werkt het",
     },
     split: {
@@ -73,6 +73,19 @@ export const nl: Copy = {
         items: ["Intake en een register van elke vraag", "Ontwerpen op basis van uw eigen sjablonen", "Eerste beoordeling op basis van uw playbook", "Doorsturen ter goedkeuring naar de juiste jurist"],
         foot: "Bereidt voor, toont de bron, tekent nooit.",
       },
+    },
+    proof: {
+      label: "Waar we staan",
+      items: [
+        { title: "€250k", text: "contract in eindonderhandeling met een bedrijfsjuridisch team" },
+        { title: "€15k", text: "betaalde pilot met een advocatenkantoor" },
+        { title: "3.000", text: "eerdere dossiers achter onze sjablonen" },
+        { title: "NL · FR · EN", text: "Belgisch recht in het Nederlands, Frans en Engels" },
+      ],
+    },
+    team: {
+      title: "Een jurist die het werk kent, een ingenieur die de agents bouwt",
+      intro: "Tien jaar Belgische vennootschapspraktijk, omgezet in de sjablonen die onze agents gebruiken.",
     },
     process: {
       title: "Van vraag tot handtekening, in de tools die u al gebruikt",
@@ -134,19 +147,20 @@ export const nl: Copy = {
       ],
     },
     comparison: {
-      title: "Drie manieren om meer contracten aan te kunnen",
-      intro: "De meeste teams werven nog een jurist aan of kopen een tool die hun juristen zelf moeten draaien. Wij halen het routinewerk van hun bureau.",
-      caption: "Juridische AI-licenties, een extra aanwerving en Call the Saul vergeleken",
+      title: "Vier manieren om meer contracten aan te kunnen",
+      intro: "AI-tools maken uw juristen sneller, maar zij doen nog altijd het werk. De Big Four en een nieuwe aanwerving voegen mensen toe. Wij doen het routinewerk voor de juristen die u al hebt.",
+      caption: "AI-tools, een managed service van de Big Four, een extra aanwerving en Call the Saul vergeleken",
       question: "Vraag",
-      seats: "Juridische AI-licenties",
+      seats: "AI-tools (LegalFly, Harvey, Legora)",
+      firm: "Managed service van de Big Four",
       outside: "Een extra jurist of interim",
       us: "Call the Saul",
       rows: [
-        { question: "Wie doet het routinewerk", seats: { text: "Uw juristen, met een tool", ok: false }, outside: { text: "Eén persoon meer", ok: true }, us: { text: "Onze agents, op uw playbook", ok: true } },
-        { question: "Uw sjablonen en playbook", seats: { text: "Nadat uw team ze heeft ingericht", ok: false }, outside: { text: "Al doende geleerd, en weg als die persoon vertrekt", ok: false }, us: { text: "Vanaf de eerste dag", ok: true } },
-        { question: "Hoe u betaalt", seats: { text: "Per licentie, bovenop het juridische budget", ok: false }, outside: { text: "Een volledig loon, of een dagtarief", ok: false }, us: { text: "Eén jaarlijkse vergoeding, een deel van de uitgaven die wij overnemen", ok: true } },
-        { question: "Als het werk groeit", seats: { text: "Uw juristen doen meer", ok: false }, outside: { text: "Opnieuw aanwerven", ok: false }, us: { text: "Wij nemen het op; nieuwe prijs bij verlenging", ok: true } },
-        { question: "Wie tekent", seats: { text: "Uw juristen", ok: true }, outside: { text: "Uw juristen", ok: true }, us: { text: "Uw juristen", ok: true } },
+        { question: "Wie doet het routinewerk", seats: { text: "Uw juristen, met een tool", ok: false }, firm: { text: "Hun consultants en juristen", ok: true }, outside: { text: "Eén persoon meer", ok: true }, us: { text: "Onze agents, op uw playbook", ok: true } },
+        { question: "Uw sjablonen en playbook", seats: { text: "Nadat uw team ze heeft ingericht", ok: false }, firm: { text: "Nagebouwd in hun tools, over maanden", ok: false }, outside: { text: "Al doende geleerd, en weg als die persoon vertrekt", ok: false }, us: { text: "Vanaf de eerste dag", ok: true } },
+        { question: "Hoe u betaalt", seats: { text: "Per licentie, bovenop het juridische budget", ok: false }, firm: { text: "Een projectprijs, daarna dagtarieven", ok: false }, outside: { text: "Een volledig loon, of een dagtarief", ok: false }, us: { text: "Eén jaarlijkse vergoeding, een deel van de uitgaven die wij overnemen", ok: true } },
+        { question: "Als het werk groeit", seats: { text: "Uw juristen doen meer", ok: false }, firm: { text: "Meer consultantdagen", ok: false }, outside: { text: "Opnieuw aanwerven", ok: false }, us: { text: "Wij nemen het op; nieuwe prijs bij verlenging", ok: true } },
+        { question: "Wie tekent", seats: { text: "Uw juristen", ok: true }, firm: { text: "Uw juristen", ok: true }, outside: { text: "Uw juristen", ok: true }, us: { text: "Uw juristen", ok: true } },
       ],
     },
     trust: {
@@ -182,7 +196,7 @@ export const nl: Copy = {
   },
   pricing: {
     title: "Bespaar tot 70% op uw routinematige juridische werk",
-    intro: "Eén jaarlijkse vergoeding voor het routinewerk dat wij overnemen, aan 30 tot 50% van wat het u vandaag kost. Geen licenties, geen uurtarieven en geen opstartkosten; maandelijks gefactureerd.",
+    intro: "Eén jaarlijkse vergoeding voor het routinewerk dat wij overnemen, aan 30 tot 50% van wat het u vandaag kost. Geen licenties, geen uurtarieven en geen opstartkosten. Support inbegrepen, maandelijks gefactureerd. Voor bedrijven met €100k of meer aan juridische uitgaven per jaar. Voorbeeld: routinewerk dat u €300k per jaar kost, betekent een jaarlijkse vergoeding van €90k tot €150k.",
     howTitle: "Zo wordt de vergoeding bepaald",
     how: [
       { label: "01", title: "We bekijken uw routinematige juridische uitgaven", text: "Externe advocaten, interim-juristen en de interne tijd die vandaag naar standaarddocumenten gaat." },
@@ -262,13 +276,14 @@ export const nl: Copy = {
     ],
     tractionTitle: "Waar we staan",
     traction: [
-      "In productie bij een eerste klant.",
-      "Eerste enterprisecontract in onderhandeling.",
+      "Een contract van €250k met een bedrijfsjuridisch team, in eindonderhandeling.",
+      "Een betaalde pilot van €15k met een advocatenkantoor.",
+      "Zo’n 3.000 eerdere dossiers omgezet in onze sjabloonbibliotheek.",
       "Eerst België, in het Nederlands, Frans en Engels. Daarna Nederland.",
     ],
     teamTitle: "Oprichters",
     team: [
-      { name: "Sahar Mehrabi", role: "CEO", text: "Vennootschapsjurist met meer dan tien jaar praktijk in België. Verantwoordelijk voor het product, de playbooks en de kwaliteit." },
+      { name: "Sahar Mehrabi", role: "CEO", text: "Vennootschapsjurist met meer dan tien jaar praktijk in België. Zette zo’n 3.000 eerdere dossiers om in de sjablonen en playbooks van onze agents. Verantwoordelijk voor het product en de kwaliteit." },
       { name: "Mohammad Mahmoudi", role: "CTO", text: "Meer dan vijf jaar ervaring in legal tech en AI. Leidt het platform en de agents." },
     ],
     roundTitle: "We halen onze eerste ronde op",

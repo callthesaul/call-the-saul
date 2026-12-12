@@ -82,6 +82,7 @@
 
   --masthead-inset: 8px;
   --masthead-height: 5rem;
+  --edge: max(3rem, calc((100vw - 76rem) / 2)); /* lines bars and the header up with .shell */
   --header-clearance: calc(var(--masthead-inset) + var(--masthead-height) + .5rem);
 }
 
@@ -687,6 +688,7 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
 /* Responsive */
 @media (max-width: 68rem) {
   .shell { width: calc(100% - 4rem); }
+  :root { --edge: 2rem; }
   .workflow-stage { gap: 32px; }
 }
 @media (max-width: 60rem) {
@@ -694,6 +696,7 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 53rem) {
   .shell { width: calc(100% - 3rem); }
+  :root { --edge: 1.5rem; }
   .workflow-stage, .workflow-stage:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -763,6 +766,7 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 2rem); }
+  :root { --edge: 1rem; }
   .section-space { padding-block: 56px; }
   .example-panel { padding-inline: 12px; }
   .sheet-heading, .document-clause, .intake-thread { padding-inline: 16px; }
@@ -1308,3 +1312,24 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 /* Subpages end on their own sections (the call to action or the last section), so no extra space before the footer. */
 main.subpage { padding-bottom: 0; }
 .investor-vision { margin-top: 1rem; }
+
+/* Demo Day: hero with the Word redline beside the copy, a proof strip, a fourth comparison column */
+.hero-inner { max-width: none; display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero-copy { max-width: 52rem; }
+.hero-visual { display: none; margin: 0; gap: 12px; color: var(--ink-2); }
+@media (min-width: 64rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .hero-visual { display: grid; }
+  .hero h1 { font-size: clamp(2.75rem, 4.6vw, 4.5rem); }
+}
+.proof-strip { background: #fff; border-bottom: 1px solid var(--line); }
+.proof-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 auto; padding: clamp(24px, 3vw, 40px) 0; list-style: none; }
+.proof-list li { display: grid; align-content: start; gap: 6px; padding-left: 16px; border-left: 2px solid var(--red); }
+.proof-list strong { font: 700 clamp(1.75rem, 2.6vw, 2.5rem)/1 var(--display); color: var(--ink); }
+.proof-list span { color: var(--muted); font-size: .9375rem; line-height: 1.4; }
+@media (max-width: 48rem) { .proof-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 48.01rem) { .comparison-table-4 th:first-child { width: 16%; } }
+.comparison-table-4 tr > :nth-child(4) { color: var(--muted); }
+.team-note { margin-top: 1.5rem; color: var(--muted); font-size: .9375rem; }
+.comparison-card:has(.comparison-table-4) { max-width: 76rem; }
+.comparison-table-4 { font-size: clamp(.9375rem, 1.15vw, 1.0625rem); }
