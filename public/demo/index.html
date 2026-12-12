@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo | Call the Saul</title>
+  <meta name="description" content="Call the Saul in 40 seconds: a contract asked in Slack, drafted by our AI agents, approved by your lawyer.">
+  <meta property="og:title" content="Call the Saul: the demo">
+  <meta property="og:image" content="https://callthesaul.com/og-image.png">
+  <link rel="icon" href="../favicon.ico">
+  <style>
+    @font-face { font-family: "Fira Sans"; src: url("../fonts/fira-sans-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Fira Sans Condensed"; src: url("../fonts/fira-sans-condensed-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #323232; font: 1.0625rem/1.65 "Fira Sans", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    header { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 24px 28px; }
+    header img { height: 44px; width: auto; display: block; }
+    main { max-width: 1200px; margin: 0 auto; padding: 8px 28px 64px; }
+    h1 { margin: 0 0 8px; color: #141414; font: 700 clamp(2rem, 4vw, 3rem)/1.1 "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif; }
+    p { margin: 0 0 24px; max-width: 760px; }
+    video { display: block; width: 100%; height: auto; border: 1px solid #ddd; background: #f2f2f2; }
+    ol { margin: 24px 0 0; padding-left: 1.2em; max-width: 760px; }
+    .cta { display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 0 24px; background: #c3161c; color: #fff; font: 700 .9375rem/1 "Fira Sans Condensed", Arial, sans-serif; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
+    .cta:hover { background: #8f0f15; }
+    a:focus-visible, video:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header><a href="../"><img src="../call-the-saul-logo-red.webp" alt="Call the Saul"></a></header>
+  <main>
+    <h1>Call the Saul in 40 seconds</h1>
+    <p>Real product, demo workspace. Sped up, no sound.</p>
+    <video src="demo.mp4" poster="poster.jpg" controls autoplay muted loop playsinline preload="metadata"></video>
+    <ol>
+      <li>The business asks for a contract in Slack.</li>
+      <li>Saul asks for what is missing.</li>
+      <li>Your lawyer checks the draft and confirms.</li>
+      <li>The contract comes back in Word, in the same thread.</li>
+    </ol>
+    <a class="cta" href="../">Back to callthesaul.com</a>
+  </main>
+</body>
+</html>
