@@ -6,7 +6,7 @@ export type Step = { label: string; title: string; text: string };
 export type Faq = { question: string; answer: string };
 // `ok` picks the mark in the comparison table: true ✓, false ✗
 export type Cell = { text: string; ok: boolean };
-export type CompareRow = { question: string; seats: Cell; outside: Cell; us: Cell };
+export type CompareRow = { question: string; seats: Cell; firm: Cell; outside: Cell; us: Cell };
 export type Person = { name: string; role: string; text: string };
 export type StorageRow = { name: string; purpose: string; duration: string };
 
@@ -52,6 +52,10 @@ export type Copy = {
   cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
   home: {
     hero: { eyebrow: string; title: string; sub: string; seeHow: string };
+    /** The proof strip under the hero: a big figure (title) and what it means (text). */
+    proof: { label: string; items: Item[] };
+    /** The founders section on the home page; the people come from investors.team. */
+    team: { title: string; intro: string };
     split: {
       title: string;
       intro: string;
@@ -84,6 +88,7 @@ export type Copy = {
       caption: string;
       question: string;
       seats: string;
+      firm: string;
       outside: string;
       us: string;
       rows: CompareRow[];

@@ -9,7 +9,7 @@ export const fr: Copy = {
     securityTitle: "Sécurité et données | Call the Saul",
     securityDescription: "Hébergement dans votre propre tenant ou dans notre cloud européen, traitement IA exclusivement dans l’UE si vous le demandez, et une clause de continuité dans chaque contrat.",
     investorsTitle: "Investisseurs | Call the Saul",
-    investorsDescription: "Call the Saul est le back-office juridique IA des juristes d’entreprise, en commençant par la Belgique. En production et en levée de fonds pour un premier tour.",
+    investorsDescription: "Call the Saul est le back-office juridique IA des juristes d’entreprise, en commençant par la Belgique. Un contrat de 250 000 € en négociation finale, et en levée de fonds pour un premier tour.",
     privacyTitle: "Confidentialité et cookies | Call the Saul",
     privacyDescription: "Comment callthesaul.com traite les informations que vous nous envoyez et ce que le site enregistre dans votre navigateur.",
   },
@@ -55,7 +55,7 @@ export const fr: Copy = {
     hero: {
       eyebrow: "Le back-office juridique IA des juristes d’entreprise",
       title: "N’embauchez pas votre prochain juriste. Renforcez celui que vous avez.",
-      sub: "L’entreprise a besoin de plus de contrats chaque année ; votre équipe juridique ne grandit pas. Call the Saul rédige et revoit vos contrats courants dans vos propres modèles, en néerlandais, en français et en anglais. Vos juristes approuvent et signent.",
+      sub: "L’entreprise a besoin de plus de contrats chaque année ; votre équipe juridique ne grandit pas. Call the Saul rédige et revoit vos contrats courants dans vos propres modèles, en néerlandais, en français et en anglais. Vos juristes approuvent et signent. Nous le mettons en place et le faisons tourner.",
       seeHow: "Comment ça marche",
     },
     split: {
@@ -73,6 +73,19 @@ export const fr: Copy = {
         items: ["La réception et un registre de chaque demande", "Des projets à partir de vos propres modèles", "Une première revue selon votre playbook", "L’acheminement vers le bon juriste pour approbation"],
         foot: "Prépare, montre la source, ne signe jamais.",
       },
+    },
+    proof: {
+      label: "Où nous en sommes",
+      items: [
+        { title: "250 000 €", text: "contrat en négociation finale avec une équipe juridique d’entreprise" },
+        { title: "15 000 €", text: "pilote payant avec un cabinet d’avocats" },
+        { title: "3 000", text: "dossiers passés derrière nos modèles" },
+        { title: "NL · FR · EN", text: "droit belge en néerlandais, français et anglais" },
+      ],
+    },
+    team: {
+      title: "Le métier du droit et la technique, dans la même équipe",
+      intro: "Dix ans de pratique du droit des sociétés en Belgique, transformés en modèles utilisés par nos agents.",
     },
     process: {
       title: "De la demande à la signature, dans les outils que vous utilisez déjà",
@@ -134,19 +147,20 @@ export const fr: Copy = {
       ],
     },
     comparison: {
-      title: "Trois façons de gérer plus de contrats",
-      intro: "La plupart des équipes recrutent un juriste de plus ou achètent un outil que leurs juristes doivent faire tourner. Nous retirons le travail courant de leur bureau.",
-      caption: "Licences d’IA juridique, un recrutement et Call the Saul comparés",
+      title: "Quatre façons de gérer plus de contrats",
+      intro: "Les outils d’IA rendent vos juristes plus rapides, mais ce sont toujours eux qui font le travail. Les Big Four et un recrutement ajoutent des personnes. Nous faisons le travail courant pour les juristes que vous avez déjà.",
+      caption: "Outils d’IA, service géré d’un Big Four, recrutement et Call the Saul comparés",
       question: "Question",
-      seats: "Licences d’IA juridique",
+      seats: "Outils d’IA (LegalFly, Harvey, Legora)",
+      firm: "Service géré d’un Big Four",
       outside: "Un recrutement ou un intérim",
       us: "Call the Saul",
       rows: [
-        { question: "Qui fait le travail courant", seats: { text: "Vos juristes, avec un outil", ok: false }, outside: { text: "Une personne de plus", ok: true }, us: { text: "Nos agents, sur votre playbook", ok: true } },
-        { question: "Vos modèles et votre playbook", seats: { text: "Après configuration par votre équipe", ok: false }, outside: { text: "Appris sur le tas, et perdus à son départ", ok: false }, us: { text: "Dès le premier jour", ok: true } },
-        { question: "Comment vous payez", seats: { text: "Par licence, en plus du budget juridique", ok: false }, outside: { text: "Un salaire complet, ou un tarif journalier", ok: false }, us: { text: "Un forfait annuel, une part des dépenses que nous reprenons", ok: true } },
-        { question: "Quand le travail augmente", seats: { text: "Vos juristes en font plus", ok: false }, outside: { text: "Recruter à nouveau", ok: false }, us: { text: "Nous le reprenons ; nouveau prix au renouvellement", ok: true } },
-        { question: "Qui signe", seats: { text: "Vos juristes", ok: true }, outside: { text: "Vos juristes", ok: true }, us: { text: "Vos juristes", ok: true } },
+        { question: "Qui fait le travail courant", seats: { text: "Vos juristes, avec un outil", ok: false }, firm: { text: "Leurs consultants et juristes", ok: true }, outside: { text: "Une personne de plus", ok: true }, us: { text: "Nos agents, sur votre playbook", ok: true } },
+        { question: "Vos modèles et votre playbook", seats: { text: "Après configuration par votre équipe", ok: false }, firm: { text: "Reconstruits dans leurs outils, sur des mois", ok: false }, outside: { text: "Appris sur le tas, et perdus à son départ", ok: false }, us: { text: "Dès le premier jour", ok: true } },
+        { question: "Comment vous payez", seats: { text: "Par licence, en plus du budget juridique", ok: false }, firm: { text: "Un prix de projet, puis des tarifs journaliers", ok: false }, outside: { text: "Un salaire complet, ou un tarif journalier", ok: false }, us: { text: "Un forfait annuel, une part des dépenses que nous reprenons", ok: true } },
+        { question: "Quand le travail augmente", seats: { text: "Vos juristes en font plus", ok: false }, firm: { text: "Plus de jours de consultants", ok: false }, outside: { text: "Recruter à nouveau", ok: false }, us: { text: "Nous le reprenons ; nouveau prix au renouvellement", ok: true } },
+        { question: "Qui signe", seats: { text: "Vos juristes", ok: true }, firm: { text: "Vos juristes", ok: true }, outside: { text: "Vos juristes", ok: true }, us: { text: "Vos juristes", ok: true } },
       ],
     },
     trust: {
@@ -182,7 +196,7 @@ export const fr: Copy = {
   },
   pricing: {
     title: "Économisez jusqu’à 70 % sur votre travail juridique courant",
-    intro: "Un seul forfait annuel pour le travail courant que nous reprenons, à 30 à 50 % de ce qu’il vous coûte aujourd’hui. Ni licences, ni tarifs horaires, ni frais de mise en place ; facturé mensuellement.",
+    intro: "Un seul forfait annuel pour le travail courant que nous reprenons, à 30 à 50 % de ce qu’il vous coûte aujourd’hui. Ni licences, ni tarifs horaires, ni frais de mise en place. Support inclus, facturé mensuellement. Pour les entreprises dont les dépenses juridiques atteignent 100 000 € par an ou plus. Exemple : un travail courant qui vous coûte 300 000 € par an correspond à un forfait annuel de 90 000 à 150 000 €.",
     howTitle: "Comment le forfait est fixé",
     how: [
       { label: "01", title: "Nous examinons vos dépenses juridiques courantes", text: "Avocats externes, juristes intérimaires et le temps interne consacré aujourd’hui aux documents standard." },
@@ -262,13 +276,14 @@ export const fr: Copy = {
     ],
     tractionTitle: "Où nous en sommes",
     traction: [
-      "En production chez un premier client.",
-      "Premier contrat grand compte en négociation.",
+      "Un contrat de 250 000 € avec une équipe juridique d’entreprise, en négociation finale.",
+      "Un pilote payant de 15 000 € avec un cabinet d’avocats.",
+      "Quelque 3 000 dossiers passés transformés en bibliothèque de modèles.",
       "La Belgique d’abord, en néerlandais, en français et en anglais. Les Pays-Bas ensuite.",
     ],
     teamTitle: "Fondateurs",
     team: [
-      { name: "Sahar Mehrabi", role: "CEO", text: "Juriste en droit des sociétés avec plus de dix ans de pratique en Belgique. Responsable du produit, des playbooks et de la qualité." },
+      { name: "Sahar Mehrabi", role: "CEO", text: "Juriste en droit des sociétés avec plus de dix ans de pratique en Belgique. A transformé quelque 3 000 dossiers passés en modèles et playbooks pour nos agents. Responsable du produit et de la qualité." },
       { name: "Mohammad Mahmoudi", role: "CTO", text: "Plus de cinq ans dans la legal tech et l’IA. Dirige la plateforme et les agents." },
     ],
     roundTitle: "Nous levons notre premier tour",

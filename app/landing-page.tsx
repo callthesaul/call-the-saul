@@ -26,21 +26,51 @@ function ComparisonCell({ cell, label, us }: { cell: Cell; label: string; us?: b
    work, a comparison, data and pricing in short, questions, and the booking call to action. */
 export default function LandingPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
-  const { hero, split, process: p, scope, comparison: c, trust, pricing, faq, cta } = t.home;
+  const { hero, proof, team, split, process: p, scope, comparison: c, trust, pricing, faq, cta } = t.home;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
 
   return (
     <PageFrame basePath={basePath} locale={locale} kind="landing">
       <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero-inner">
-          <p className="hero-eyebrow">{hero.eyebrow}</p>
-          <h1 id="hero-title">{hero.title}</h1>
-          <p className="hero-sub">{hero.sub}</p>
-          <div className="hero-actions">
-            <BookingButton className="button button-primary" locale={locale}>{t.header.bookCall}</BookingButton>
-            <a className="button button-ghost" href="#process">{hero.seeHow}</a>
+          <div className="hero-copy">
+            <p className="hero-eyebrow">{hero.eyebrow}</p>
+            <h1 id="hero-title">{hero.title}</h1>
+            <p className="hero-sub">{hero.sub}</p>
+            <div className="hero-actions">
+              <BookingButton className="button button-primary" locale={locale}>{t.header.bookCall}</BookingButton>
+              <a className="button button-ghost" href="#process">{hero.seeHow}</a>
+            </div>
           </div>
+          <figure className="hero-visual" aria-label={p.contract.panel}>
+            <div className="sheet">
+              <div className="sheet-heading"><p>{p.contract.heading}</p></div>
+              <div className="document-clause">
+                <p className="clause-title">{p.contract.clauseTitle}</p>
+                <p className="clause-text">
+                  {p.contract.before}{" "}
+                  <span className="redline"><del>{p.contract.deleted}</del>{" "}<ins>{p.contract.inserted}</ins></span>{" "}
+                  {p.contract.after}
+                </p>
+              </div>
+            </div>
+            <div className="review-note review-note-card">
+              <span className="note-marker" aria-hidden="true" />
+              <div>
+                <p className="note-label">{p.contract.noteLabel}</p>
+                <p>{p.contract.note}</p>
+              </div>
+            </div>
+          </figure>
         </div>
+      </section>
+
+      <section className="proof-strip" aria-label={proof.label}>
+        <ul className="shell proof-list" role="list">
+          {proof.items.map((item) => (
+            <li key={item.title}><strong>{item.title}</strong><span>{item.text}</span></li>
+          ))}
+        </ul>
       </section>
 
       <section className="split section-space" aria-labelledby="split-title">
@@ -167,12 +197,13 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
           <h2 id="comparison-title">{c.title}</h2>
           <p className="section-intro">{c.intro}</p>
           <div className="comparison-card">
-            <table className="comparison-table comparison-table-3" role="table">
+            <table className="comparison-table comparison-table-3 comparison-table-4" role="table">
               <caption className="visually-hidden">{c.caption}</caption>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader"><span className="visually-hidden">{c.question}</span></th>
                   <th scope="col" role="columnheader">{c.seats}</th>
+                  <th scope="col" role="columnheader">{c.firm}</th>
                   <th scope="col" role="columnheader">{c.outside}</th>
                   <th scope="col" role="columnheader" className="comparison-us">
                     <span className="comparison-brand"><img {...logo} alt={c.us} /></span>
@@ -180,10 +211,11 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
                 </tr>
               </thead>
               <tbody role="rowgroup">
-                {c.rows.map(({ question, seats, outside, us }) => (
+                {c.rows.map(({ question, seats, firm, outside, us }) => (
                   <tr key={question} role="row">
                     <th scope="row" role="rowheader">{question}</th>
                     <ComparisonCell cell={seats} label={c.seats} />
+                    <ComparisonCell cell={firm} label={c.firm} />
                     <ComparisonCell cell={outside} label={c.outside} />
                     <ComparisonCell cell={us} label={c.us} us />
                   </tr>
@@ -208,6 +240,23 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
           <h2 id="pricing-title">{pricing.title}</h2>
           <p className="section-intro">{pricing.text}</p>
           <a className="text-link" href={pageHref(basePath, locale, "pricing")}>{pricing.link}</a>
+        </div>
+      </section>
+
+      <section className="section-space" id="team" aria-labelledby="team-title">
+        <div className="shell">
+          <h2 id="team-title">{team.title}</h2>
+          <p className="section-intro">{team.intro}</p>
+          <div className="team-grid">
+            {t.investors.team.map(({ name, role, text }) => (
+              <article key={name} className="service-card">
+                <h3>{name}</h3>
+                <p className="team-role">{role}</p>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="team-note">{t.common.notLawFirm}</p>
         </div>
       </section>
 
