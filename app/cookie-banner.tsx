@@ -72,10 +72,8 @@ function saveConsent(choice: Choice) {
   window.dispatchEvent(new Event(storageEvent));
 }
 
-/* Cookie banner, laid out like large law firms' banners: a white bar across the bottom with the
-   statement on the left and the two choices on the right, over a dimmed page that cannot be used
-   until a choice is made (the banner's siblings are inert, so this is a real modal dialog; it must stay a
-   direct child of the page root, beside the header, main and footer). The site
+/* Cookie banner: a white bar across the bottom with the statement on the left and the two choices
+   on the right. It does not dim or block the page, because the site stores nothing optional. The site
    sets no optional cookies yet, so both choices are stored for when it does. Escape counts as the
    close button (necessary cookies only). Any element with
    data-cookie-settings (the footer's "Cookie settings" link) reopens it; without JavaScript that
@@ -113,24 +111,16 @@ export default function CookieBanner({ basePath, locale = "en" }: { basePath: st
     if (!open || !banner) return;
     root.dataset.cookieBanner = "open";
     window.dispatchEvent(new Event(cookieBannerEvent));
-    const background = [...(banner.parentElement?.children ?? [])].filter(
-      (element): element is HTMLElement =>
-        element instanceof HTMLElement &&
-        element !== banner &&
-        !element.classList.contains("cookie-banner-backdrop") &&
-        !element.inert && // made inert by something else: leave it to its owner
-        !(element instanceof HTMLDialogElement && element.open), // an open modal (the booking dialog) must stay usable
-    );
-    background.forEach((element) => { element.inert = true; });
-    banner.focus({ preventScroll: true });
+    // The site sets no optional cookies, so the banner never blocks the page: it is a plain bar at
+    // the bottom. Focus moves into it only when someone reopened it from "Cookie settings".
+    if (reopened) banner.focus({ preventScroll: true });
     return () => {
-      background.forEach((element) => { element.inert = false; });
       pendingFocusRef.current?.focus({ preventScroll: true });
       pendingFocusRef.current = null;
       delete root.dataset.cookieBanner;
       window.dispatchEvent(new Event(cookieBannerEvent));
     };
-  }, [open]);
+  }, [open, reopened]);
 
   function choose(choice: Choice) {
     const focusWasInBanner = bannerRef.current?.contains(document.activeElement) ?? false;
@@ -147,8 +137,7 @@ export default function CookieBanner({ basePath, locale = "en" }: { basePath: st
 
   return (
     <>
-    <div className="cookie-banner-backdrop" aria-hidden="true" />
-    <section ref={bannerRef} className="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-banner-title" tabIndex={-1}
+    <section ref={bannerRef} className="cookie-banner" role="region" aria-labelledby="cookie-banner-title" tabIndex={-1}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         event.preventDefault();

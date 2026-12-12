@@ -2,7 +2,7 @@ import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { copyFor } from "../app/copy";
 import { locales } from "../lib/i18n";
 import { pageHref, type PageKind } from "../lib/routes";
-import { siteLogo, siteOrigin } from "../lib/site-metadata";
+import { siteOrigin } from "../lib/site-metadata";
 import { localeRedirectScript } from "./locale-redirect";
 import { basePath, PublicPage } from "./main";
 import { pageEntries } from "./pages";
@@ -29,7 +29,12 @@ export function renderPage(name: string) {
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url(locale)} />
-      <link rel="icon" href={`${basePath}${siteLogo.src}`} type="image/webp" />
+      <link rel="icon" href={`${basePath}/favicon.ico`} sizes="any" />
+      <link rel="apple-touch-icon" href={`${basePath}/apple-touch-icon.png`} />
+      <meta property="og:image" content={`${siteOrigin}${basePath}/og-image.png`} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url(locale)} />

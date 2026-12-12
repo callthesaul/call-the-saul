@@ -6,7 +6,7 @@ export type Step = { label: string; title: string; text: string };
 export type Faq = { question: string; answer: string };
 // `ok` picks the mark in the comparison table: true ✓, false ✗
 export type Cell = { text: string; ok: boolean };
-export type CompareRow = { question: string; seats: Cell; outside: Cell; us: Cell };
+export type CompareRow = { question: string; seats: Cell; firm: Cell; outside: Cell; us: Cell };
 export type Person = { name: string; role: string; text: string };
 export type StorageRow = { name: string; purpose: string; duration: string };
 
@@ -52,12 +52,12 @@ export type Copy = {
   cookie: { title: string; text: string; statement: string; necessary: string; all: string; close: string };
   home: {
     hero: { eyebrow: string; title: string; sub: string; seeHow: string };
-    split: {
-      title: string;
-      intro: string;
-      front: { label: string; title: string; items: string[]; foot: string };
-      back: { label: string; title: string; items: string[]; foot: string };
-    };
+    /** The proof strip under the hero: a big figure (title) and what it means (text). */
+    proof: { label: string; items: Item[] };
+    /** What the client gets: the values, as short cards. */
+    values: { title: string; items: Item[] };
+    /** The founders section on the home page; the people come from investors.team. */
+    team: { title: string; intro: string };
     process: {
       title: string;
       intro: string;
@@ -77,19 +77,17 @@ export type Copy = {
       };
       approval: { panel: string; heading: string; rows: [string, string][]; stamp: string };
     };
-    scope: { title: string; intro: string; items: Item[]; surfacesTitle: string; surfaces: Item[] };
     comparison: {
       title: string;
       intro: string;
       caption: string;
       question: string;
       seats: string;
+      firm: string;
       outside: string;
       us: string;
       rows: CompareRow[];
     };
-    trust: { title: string; intro: string; items: Item[]; link: string };
-    pricing: { title: string; text: string; link: string };
     faq: { title: string; items: Faq[] };
     cta: { title: string; text: string };
   };

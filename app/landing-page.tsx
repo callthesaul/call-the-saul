@@ -6,7 +6,6 @@ import PageFrame, { CallToAction } from "./page-frame";
 import { FaqList } from "./pricing-faq";
 import { ServiceCards } from "./service-details";
 import type { Locale } from "../lib/i18n";
-import { pageHref } from "../lib/routes";
 import { siteLogo } from "../lib/site-metadata";
 
 const iconProps = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
@@ -22,41 +21,61 @@ function ComparisonCell({ cell, label, us }: { cell: Cell; label: string; us?: b
   );
 }
 
-/* The home page: the front/back office split, the four steps with example panels, the scope of
-   work, a comparison, data and pricing in short, questions, and the booking call to action. */
+/* The home page: proof, what the client gets, the four steps with example panels, a comparison,
+   the founders, questions, and the booking call to action. */
 export default function LandingPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
-  const { hero, split, process: p, scope, comparison: c, trust, pricing, faq, cta } = t.home;
+  const { hero, proof, values, team, process: p, comparison: c, faq, cta } = t.home;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
 
   return (
     <PageFrame basePath={basePath} locale={locale} kind="landing">
       <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero-inner">
-          <p className="hero-eyebrow">{hero.eyebrow}</p>
-          <h1 id="hero-title">{hero.title}</h1>
-          <p className="hero-sub">{hero.sub}</p>
-          <div className="hero-actions">
-            <BookingButton className="button button-primary" locale={locale}>{t.header.bookCall}</BookingButton>
-            <a className="button button-ghost" href="#process">{hero.seeHow}</a>
+          <div className="hero-copy">
+            <p className="hero-eyebrow">{hero.eyebrow}</p>
+            <h1 id="hero-title">{hero.title}</h1>
+            <p className="hero-sub">{hero.sub}</p>
+            <div className="hero-actions">
+              <BookingButton className="button button-primary" locale={locale}>{t.header.bookCall}</BookingButton>
+              <a className="button button-ghost" href="#process">{hero.seeHow}</a>
+            </div>
           </div>
+          <figure className="hero-visual" aria-label={p.contract.panel}>
+            <div className="sheet">
+              <div className="sheet-heading"><p>{p.contract.heading}</p></div>
+              <div className="document-clause">
+                <p className="clause-title">{p.contract.clauseTitle}</p>
+                <p className="clause-text">
+                  {p.contract.before}{" "}
+                  <span className="redline"><del>{p.contract.deleted}</del>{" "}<ins>{p.contract.inserted}</ins></span>{" "}
+                  {p.contract.after}
+                </p>
+              </div>
+            </div>
+            <div className="review-note review-note-card">
+              <span className="note-marker" aria-hidden="true" />
+              <div>
+                <p className="note-label">{p.contract.noteLabel}</p>
+                <p>{p.contract.note}</p>
+              </div>
+            </div>
+          </figure>
         </div>
       </section>
 
-      <section className="split section-space" aria-labelledby="split-title">
+      <section className="proof-strip" aria-label={proof.label}>
+        <ul className="shell proof-list" role="list">
+          {proof.items.map((item) => (
+            <li key={item.title}><strong>{item.title}</strong><span>{item.text}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="service-section section-space" id="values" aria-labelledby="values-title">
         <div className="shell">
-          <h2 id="split-title">{split.title}</h2>
-          <p className="section-intro">{split.intro}</p>
-          <div className="split-grid">
-            {[split.front, split.back].map((side, index) => (
-              <article key={side.label} className={index === 0 ? "split-side" : "split-side split-side-back"}>
-                <p className="split-label">{side.label}</p>
-                <h3>{side.title}</h3>
-                <ul role="list">{side.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                <p className="split-foot">{side.foot}</p>
-              </article>
-            ))}
-          </div>
+          <h2 id="values-title">{values.title}</h2>
+          <ServiceCards items={values.items} />
         </div>
       </section>
 
@@ -148,17 +167,6 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
               </figure>
             </li>
           </ol>
-          <p className="illustrative-note">{t.common.illustrative}</p>
-        </div>
-      </section>
-
-      <section className="service-section service-section-muted section-space" id="scope" aria-labelledby="scope-title">
-        <div className="shell">
-          <h2 id="scope-title">{scope.title}</h2>
-          <p className="section-intro">{scope.intro}</p>
-          <ServiceCards items={scope.items} />
-          <h3 className="subsection-title">{scope.surfacesTitle}</h3>
-          <ServiceCards items={scope.surfaces} columns={4} />
         </div>
       </section>
 
@@ -167,12 +175,13 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
           <h2 id="comparison-title">{c.title}</h2>
           <p className="section-intro">{c.intro}</p>
           <div className="comparison-card">
-            <table className="comparison-table comparison-table-3" role="table">
+            <table className="comparison-table comparison-table-3 comparison-table-4" role="table">
               <caption className="visually-hidden">{c.caption}</caption>
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader"><span className="visually-hidden">{c.question}</span></th>
                   <th scope="col" role="columnheader">{c.seats}</th>
+                  <th scope="col" role="columnheader">{c.firm}</th>
                   <th scope="col" role="columnheader">{c.outside}</th>
                   <th scope="col" role="columnheader" className="comparison-us">
                     <span className="comparison-brand"><img {...logo} alt={c.us} /></span>
@@ -180,10 +189,11 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
                 </tr>
               </thead>
               <tbody role="rowgroup">
-                {c.rows.map(({ question, seats, outside, us }) => (
+                {c.rows.map(({ question, seats, firm, outside, us }) => (
                   <tr key={question} role="row">
                     <th scope="row" role="rowheader">{question}</th>
                     <ComparisonCell cell={seats} label={c.seats} />
+                    <ComparisonCell cell={firm} label={c.firm} />
                     <ComparisonCell cell={outside} label={c.outside} />
                     <ComparisonCell cell={us} label={c.us} us />
                   </tr>
@@ -194,20 +204,20 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
         </div>
       </section>
 
-      <section className="service-section service-section-muted section-space" id="trust" aria-labelledby="trust-title">
+      <section className="section-space" id="team" aria-labelledby="team-title">
         <div className="shell">
-          <h2 id="trust-title">{trust.title}</h2>
-          <p className="section-intro">{trust.intro}</p>
-          <ServiceCards items={trust.items} />
-          <a className="text-link" href={pageHref(basePath, locale, "security")}>{trust.link}</a>
-        </div>
-      </section>
-
-      <section className="section-space pricing-teaser" aria-labelledby="pricing-title">
-        <div className="shell">
-          <h2 id="pricing-title">{pricing.title}</h2>
-          <p className="section-intro">{pricing.text}</p>
-          <a className="text-link" href={pageHref(basePath, locale, "pricing")}>{pricing.link}</a>
+          <h2 id="team-title">{team.title}</h2>
+          <p className="section-intro">{team.intro}</p>
+          <div className="team-grid">
+            {t.investors.team.map(({ name, role, text }) => (
+              <article key={name} className="service-card">
+                <h3>{name}</h3>
+                <p className="team-role">{role}</p>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="team-note">{t.common.notLawFirm}</p>
         </div>
       </section>
 
