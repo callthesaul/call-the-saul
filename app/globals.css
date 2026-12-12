@@ -751,7 +751,8 @@ html:has(.waitlist-dialog[open]) { overflow: hidden; }
   .workflow-scroll[data-pinned] .sheet-heading,
   .workflow-scroll[data-pinned] .document-clause,
   .workflow-scroll[data-pinned] .intake-thread { padding: 12px; }
-  .workflow-scroll[data-pinned] .profile-standards { padding-inline: 12px; }
+  .workflow-scroll[data-pinned] .profile-standards,
+  .workflow-scroll[data-pinned] .approval-rows { padding-inline: 12px; }
   .workflow-scroll[data-pinned] .sheet-heading { min-height: 0; line-height: 1.35; }
   .workflow-scroll[data-pinned] .clause-text { font-size: 1rem; line-height: 1.5; }
   .workflow-scroll[data-pinned] .review-note { padding: 12px; }
@@ -1243,10 +1244,11 @@ h2 { line-height: 1.05; font-size: clamp(2.25rem, 3.6vw, 3.25rem); }
 .process .section-intro { color: var(--ink-2); }
 .intake-channel { margin: 0 0 4px; color: var(--muted); }
 .intake-thread { display: grid; gap: 16px; }
-.approval-rows { display: grid; margin: 16px 0 0; border-top: 1px solid var(--line); }
-.approval-rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.approval-rows dt { color: var(--muted); }
-.approval-rows dd { color: var(--ink); font-weight: 500; text-align: end; }
+.approval-rows { display: grid; margin: 0; padding: 4px 20px; }
+.approval-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding-block: 8px; border-bottom: 1px solid var(--line); font-size: .9375rem; line-height: 1.4; }
+.approval-rows > div:last-child { border-bottom: 0; }
+.approval-rows dt { margin: 0; color: var(--muted); }
+.approval-rows dd { margin: 0; color: var(--ink); font-weight: 500; text-align: end; }
 .illustrative-note { margin-top: 24px; color: var(--muted); font-size: .875rem; }
 
 /* Card grids: three to a row by default, two or four where the content asks for it. */
