@@ -54,14 +54,10 @@ export type Copy = {
     hero: { eyebrow: string; title: string; sub: string; seeHow: string };
     /** The proof strip under the hero: a big figure (title) and what it means (text). */
     proof: { label: string; items: Item[] };
+    /** What the client gets: the values, as short cards. */
+    values: { title: string; items: Item[] };
     /** The founders section on the home page; the people come from investors.team. */
     team: { title: string; intro: string };
-    split: {
-      title: string;
-      intro: string;
-      front: { label: string; title: string; items: string[]; foot: string };
-      back: { label: string; title: string; items: string[]; foot: string };
-    };
     process: {
       title: string;
       intro: string;
@@ -81,7 +77,6 @@ export type Copy = {
       };
       approval: { panel: string; heading: string; rows: [string, string][]; stamp: string };
     };
-    scope: { title: string; intro: string; items: Item[]; surfacesTitle: string; surfaces: Item[] };
     comparison: {
       title: string;
       intro: string;
@@ -93,8 +88,6 @@ export type Copy = {
       us: string;
       rows: CompareRow[];
     };
-    trust: { title: string; intro: string; items: Item[]; link: string };
-    pricing: { title: string; text: string; link: string };
     faq: { title: string; items: Faq[] };
     cta: { title: string; text: string };
   };

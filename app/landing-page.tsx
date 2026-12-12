@@ -6,7 +6,6 @@ import PageFrame, { CallToAction } from "./page-frame";
 import { FaqList } from "./pricing-faq";
 import { ServiceCards } from "./service-details";
 import type { Locale } from "../lib/i18n";
-import { pageHref } from "../lib/routes";
 import { siteLogo } from "../lib/site-metadata";
 
 const iconProps = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
@@ -22,11 +21,11 @@ function ComparisonCell({ cell, label, us }: { cell: Cell; label: string; us?: b
   );
 }
 
-/* The home page: the front/back office split, the four steps with example panels, the scope of
-   work, a comparison, data and pricing in short, questions, and the booking call to action. */
+/* The home page: proof, what the client gets, the four steps with example panels, a comparison,
+   the founders, questions, and the booking call to action. */
 export default function LandingPage({ basePath = "", locale = "en" }: { basePath?: string; locale?: Locale }) {
   const t = copyFor(locale);
-  const { hero, proof, team, split, process: p, scope, comparison: c, trust, pricing, faq, cta } = t.home;
+  const { hero, proof, values, team, process: p, comparison: c, faq, cta } = t.home;
   const logo = { ...siteLogo, src: `${basePath}${siteLogo.src}` };
 
   return (
@@ -73,20 +72,10 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
         </ul>
       </section>
 
-      <section className="split section-space" aria-labelledby="split-title">
+      <section className="service-section section-space" id="values" aria-labelledby="values-title">
         <div className="shell">
-          <h2 id="split-title">{split.title}</h2>
-          <p className="section-intro">{split.intro}</p>
-          <div className="split-grid">
-            {[split.front, split.back].map((side, index) => (
-              <article key={side.label} className={index === 0 ? "split-side" : "split-side split-side-back"}>
-                <p className="split-label">{side.label}</p>
-                <h3>{side.title}</h3>
-                <ul role="list">{side.items.map((item) => <li key={item}>{item}</li>)}</ul>
-                <p className="split-foot">{side.foot}</p>
-              </article>
-            ))}
-          </div>
+          <h2 id="values-title">{values.title}</h2>
+          <ServiceCards items={values.items} />
         </div>
       </section>
 
@@ -178,17 +167,6 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
               </figure>
             </li>
           </ol>
-          <p className="illustrative-note">{t.common.illustrative}</p>
-        </div>
-      </section>
-
-      <section className="service-section service-section-muted section-space" id="scope" aria-labelledby="scope-title">
-        <div className="shell">
-          <h2 id="scope-title">{scope.title}</h2>
-          <p className="section-intro">{scope.intro}</p>
-          <ServiceCards items={scope.items} />
-          <h3 className="subsection-title">{scope.surfacesTitle}</h3>
-          <ServiceCards items={scope.surfaces} columns={4} />
         </div>
       </section>
 
@@ -223,23 +201,6 @@ export default function LandingPage({ basePath = "", locale = "en" }: { basePath
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
-
-      <section className="service-section service-section-muted section-space" id="trust" aria-labelledby="trust-title">
-        <div className="shell">
-          <h2 id="trust-title">{trust.title}</h2>
-          <p className="section-intro">{trust.intro}</p>
-          <ServiceCards items={trust.items} />
-          <a className="text-link" href={pageHref(basePath, locale, "security")}>{trust.link}</a>
-        </div>
-      </section>
-
-      <section className="section-space pricing-teaser" aria-labelledby="pricing-title">
-        <div className="shell">
-          <h2 id="pricing-title">{pricing.title}</h2>
-          <p className="section-intro">{pricing.text}</p>
-          <a className="text-link" href={pageHref(basePath, locale, "pricing")}>{pricing.link}</a>
         </div>
       </section>
 
